@@ -247,10 +247,12 @@
     btn.setAttribute('aria-controls', id);
     li.appendChild(btn);
 
-    // Quiet preview on desktop hover or keyboard focus. The same text is in
-    // the card, so it is hidden from screen readers to avoid reading it twice.
+    // Quiet preview of the short meaning: on hover or keyboard focus with a
+    // mouse, and on the first tap with a finger. The same text is in the card,
+    // so it is hidden from screen readers to avoid reading it twice.
+    var peek = null;
     if (w.meaning) {
-      var peek = el('span', 'peek', w.meaning);
+      peek = el('span', 'peek', w.meaning);
       peek.setAttribute('aria-hidden', 'true');
       li.appendChild(peek);
     }
@@ -260,14 +262,32 @@
     card.hidden = true;
     li.appendChild(card);
 
+    function setPeeking(on) {
+      if (on) {
+        Array.prototype.forEach.call(document.querySelectorAll('.word-item.peeking'), function (o) {
+          if (o !== li) o.classList.remove('peeking');
+        });
+      }
+      li.classList.toggle('peeking', on);
+    }
     function setOpen(open) {
       card.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
       li.classList.toggle('open', open);
+      if (open) setPeeking(false);
     }
-    btn.addEventListener('click', function () { setOpen(card.hidden); });
+    // Touch: first tap shows the short meaning, second tap opens the card,
+    // third tap closes it. Mouse and keyboard open the card straight away
+    // (the mouse has already seen the hover preview).
+    btn.addEventListener('click', function (e) {
+      if (!card.hidden) return setOpen(false);
+      if (peek && e.pointerType === 'touch' && !li.classList.contains('peeking')) return setPeeking(true);
+      setOpen(true);
+    });
     li.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !card.hidden) { setOpen(false); btn.focus(); }
+      if (e.key !== 'Escape') return;
+      if (!card.hidden) { setOpen(false); btn.focus(); }
+      else if (li.classList.contains('peeking')) { setPeeking(false); btn.focus(); }
     });
     return li;
   }

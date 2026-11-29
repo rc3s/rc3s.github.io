@@ -138,8 +138,8 @@ button.word:hover {
   text-underline-offset: 0.25em;
 }
 
-/* Quiet meaning preview: desktop hover and keyboard focus only. Touch
-   screens skip it and open the card with a tap. */
+/* Quiet meaning preview: hover or keyboard focus on desktop (below), and
+   the first tap on touch screens (.peeking, further down). */
 
 .peek {
   display: none;
@@ -178,6 +178,20 @@ button.word:hover {
 .word-item.open .peek,
 .word-item.open:hover .peek {
   display: none;
+}
+
+/* Touch: the short meaning appears in place under the word, full row. */
+.word-item.peeking .peek {
+  display: block;
+  position: static;
+  width: auto;
+  max-width: 36rem;
+  margin: var(--space-1) 0 var(--space-2);
+  box-shadow: none;
+}
+
+.word-item.peeking {
+  grid-column: 1 / -1;
 }
 
 /* Opened card */

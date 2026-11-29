@@ -55,8 +55,8 @@ The page shows a message naming the line of any row it can't read, and still sho
 
 ## Status
 
-Skeleton, the Words page (`personal/words/`) with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal. Meanings (short and long) are filled in from Wiktionary for 425 words; nine are still blank.
+Skeleton, the Words page (`personal/words/`) with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
 
 ## Credits
 
-Word meanings are shortened from [Wiktionary](https://en.wiktionary.org/), available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were taken from the kaikki.org copy of Wiktionary's data. The credit also appears in the footer of the Words page.
+Most word meanings are shortened from [Wiktionary](https://en.wiktionary.org/), available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were taken from the kaikki.org copy of Wiktionary's data. About 20 entries were written or reworded by hand. The credit also appears in the footer of the Words page.

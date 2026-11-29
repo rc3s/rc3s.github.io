@@ -203,6 +203,12 @@ button.word:hover {
   font-size: var(--text-base);
 }
 
+.card-long {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
 .card-meta {
   font-size: var(--text-sm);
   color: var(--ink-soft);

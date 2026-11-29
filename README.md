@@ -33,7 +33,8 @@ Lists are plain data files in `data/`, read by their page. The Words page reads 
 | --- | --- |
 | `word` | The word |
 | `status` | `new` (still learning) or `kept` |
-| `meaning` | Short meaning (optional, fine to leave blank for now) |
+| `meaning` | Short meaning, one line (optional) |
+| `long_meaning` | Longer meaning: part of speech, up to three senses, and word origin where known (optional) |
 | `why` | One line on why it's on the list (optional) |
 | `where_found` | Where you came across it (optional) |
 | `date_added` | `YYYY-MM-DD`, or `legacy` for words from before dates were tracked |
@@ -45,7 +46,7 @@ To add a word, add one row at the bottom of the file. A later row counts as newe
 Rules for CSV rows, because one slip shifts every column after it:
 
 - Always keep all 8 columns, even when some are empty: `Quay,new,"A landing place by the water.",,,2026-12-01,,`
-- Wrap the **meaning**, **why**, **where_found** and **note** fields in double quotes, since they often contain commas.
+- Wrap the **meaning**, **long_meaning**, **why**, **where_found** and **note** fields in double quotes, since they often contain commas.
 - If a quoted field itself needs a double quote, write it twice: `"he said ""no"""`.
 - Dates are `YYYY-MM-DD`. New words get the real date.
 - Blank lines are ignored.
@@ -54,4 +55,8 @@ The page shows a message naming the line of any row it can't read, and still sho
 
 ## Status
 
-Skeleton, the Words page (`personal/words/`) with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal (Personal links to Words). Meanings are blank for now, except nine written fresh as samples.
+Skeleton, the Words page (`personal/words/`) with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal. Meanings (short and long) are filled in from Wiktionary for 425 words; nine are still blank.
+
+## Credits
+
+Word meanings are shortened from [Wiktionary](https://en.wiktionary.org/), available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were taken from the kaikki.org copy of Wiktionary's data. The credit also appears in the footer of the Words page.

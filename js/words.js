@@ -1,6 +1,6 @@
 /* Words page: reads data/words.csv and draws it.
 
-   Columns: word, status, meaning, why, where_found, date_added, date_kept, note
+   Columns: word, status, meaning, long_meaning, why, where_found, date_added, date_kept, note
    status is "new" or "kept". Dates are YYYY-MM-DD, or "legacy" for words
    added before dates were tracked.
 
@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var COLS = ['word', 'status', 'meaning', 'why', 'where_found', 'date_added', 'date_kept', 'note'];
+  var COLS = ['word', 'status', 'meaning', 'long_meaning', 'why', 'where_found', 'date_added', 'date_kept', 'note'];
 
   /* ---------- CSV ---------- */
 
@@ -123,6 +123,7 @@
         word: word,
         status: status,
         meaning: get('meaning'),
+        longMeaning: get('long_meaning'),
         why: get('why'),
         where: get('where_found'),
         added: added,
@@ -170,7 +171,7 @@
   }
 
   function hasDetail(w) {
-    return !!(w.meaning || w.why || w.where || w.note || realDate(w.added) || realDate(w.kept));
+    return !!(w.meaning || w.longMeaning || w.why || w.where || w.note || realDate(w.added) || realDate(w.kept));
   }
 
   function el(tag, cls, text) {
@@ -218,6 +219,7 @@
   function buildCard(w) {
     var card = el('div', 'card');
     if (w.meaning) card.appendChild(el('p', 'card-meaning', w.meaning));
+    if (w.longMeaning) card.appendChild(el('p', 'card-long', w.longMeaning));
     if (w.why) card.appendChild(el('p', 'card-meta', 'Why: ' + w.why));
     if (w.where) card.appendChild(el('p', 'card-meta', 'Found in: ' + w.where));
     if (w.note) card.appendChild(el('p', 'card-meta', 'Note: ' + w.note));
@@ -298,7 +300,7 @@
     var q = norm(state.q.trim());
     var base = allWords.filter(function (w) {
       if (state.status !== 'all' && w.status !== state.status) return false;
-      return !q || norm(w.word).indexOf(q) !== -1 || norm(w.meaning).indexOf(q) !== -1;
+      return !q || norm(w.word).indexOf(q) !== -1 || norm(w.meaning).indexOf(q) !== -1 || norm(w.longMeaning).indexOf(q) !== -1;
     });
 
     var avail = {};

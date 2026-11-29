@@ -1,6 +1,6 @@
 /* Words page: reads data/words.csv and draws it.
 
-   Columns: word, status, meaning, why, where_found, date_added, date_kept, note
+   Columns: word, status, meaning, long_meaning, why, where_found, date_added, date_kept, note
    status is "new" or "kept". Dates are YYYY-MM-DD, or "legacy" for words
    added before dates were tracked.
 
@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var COLS = ['word', 'status', 'meaning', 'why', 'where_found', 'date_added', 'date_kept', 'note'];
+  var COLS = ['word', 'status', 'meaning', 'long_meaning', 'why', 'where_found', 'date_added', 'date_kept', 'note'];
 
   /* ---------- CSV ---------- */
 
@@ -123,6 +123,7 @@
         word: word,
         status: status,
         meaning: get('meaning'),
+        longMeaning: get('long_meaning'),
         why: get('why'),
         where: get('where_found'),
         added: added,
@@ -170,7 +171,7 @@
   }
 
   function hasDetail(w) {
-    return !!(w.meaning || w.why || w.where || w.note || realDate(w.added) || realDate(w.kept));
+    return !!(w.meaning || w.longMeaning || w.why || w.where || w.note || realDate(w.added) || realDate(w.kept));
   }
 
   function el(tag, cls, text) {
@@ -218,6 +219,7 @@
   function buildCard(w) {
     var card = el('div', 'card');
     if (w.meaning) card.appendChild(el('p', 'card-meaning', w.meaning));
+    if (w.longMeaning) card.appendChild(el('p', 'card-long', w.longMeaning));
     if (w.why) card.appendChild(el('p', 'card-meta', 'Why: ' + w.why));
     if (w.where) card.appendChild(el('p', 'card-meta', 'Found in: ' + w.where));
     if (w.note) card.appendChild(el('p', 'card-meta', 'Note: ' + w.note));
@@ -245,10 +247,12 @@
     btn.setAttribute('aria-controls', id);
     li.appendChild(btn);
 
-    // Quiet preview on desktop hover or keyboard focus. The same text is in
-    // the card, so it is hidden from screen readers to avoid reading it twice.
+    // Quiet preview of the short meaning: on hover or keyboard focus with a
+    // mouse, and on the first tap with a finger. The same text is in the card,
+    // so it is hidden from screen readers to avoid reading it twice.
+    var peek = null;
     if (w.meaning) {
-      var peek = el('span', 'peek', w.meaning);
+      peek = el('span', 'peek', w.meaning);
       peek.setAttribute('aria-hidden', 'true');
       li.appendChild(peek);
     }
@@ -258,14 +262,32 @@
     card.hidden = true;
     li.appendChild(card);
 
+    function setPeeking(on) {
+      if (on) {
+        Array.prototype.forEach.call(document.querySelectorAll('.word-item.peeking'), function (o) {
+          if (o !== li) o.classList.remove('peeking');
+        });
+      }
+      li.classList.toggle('peeking', on);
+    }
     function setOpen(open) {
       card.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
       li.classList.toggle('open', open);
+      if (open) setPeeking(false);
     }
-    btn.addEventListener('click', function () { setOpen(card.hidden); });
+    // Touch: first tap shows the short meaning, second tap opens the card,
+    // third tap closes it. Mouse and keyboard open the card straight away
+    // (the mouse has already seen the hover preview).
+    btn.addEventListener('click', function (e) {
+      if (!card.hidden) return setOpen(false);
+      if (peek && e.pointerType === 'touch' && !li.classList.contains('peeking')) return setPeeking(true);
+      setOpen(true);
+    });
     li.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !card.hidden) { setOpen(false); btn.focus(); }
+      if (e.key !== 'Escape') return;
+      if (!card.hidden) { setOpen(false); btn.focus(); }
+      else if (li.classList.contains('peeking')) { setPeeking(false); btn.focus(); }
     });
     return li;
   }
@@ -298,7 +320,7 @@
     var q = norm(state.q.trim());
     var base = allWords.filter(function (w) {
       if (state.status !== 'all' && w.status !== state.status) return false;
-      return !q || norm(w.word).indexOf(q) !== -1 || norm(w.meaning).indexOf(q) !== -1;
+      return !q || norm(w.word).indexOf(q) !== -1 || norm(w.meaning).indexOf(q) !== -1 || norm(w.longMeaning).indexOf(q) !== -1;
     });
 
     var avail = {};

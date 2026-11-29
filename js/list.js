@@ -15,7 +15,8 @@
      RCList.register('name', {
        prepare(rows, ctx)   optional, once, after validation and before search,
                             filtering and sorting; may add computed fields to
-                            rows and report a bad row with ctx.problem(row, msg)
+                            rows and report a bad row with ctx.problem(row, msg);
+                            ctx.rerender() is not ready yet at this point
        searchText(row)      optional, text to search instead of the registry's
                             "search" fields
        setup(ctx)           optional, once: build the parts that stay
@@ -332,16 +333,19 @@
         rerender: render
       };
 
+      // Set up before prepare() runs, so a renderer's prepare can call
+      // ctx.isUnfiltered(). (ctx.rerender() needs the page built, so it is
+      // for setup() and later.)
+      var chipFilters = (spec.filters || []).filter(function (f) { return f.type === 'chips'; });
+      var letterFilter = (spec.filters || []).filter(function (f) { return f.type === 'letter'; })[0] || null;
+      chipFilters.forEach(function (f) { state.filters[f.field] = 'all'; });
+
       if (renderer.prepare) {
         renderer.prepare(rows, ctx);
         rows = ctx.rows = rows.filter(function (r) { return !r._bad; });
       }
       showProblems(problems, spec, fileName);
       if (!rows.length) return showError('No ' + spec.noun + ' to show yet: ' + fileName + ' has no readable rows.');
-
-      var chipFilters = (spec.filters || []).filter(function (f) { return f.type === 'chips'; });
-      var letterFilter = (spec.filters || []).filter(function (f) { return f.type === 'letter'; })[0] || null;
-      chipFilters.forEach(function (f) { state.filters[f.field] = 'all'; });
 
       /* Controls: built once, so focus stays where it is while the results redraw. */
       var controls = el('div', 'controls');

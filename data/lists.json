@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "words",
+    "title": "Words",
+    "noun": "words",
+    "file": "words.csv",
+    "format": "csv",
+    "id_prefix": "w",
+    "sort": { "field": "word", "dir": "asc" },
+    "search": ["word", "meaning", "long_meaning"],
+    "search_label": "Search words and meanings",
+    "filters": [
+      { "type": "chips", "field": "status", "label": "Show", "values": ["new", "kept"] },
+      { "type": "letter", "field": "word", "label": "Filter by first letter" }
+    ],
+    "fields": [
+      { "name": "id", "type": "id", "required": true },
+      { "name": "word", "type": "text", "required": true },
+      { "name": "status", "type": "enum", "required": true, "values": ["new", "kept"] },
+      { "name": "meaning", "type": "text" },
+      { "name": "long_meaning", "type": "text" },
+      { "name": "why", "type": "text" },
+      { "name": "where_found", "type": "text" },
+      { "name": "date_added", "type": "date", "allow": ["legacy"], "default": "legacy" },
+      { "name": "date_kept", "type": "date", "allow": ["legacy"] },
+      { "name": "note", "type": "text" }
+    ],
+    "renderer": "words"
+  }
+]

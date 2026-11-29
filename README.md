@@ -54,4 +54,4 @@ The page shows a message naming the line of any row it can't read, and still sho
 
 ## Status
 
-Skeleton plus the Words page (`personal/words/`), now showing the full list (429 words) from `data/words.csv`. Meanings are blank for now, except nine written fresh as samples; the rest will be filled in later from a source whose licence allows it.
+Skeleton plus the Words page (`personal/words/`), now showing the full list (432 words) from `data/words.csv`. Meanings are blank for now, except nine written fresh as samples; the rest will be filled in later from a source whose licence allows it.

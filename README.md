@@ -16,9 +16,9 @@ It is plain HTML, CSS and a little JavaScript. There is no build step: whatever 
 
 | Folder | What lives there |
 | --- | --- |
-| `css/` | `tokens.css` (colours, type, spacing), `base.css` (page layout) and one stylesheet per page, like `words.css` |
-| `js/` | Scripts for the interactive pages |
-| `data/` | The lists the site reads: words, restaurants, commonplace book |
+| `css/` | `tokens.css` (colours, type, spacing), `base.css` (page layout), `list.css` (shared by every list page) and one stylesheet per list that needs its own layout, like `words.css` |
+| `js/` | `list.js` is the shared list engine; `lists/` holds one optional layout script per list, like `lists/words.js` |
+| `data/` | `lists.json` (the registry of lists) and the lists themselves: words now; restaurants and the commonplace book later |
 | `work/` | Case-study pages |
 | `personal/` | Personal pages and project write-ups |
 | `img/` | Images (compress before adding) |
@@ -27,10 +27,11 @@ Links between pages are relative, so the site keeps working if the repo is renam
 
 ## Editing a list
 
-Lists are plain data files in `data/`, read by their page. The Words page reads `data/words.csv`, one word per row, with these columns:
+Lists are plain data files in `data/`, read by their page through the shared engine. The Words page reads `data/words.csv`, one word per row, with these columns:
 
 | Column | What goes in it |
 | --- | --- |
+| `id` | `w-0001` and up. Unique, never reused. A new word gets the next number after the last one in the file |
 | `word` | The word |
 | `status` | `new` (still learning) or `kept` |
 | `meaning` | Short meaning, one line (optional) |
@@ -45,17 +46,41 @@ To add a word, add one row at the bottom of the file. A later row counts as newe
 
 Rules for CSV rows, because one slip shifts every column after it:
 
-- Always keep all 8 columns, even when some are empty: `Quay,new,"A landing place by the water.",,,2026-12-01,,`
+- Always keep all 10 columns, even when some are empty: `w-0435,Quay,new,"A landing place by the water.",,,,2026-12-01,,`
 - Wrap the **meaning**, **long_meaning**, **why**, **where_found** and **note** fields in double quotes, since they often contain commas.
 - If a quoted field itself needs a double quote, write it twice: `"he said ""no"""`.
 - Dates are `YYYY-MM-DD`. New words get the real date.
 - Blank lines are ignored.
 
-The page shows a message naming the line of any row it can't read, and still shows the rest of the list.
+The page shows a message naming the line of any row it can't read (a repeated `id` counts), and still shows the rest of the list.
+
+## How to add a list
+
+Every list page is the same engine reading a different data file, so a new list is mostly data. Say the new list is called `restaurants`:
+
+1. **Make its data file** in `data/`, as `restaurants.csv` (flat lists) or `restaurants.json` (lists with nested items). Give every entry the common fields: `id`, `date_added`, `status`, `tags` and `note`, plus whatever the list needs. Ids look like `r-0001`, never repeat, and are never reused. In JSON files, use 2-space indentation and the same key order on every entry.
+2. **Add one entry to `data/lists.json`**, copying the `words` entry and changing it:
+
+   | Key | What it is |
+   | --- | --- |
+   | `slug`, `title`, `noun` | The folder name, the heading, and the plural word used in messages ("No restaurants match.") |
+   | `file`, `format` | The data file's name (relative to `data/`) and `csv` or `json` |
+   | `items` | JSON only, optional: the name of the list inside the file, when the file is an object like `{ "entries": [...] }` |
+   | `id_prefix` | The letter before the number in ids (`r` for `r-0001`) |
+   | `sort` | The field to sort by and `asc` or `desc` |
+   | `search`, `search_label` | The fields the search box looks in, and its placeholder (optional) |
+   | `filters` | `chips` (a button per value, e.g. status) and `letter` (a first-letter strip) |
+   | `fields` | Every column, in order, with its type: `id`, `text`, `enum` (with `values`) or `date` (`allow: ["legacy"]` and `default` are optional). A row that breaks these rules is skipped and named on the page |
+   | `renderer` | `null` for the plain list of cards, or the name of a layout script (step 4) |
+
+3. **Copy `personal/words/` to `personal/restaurants/`.** Change the title, heading and intro line in the copy, and change `data-list="words"` to `data-list="restaurants"`. Remove the `words.css` link and the `words.js` script line unless the list has its own versions.
+4. **Optional: a layout script**, `js/lists/restaurants.js`, when the list needs more than a plain list of cards (grouped by place, shelves, a toggle). Copy `js/lists/words.js` and see the comment at the top of `js/list.js` for what a layout script can provide. Add its `<script>` line to the stub page after `list.js`, and put its styles in `css/restaurants.css`.
+
+The page address can set filters: `personal/restaurants/?type=cheap` shows only entries whose `type` is `cheap`, as long as `type` is one of the list's `chips` filters. Unknown names and values in the address are ignored.
 
 ## Status
 
-Skeleton, the Words page (`personal/words/`) with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
+Skeleton, the shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
 
 ## Credits
 

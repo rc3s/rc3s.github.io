@@ -2,7 +2,7 @@
 
 Personal portfolio site of Richard Sidoli III. Live at https://rc3s.github.io/.
 
-It is plain HTML, CSS and a little JavaScript. There is no build step: whatever is on `main` is what GitHub Pages publishes, usually within a minute or two.
+It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-in builder) used only for case-study pages. GitHub builds the site on every merge to `main`, usually within a minute or two; there is nothing to install. Files without a front-matter block (the two `---` lines at the top) are published exactly as they are. If a build fails, the live site stays on its last good version and the pull request shows a failed check.
 
 ## How changes get made
 
@@ -19,7 +19,10 @@ It is plain HTML, CSS and a little JavaScript. There is no build step: whatever 
 | `css/` | `tokens.css` (colours, type, spacing), `base.css` (page layout), `list.css` (shared by every list page) and one stylesheet per list that needs its own layout, like `words.css` |
 | `js/` | `list.js` is the shared list engine; `lists/` holds one optional layout script per list, like `lists/words.js` |
 | `data/` | `lists.json` (the registry of lists) and the lists themselves: words now; restaurants and the commonplace book later |
-| `work/` | Case-study pages |
+| `work/` | The Work index page |
+| `_work/` | Case studies, one Markdown file each, published at `/work/<file name>/` |
+| `_layouts/` | Shared page layouts: `default.html` (header, nav, footer) and `case-study.html` |
+| `_includes/` | Small reusable pieces, like `figure.html` for an image or a placeholder slot |
 | `personal/` | Personal pages and project write-ups |
 | `img/` | Images (compress before adding) |
 
@@ -85,3 +88,10 @@ Skeleton, the shared list engine (`js/list.js`, with the registry in `data/lists
 ## Credits
 
 Most word meanings are shortened from [Wiktionary](https://en.wiktionary.org/), available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were taken from the kaikki.org copy of Wiktionary's data. About 20 entries were written or reworded by hand. The credit also appears in the footer of the Words page.
+
+## Adding a case study
+
+1. Copy `_work/sciencenter.md` to `_work/<short-name>.md`.
+2. Change the front matter (title, subtitle, summary, hero) and the sections below it.
+3. Image slots use `{% include figure.html ... %}`; leave `src` out for a grey placeholder.
+4. Keep `draft_page: true` until the real copy and images are in; it stops search engines indexing the page.

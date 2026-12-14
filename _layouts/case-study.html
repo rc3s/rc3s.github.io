@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{%- comment -%}
+  Case-study shell (backlog item 8). Structure 1, story arc:
+  title and subtitle, summary strip, hero image, then the study's own
+  sections from its Markdown file, then a link back to Work.
+  Every value comes from the study's front matter; see _work/sciencenter.md.
+{%- endcomment -%}
+<article class="case-study">
+  <header class="cs-header">
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="lede">{{ page.subtitle }}</p>{% endif %}
+  </header>
+
+  {% if page.summary %}
+  <dl class="cs-summary">
+    <div><dt>Role</dt><dd>{{ page.summary.role }}</dd></div>
+    <div><dt>Team</dt><dd>{{ page.summary.team }}</dd></div>
+    <div><dt>Timeline</dt><dd>{{ page.summary.timeline }}</dd></div>
+    <div><dt>Result</dt><dd>{{ page.summary.result }}</dd></div>
+  </dl>
+  {% endif %}
+
+  {% if page.hero %}
+    {% include figure.html src=page.hero.src alt=page.hero.alt caption=page.hero.caption ratio="16 / 9" label=page.hero.label class="cs-figure--hero" %}
+  {% endif %}
+
+  <div class="cs-body">
+    {{ content }}
+  </div>
+
+  <nav class="cs-next" aria-label="More work">
+    <a href="{{ '/work/' | relative_url }}">Back to all work</a>
+  </nav>
+</article>

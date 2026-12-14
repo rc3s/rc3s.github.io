@@ -1,0 +1,20 @@
+{%- comment -%}
+  An image slot. With a src it shows the image; without one it shows a grey
+  placeholder of the same shape, labelled, so the page layout holds while
+  photos are still being chosen.
+
+  {% include figure.html src="/img/work/sciencenter/hero.jpg" alt="..." caption="..." ratio="4 / 3" label="Slot 2a · v1 table" %}
+{%- endcomment -%}
+{%- assign ratio = include.ratio | default: "4 / 3" -%}
+<figure class="cs-figure {{ include.class }}">
+  {%- if include.src and include.src != "" %}
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt }}" loading="lazy" style="aspect-ratio: {{ ratio }}">
+  {%- else %}
+  <div class="cs-slot" style="aspect-ratio: {{ ratio }}" role="img" aria-label="Image to come: {{ include.label }}">
+    <span>{{ include.label }}</span>
+  </div>
+  {%- endif %}
+  {%- if include.caption and include.caption != "" %}
+  <figcaption>{{ include.caption }}</figcaption>
+  {%- endif %}
+</figure>

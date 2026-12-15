@@ -1,0 +1,33 @@
+# Jekyll settings (backlog item 8: case-study template).
+#
+# Only files that start with a front-matter block (two lines of ---) are
+# processed. Every other file, including the existing HTML pages, the CSS,
+# the JavaScript and data/words.csv, is published exactly as it is.
+
+title: Richard Sidoli III
+
+# Leave empty for rc3s.github.io or a custom domain. Layouts build their
+# links with relative_url, so this is the one line to change if the site
+# ever moves under a sub-path.
+baseurl: ""
+
+# Case studies: one Markdown file per study in _work/, published at
+# /work/<file name>/ using the case-study layout.
+collections:
+  work:
+    output: true
+    permalink: /work/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: work
+    values:
+      layout: case-study
+      nav: work
+      styles:
+        - /css/case-study.css
+
+# Repo notes that should not be published.
+exclude:
+  - README.md

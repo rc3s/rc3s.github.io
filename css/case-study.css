@@ -1,0 +1,123 @@
+/* Case-study pages (backlog item 8).
+   Structure only: every color, size and gap comes from tokens.css, so the
+   design pass (item 6) restyles these pages without touching this file. */
+
+.case-study {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.cs-header h1 {
+  margin-bottom: var(--space-2);
+}
+
+.cs-header .lede {
+  margin: 0;
+}
+
+/* Summary strip: four cells, two per row on narrow screens. */
+.cs-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.cs-summary > div {
+  padding: var(--space-3);
+  border-left: 1px solid var(--line);
+}
+
+.cs-summary > div:first-child {
+  border-left: 0;
+}
+
+.cs-summary dt {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.cs-summary dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 40rem) {
+  .cs-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cs-summary > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .cs-summary > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Sections written in the study's Markdown file. */
+.cs-body h2 {
+  font-size: var(--text-xl);
+  line-height: 1.25;
+  margin: var(--space-5) 0 var(--space-3);
+}
+
+.cs-body h2:first-child {
+  margin-top: 0;
+}
+
+/* Images and placeholder slots. */
+.cs-figure {
+  margin: var(--space-4) 0;
+}
+
+.cs-figure img,
+.cs-slot {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.cs-slot {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  text-align: center;
+  padding: var(--space-3);
+}
+
+.cs-figure figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* Two slots side by side, stacked on narrow screens. */
+.cs-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.cs-pair .cs-figure {
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .cs-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cs-next {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-3);
+  font-size: var(--text-sm);
+}

@@ -3,7 +3,7 @@
 # The words are drafted and approved in the "Page copy" tab of
 # RC_PORTFOLIO_Case Study Drafts first; this file only places them.
 
-title: "The Shape Factory: an exhibit about how we recognise objects"
+title: "The Shape Factory: an exhibit about how we recognize objects"
 subtitle: "A children's science exhibit where kids build rubber ducks from 2D shapes and a prop factory makes them real."
 description: "Case study: The Shape Factory, a children's exhibit on object recognition built with the Sciencenter in Ithaca."
 

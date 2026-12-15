@@ -16,7 +16,7 @@ It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-
 
 | Folder | What lives there |
 | --- | --- |
-| `css/` | `tokens.css` (colours, type, spacing), `base.css` (page layout), `list.css` (shared by every list page) and one stylesheet per list that needs its own layout, like `words.css` |
+| `css/` | `tokens.css` (colors, type, spacing), `base.css` (page layout), `list.css` (shared by every list page) and one stylesheet per list that needs its own layout, like `words.css` |
 | `js/` | `list.js` is the shared list engine; `lists/` holds one optional layout script per list, like `lists/words.js` |
 | `data/` | `lists.json` (the registry of lists) and the lists themselves: words now; restaurants and the commonplace book later |
 | `work/` | The Work index page |

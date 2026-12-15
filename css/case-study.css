@@ -121,3 +121,15 @@
   padding-top: var(--space-3);
   font-size: var(--text-sm);
 }
+
+/* Paragraph roles (content PR). Leads read as short headlines; details are
+   plain paragraphs until the design pass decides how each one behaves. */
+.cs-body .lead {
+  font-weight: 600;
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.cs-pair {
+  margin: var(--space-4) 0;
+}

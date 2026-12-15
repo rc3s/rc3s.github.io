@@ -1,0 +1,8 @@
+{%- comment -%}
+  A word that may later open in place to show a short note (an "inline
+  expander"). For now it renders as the plain word; the note is stored in a
+  data attribute so the design pass can decide how to show it.
+
+  {% include aside.html term="geons" note="The basic 3D shapes ..." %}
+{%- endcomment -%}
+<span class="cs-aside" data-note="{{ include.note | escape }}">{{ include.term }}</span>

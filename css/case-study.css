@@ -133,3 +133,129 @@
 .cs-pair {
   margin: var(--space-4) 0;
 }
+
+/* Images PR (2026-12-16). */
+
+/* A document or printable shown whole inside its slot, not cropped. */
+.cs-figure--contain img {
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+/* A portrait (3:4) photo on its own: about 60% of the column on wide
+   screens, full width on phones. */
+.cs-figure--portrait {
+  max-width: 60%;
+  margin-inline: auto;
+}
+
+@media (max-width: 40rem) {
+  .cs-figure--portrait {
+    max-width: none;
+  }
+}
+
+/* Three frames in a row (the duck sequence), one column on phones. */
+.cs-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.cs-strip .cs-figure {
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .cs-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A small caption set inside the image, bottom left, as real text. */
+.cs-figure--overlay {
+  position: relative;
+}
+
+.cs-figure--overlay figcaption {
+  position: absolute;
+  left: 0.75em;
+  bottom: 0.5em;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: #7a6a55;
+}
+
+/* Carousel: two or three views of one thing in a single slot. A native
+   sideways scroller with snap points; buttons and a counter below. */
+.cs-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cs-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cs-carousel-track > img {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.cs-carousel-track:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.cs-carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.cs-carousel-nav[hidden] {
+  display: none;
+}
+
+.cs-carousel-nav button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--surface, #fff);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-carousel-track {
+    scroll-behavior: auto;
+  }
+}
+
+/* A portrait photo floated beside its paragraph on wide screens, so the
+   text wraps around it; full width on phones. Headings and other figures
+   clear it so nothing slides underneath. */
+@media (min-width: 48rem) {
+  .cs-figure--float {
+    float: right;
+    width: 36%;
+    margin: 0.35rem 0 var(--space-3) var(--space-4);
+  }
+}
+
+.cs-body h2,
+.cs-body .cs-pair,
+.cs-body .cs-strip,
+.cs-body .cs-figure:not(.cs-figure--float) {
+  clear: both;
+}

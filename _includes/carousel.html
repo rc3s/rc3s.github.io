@@ -1,0 +1,56 @@
+{%- comment -%}
+  Two or three views of one thing in a single slot, clicked or swiped through.
+  Works without JavaScript as a sideways scroller; the script adds the
+  previous/next buttons' behaviour and the "1 / 2" counter.
+
+  {% include carousel.html label="The factory prop, front and back" ratio="4 / 3"
+     src1="/img/..." alt1="..." src2="/img/..." alt2="..." src3="" alt3="" %}
+{%- endcomment -%}
+{%- assign ratio = include.ratio | default: "4 / 3" -%}
+{%- assign n = 2 -%}{%- if include.src3 and include.src3 != "" -%}{%- assign n = 3 -%}{%- endif -%}
+<figure class="cs-figure cs-carousel {{ include.class }}" role="group" aria-roledescription="carousel" aria-label="{{ include.label }}">
+  <div class="cs-carousel-track" tabindex="0">
+    <img src="{{ include.src1 | relative_url }}" alt="{{ include.alt1 }}" loading="lazy" style="aspect-ratio: {{ ratio }}">
+    <img src="{{ include.src2 | relative_url }}" alt="{{ include.alt2 }}" loading="lazy" style="aspect-ratio: {{ ratio }}">
+    {%- if n == 3 %}
+    <img src="{{ include.src3 | relative_url }}" alt="{{ include.alt3 }}" loading="lazy" style="aspect-ratio: {{ ratio }}">
+    {%- endif %}
+  </div>
+  <div class="cs-carousel-nav" hidden>
+    <button type="button" class="cs-carousel-prev" aria-label="Previous view">&larr;</button>
+    <span class="cs-carousel-count" aria-live="polite">1 / {{ n }}</span>
+    <button type="button" class="cs-carousel-next" aria-label="Next view">&rarr;</button>
+  </div>
+  {%- if include.caption and include.caption != "" %}
+  <figcaption>{{ include.caption }}</figcaption>
+  {%- endif %}
+</figure>
+<script>
+(function () {
+  var all = document.querySelectorAll('.cs-carousel:not([data-ready])');
+  all.forEach(function (box) {
+    box.setAttribute('data-ready', '');
+    var track = box.querySelector('.cs-carousel-track');
+    var slides = track.children;
+    var nav = box.querySelector('.cs-carousel-nav');
+    var count = box.querySelector('.cs-carousel-count');
+    var at = 0;
+    function go(i) {
+      at = (i + slides.length) % slides.length;
+      track.scrollTo({ left: slides[at].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    }
+    track.addEventListener('scroll', function () {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== at) { at = i; }
+      count.textContent = (at + 1) + ' / ' + slides.length;
+    });
+    box.querySelector('.cs-carousel-prev').addEventListener('click', function () { go(at - 1); });
+    box.querySelector('.cs-carousel-next').addEventListener('click', function () { go(at + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+    });
+    nav.hidden = false;
+  });
+})();
+</script>

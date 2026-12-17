@@ -110,13 +110,13 @@ Children pick a 2D photo of a real rubber duck they favor, find the shapes that 
 
 {% include figure.html src="/img/work/sciencenter/certificate.png" alt="Duck Certificate with fields for the duck name and guardian signature and checkboxes for shapes and colors." class="cs-figure--contain cs-figure--portrait" %}
 
+{% include figure.html src="/img/work/sciencenter/v3-entrance.jpg" alt="Wide view of the finished exhibit with the Shape Factory pole signs, brick-wall display and cardboard factory beside the craft bench." ratio="3 / 4" class="cs-figure--float" %}
+
 A take-home certificate and simple wayfinding let children run the loop alone.
 {: .lead}
 
 Each child took home their duck and a Duck Certificate asking which shapes and colors they had found. The final version added Shape Finder tubes, a "calibrate the system" button panel and guide arrows, so children could find their own way through.
 {: .detail}
-
-{% include figure.html src="/img/work/sciencenter/v3-entrance.jpg" alt="Wide view of the finished exhibit with the Shape Factory pole signs, brick-wall display and cardboard factory beside the craft bench." ratio="3 / 4" class="cs-figure--portrait" %}
 
 ## Outcome
 

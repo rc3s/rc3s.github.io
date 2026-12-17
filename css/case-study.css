@@ -241,3 +241,21 @@
     scroll-behavior: auto;
   }
 }
+
+/* A portrait photo floated beside its paragraph on wide screens, so the
+   text wraps around it; full width on phones. Headings and other figures
+   clear it so nothing slides underneath. */
+@media (min-width: 48rem) {
+  .cs-figure--float {
+    float: right;
+    width: 36%;
+    margin: 0.35rem 0 var(--space-3) var(--space-4);
+  }
+}
+
+.cs-body h2,
+.cs-body .cs-pair,
+.cs-body .cs-strip,
+.cs-body .cs-figure:not(.cs-figure--float) {
+  clear: both;
+}

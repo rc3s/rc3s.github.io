@@ -103,7 +103,7 @@ Children pick a 2D photo of a real rubber duck they favor, find the shapes that 
 {: .detail}
 
 <div class="cs-strip">
-{% include figure.html src="/img/work/sciencenter/duck-5.svg" alt="Five flat paper shapes, a half-circle, rectangle and three circles, loosely suggesting a duck." ratio="1 / 1" caption="5 shapes" class="cs-figure--overlay" %}
+{% include figure.html src="/img/work/sciencenter/duck-5.svg" alt="Five flat paper shapes, a rectangle, two circles and two half-circles, one of them an orange beak, loosely suggesting a duck." ratio="1 / 1" caption="5 shapes" class="cs-figure--overlay" %}
 {% include figure.html src="/img/work/sciencenter/duck-35.svg" alt="Thirty-five flat paper shapes forming a rough yellow duck." ratio="1 / 1" caption="35 shapes" class="cs-figure--overlay" %}
 {% include figure.html src="/img/work/sciencenter/duck-100.svg" alt="One hundred flat paper shapes forming a clear yellow rubber duck with an orange beak." ratio="1 / 1" caption="100 shapes" class="cs-figure--overlay" %}
 </div>

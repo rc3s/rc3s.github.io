@@ -80,7 +80,7 @@ I worked across every stage, from the topic research and brainstorming to develo
 
 <div class="cs-pair">
 {% include figure.html src="/img/work/sciencenter/process-a.jpg" alt="Child-height table covered in sorted colored paper scraps in front of a brick wall hung with rubber duck photos and example drawings." %}
-{% include figure.html src="/img/work/sciencenter/factory.jpg" alt="Cardboard factory with paper windows, orange-striped chimneys and pink tissue-paper smoke on a brick-patterned table in the exhibit room." %}
+{% include carousel.html label="The factory prop, front and back" src1="/img/work/sciencenter/factory.jpg" alt1="Front of the cardboard factory with paper windows, orange-striped chimneys and pink tissue-paper smoke on a brick-patterned table in the exhibit room." src2="/img/work/sciencenter/factory-back.jpg" alt2="Back of the cardboard factory showing the open cutaway, black tubing, orange-banded chimneys and pink tissue-paper smoke." %}
 </div>
 
 Fewer, more versatile shapes would have taught us more.
@@ -108,10 +108,7 @@ Children pick a 2D photo of a real rubber duck they favor, find the shapes that 
 {% include figure.html src="/img/work/sciencenter/duck-100.svg" alt="One hundred flat paper shapes forming a clear yellow rubber duck with an orange beak." ratio="1 / 1" caption="100 shapes" class="cs-figure--overlay" %}
 </div>
 
-<div class="cs-pair">
-{% include figure.html src="/img/work/sciencenter/factory-back.jpg" alt="Rear of the cardboard factory showing the open cutaway, black tubing, orange-banded chimneys and pink tissue-paper smoke." %}
-{% include figure.html src="/img/work/sciencenter/certificate.png" alt="Duck Certificate with fields for the duck name and guardian signature and checkboxes for shapes and colors." class="cs-figure--contain" %}
-</div>
+{% include figure.html src="/img/work/sciencenter/certificate.png" alt="Duck Certificate with fields for the duck name and guardian signature and checkboxes for shapes and colors." class="cs-figure--contain cs-figure--portrait" %}
 
 A take-home certificate and simple wayfinding let children run the loop alone.
 {: .lead}

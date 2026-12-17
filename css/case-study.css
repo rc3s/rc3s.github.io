@@ -187,3 +187,57 @@
   font-size: var(--text-sm);
   color: #7a6a55;
 }
+
+/* Carousel: two or three views of one thing in a single slot. A native
+   sideways scroller with snap points; buttons and a counter below. */
+.cs-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cs-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cs-carousel-track > img {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.cs-carousel-track:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.cs-carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.cs-carousel-nav[hidden] {
+  display: none;
+}
+
+.cs-carousel-nav button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--surface, #fff);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-carousel-track {
+    scroll-behavior: auto;
+  }
+}

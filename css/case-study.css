@@ -133,3 +133,57 @@
 .cs-pair {
   margin: var(--space-4) 0;
 }
+
+/* Images PR (2026-12-16). */
+
+/* A document or printable shown whole inside its slot, not cropped. */
+.cs-figure--contain img {
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+/* A portrait (3:4) photo on its own: about 60% of the column on wide
+   screens, full width on phones. */
+.cs-figure--portrait {
+  max-width: 60%;
+  margin-inline: auto;
+}
+
+@media (max-width: 40rem) {
+  .cs-figure--portrait {
+    max-width: none;
+  }
+}
+
+/* Three frames in a row (the duck sequence), one column on phones. */
+.cs-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.cs-strip .cs-figure {
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .cs-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A small caption set inside the image, bottom left, as real text. */
+.cs-figure--overlay {
+  position: relative;
+}
+
+.cs-figure--overlay figcaption {
+  position: absolute;
+  left: 0.75em;
+  bottom: 0.5em;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: #7a6a55;
+}

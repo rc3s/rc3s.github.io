@@ -16,7 +16,7 @@ It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-
 
 | Folder | What lives there |
 | --- | --- |
-| `css/` | `tokens.css` (colors, type, spacing), `base.css` (page layout), `list.css` (shared by every list page) and one stylesheet per list that needs its own layout, like `words.css` |
+| `css/` | `tokens.css` (colors, type, spacing), `base.css` (page layout), `list.css` (shared by every list page), `case-study.css`, `work.css` (the Work index) and one stylesheet per list that needs its own layout, like `words.css` |
 | `js/` | `list.js` is the shared list engine; `lists/` holds one optional layout script per list, like `lists/words.js` |
 | `data/` | `lists.json` (the registry of lists) and the lists themselves: words now; restaurants and the commonplace book later |
 | `work/` | The Work index page |
@@ -24,7 +24,8 @@ It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-
 | `_layouts/` | Shared page layouts: `default.html` (header, nav, footer) and `case-study.html` |
 | `_includes/` | Small reusable pieces, like `figure.html` for an image or a placeholder slot |
 | `personal/` | Personal pages and project write-ups |
-| `img/` | Images (compress before adding) |
+| `img/` | Images (compress before adding); case-study images in `img/work/<study>/` |
+| `_tools/` | Code that makes site graphics, not published (Jekyll skips `_` folders); see `_tools/sciencenter-graphics/README.md` |
 
 Links between pages are relative, so the site keeps working if the repo is renamed or a custom domain is added.
 

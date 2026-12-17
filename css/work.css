@@ -1,0 +1,78 @@
+/* Work index: spotlight cards and the All experience list.
+   Kept plain on purpose; the design pass (tokens.css) sets the look. */
+
+.spotlights {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-3);
+}
+
+.spot,
+.spot > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.spot {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: var(--space-3);
+}
+
+.spot > a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.spot > a:hover .spot-title,
+.spot > a:focus-visible .spot-title {
+  text-decoration: underline;
+}
+
+.spot img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+}
+
+.spot--live {
+  grid-column: 1 / -1;
+}
+
+.spot-eyebrow,
+.spot-status {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.spot-title {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.spot-status {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.exp {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+}
+
+.exp li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.exp li span {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}

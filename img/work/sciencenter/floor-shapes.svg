@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 177 1204 903" width="1600" height="1200" role="img" aria-label="Seven cut-paper shapes: a blue rectangle, orange triangle, green quadrilateral, red square, pink triangle, yellow circle and a cyan rounded piece">
+<rect x="-2" y="177" width="1204" height="903" fill="#f4efe6"/>
+<g transform="translate(7,9)" fill="#3c2814" fill-opacity="0.13">
+<path d="M105,455 L260,460 L255,868 L88,865 Z" transform="translate(0, -40)"/>
+<path d="M470,430 L615,503 L405,570 Z" transform="translate(40, -65)"/>
+<path d="M657,518 L877,615 L882,985 L675,1093 Z" transform="translate(230, -88)"/>
+<path d="M352,688 L568,688 L575,893 L358,903 Z" transform="translate(60, -70)"/>
+<path d="M193,980 L382,1018 L255,1145 Z" transform="translate(-20, -140)"/>
+<path d="M470,1050 a75,72 0 1,0 150,0 a75,72 0 1,0 -150,0 Z" transform="translate(100, -120)"/>
+<path d="M602,340 C618,300 632,268 650,255 C662,246 680,244 700,248 L812,276 C838,284 852,312 855,345 L852,420 Z" transform="translate(150, -20)"/>
+</g>
+<path d="M105,455 L260,460 L255,868 L88,865 Z" fill="#3f72d6" transform="translate(0, -40)"><title>blue rectangle</title></path>
+<path d="M470,430 L615,503 L405,570 Z" fill="#ea7324" transform="translate(40, -65)"><title>orange triangle</title></path>
+<path d="M657,518 L877,615 L882,985 L675,1093 Z" fill="#4cc66a" transform="translate(230, -88)"><title>green quadrilateral</title></path>
+<path d="M352,688 L568,688 L575,893 L358,903 Z" fill="#c03a30" transform="translate(60, -70)"><title>red square</title></path>
+<path d="M193,980 L382,1018 L255,1145 Z" fill="#f6c2ab" transform="translate(-20, -140)"><title>pink triangle</title></path>
+<path d="M470,1050 a75,72 0 1,0 150,0 a75,72 0 1,0 -150,0 Z" fill="#f8d936" transform="translate(100, -120)"><title>yellow circle</title></path>
+<path d="M602,340 C618,300 632,268 650,255 C662,246 680,244 700,248 L812,276 C838,284 852,312 855,345 L852,420 Z" fill="#27c3ea" transform="translate(150, -20)"><title>cyan rounded piece</title></path>
+<path d="M602,340 C618,300 632,268 650,255 C662,246 680,244 697,249 C714,282 712,332 687,367 Z" fill="#22b6df" transform="translate(150, -20)"/>
+</svg>

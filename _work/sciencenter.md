@@ -12,7 +12,7 @@ title: "The Shape Factory: an exhibit about how we recognize objects"
 subtitle: "A children's science exhibit where kids build rubber ducks from 2D shapes and a prop factory makes them real."
 description: "Case study: The Shape Factory, a children's exhibit on object recognition built with the Sciencenter in Ithaca."
 
-# Keeps search engines away until the images are in. Delete this line then.
+# Keeps search engines away while the page is in test viewing. Delete at launch.
 draft_page: true
 
 summary:
@@ -22,8 +22,8 @@ summary:
   result: "15+ minutes average for engaged children"
 
 hero:
-  src: ""
-  alt: ""
+  src: "/img/work/sciencenter/hero.jpg"
+  alt: "Brick-wall paper-craft factory display with a five-step orange process sign above a table of colored paper scraps and rubber duck photos."
   caption: ""
   label: "Slot 1 · Hero image, 16:9 · factory wall and five-step sign"
 
@@ -45,7 +45,7 @@ Our big idea: we recognize objects by breaking them into simple shapes.
 My team spent the first couple of weeks brainstorming and researching potential topics before settling on *object recognition*. Following Beverly Serrell's {% include aside.html term="big-idea method" note="Beverly Serrell's approach of building a whole exhibit around one sentence." %} for exhibit writing, we framed it in one sentence: "we perceive the world by breaking things down into simple parts." The idea comes from Irving Biederman's recognition-by-components theory, which holds that we recognize objects by a small set of basic shapes, called {% include aside.html term="geons" note="The basic 3D shapes, like cones, cylinders and blocks, that Biederman's theory says we recognize objects by." %}.
 {: .detail}
 
-{% include figure.html label="Visual · what geons are (cones, cylinders, blocks)" ratio="16 / 7" %}
+{% include figure.html src="/img/work/sciencenter/geons.svg" alt="A rubber duck built from simple 3D shapes, a cylinder body, wedge tail, sphere head and cone beak, with a block, cylinder, cone, sphere, wedge and curved tube arranged in an arc around it." ratio="4 / 3" %}
 
 Too much freedom turned the lesson into "fun with shapes".
 {: .lead}
@@ -58,10 +58,13 @@ The challenge was turning that into something a 3-to-13-year-old visitor could f
 We tested three versions with real visitors over six sessions in two months.
 {: .lead}
 
-We tested three versions with visitors over six sessions (2 sessions for each version), from our first prototype on October 2 to the final exhibit on December 4, 2025. We set learning goals around six basic 2-D shapes, with goals for each age band. At every session we tracked which shapes and colors children chose, how they solved problems, how they worked with their parents, and how long they stayed at each station.
+We tested three versions with visitors over six sessions (2 sessions for each version), from our first prototype on October 2 to the final exhibit on December 4, 2025. We set learning goals around a small kit of basic 2-D shapes, with goals for each age band. At every session we tracked which shapes and colors children chose, how they solved problems, how they worked with their parents, and how long they stayed at each station.
 {: .detail}
 
-{% include figure.html label="Visual · the six basic 2-D shapes (square, crescent…)" ratio="16 / 5" %}
+<div class="cs-pair">
+{% include figure.html src="/img/work/sciencenter/floor-shapes.svg" alt="Seven cut-paper shapes on a plain sheet: a blue rectangle, orange triangle, green quadrilateral, red square, pink triangle, yellow circle and a cyan rounded piece." %}
+{% include figure.html src="/img/work/sciencenter/scoring-sheet.png" alt="Observer scoring sheet with checkbox items for shapes, colors, comparison to models and age-specific learning goals." class="cs-figure--contain" %}
+</div>
 
 Early ideas fell away when they needed one of us beside every child.
 {: .lead}
@@ -76,8 +79,8 @@ I worked across every stage, from the topic research and brainstorming to develo
 {: .detail}
 
 <div class="cs-pair">
-{% include figure.html label="Slot 2a · v1 table, 4:3, before" %}
-{% include figure.html label="Slot 2b · v2 Duck Station, 4:3, after" %}
+{% include figure.html src="/img/work/sciencenter/process-a.jpg" alt="Child-height table covered in sorted colored paper scraps in front of a brick wall hung with rubber duck photos and example drawings." %}
+{% include figure.html src="/img/work/sciencenter/factory.jpg" alt="Cardboard factory with paper windows, orange-striped chimneys and pink tissue-paper smoke on a brick-patterned table in the exhibit room." %}
 </div>
 
 Fewer, more versatile shapes would have taught us more.
@@ -85,6 +88,11 @@ Fewer, more versatile shapes would have taught us more.
 
 Free Play drew almost no one, so rather than cut it, I reworked it into a corner feature where children's creations were displayed and others could add to them. Not everything scaled: 32 duck varieties were too many to supply shapes for, and in hindsight about six types with ten of each would have done. Building a less numerous, but more versatile shape collection from an intentionally smaller model set would have allowed much more interesting comparisons of visitor engagement across their 2-D shape constructions.
 {: .detail}
+
+<div class="cs-pair">
+{% include figure.html src="/img/work/sciencenter/process-c.jpg" alt="Blue cardboard shelving unit holding a collection of colorful rubber ducks in rows." ratio="3 / 4" %}
+{% include figure.html src="/img/work/sciencenter/working-table.jpg" alt="Prototyping table covered in cut paper shapes, a paper pack, rulers, scissors and a laptop." ratio="3 / 4" %}
+</div>
 
 ## The solution
 
@@ -94,9 +102,15 @@ Build a duck from flat shapes, feed it to the factory, get a real one back.
 Children pick a 2D photo of a real rubber duck they favor, find the shapes that make it up, build it from cut-outs and add the details. Then they feed their duck through the factory doors and a real version of the rubber duck they built dispenses from the other side of the factory. We only ever showed the ducks as flat photos, so the physical duck at the end became the payoff.
 {: .detail}
 
+<div class="cs-strip">
+{% include figure.html src="/img/work/sciencenter/duck-5.svg" alt="Five flat paper shapes, a half-circle, rectangle and three circles, loosely suggesting a duck." ratio="1 / 1" caption="5 shapes" class="cs-figure--overlay" %}
+{% include figure.html src="/img/work/sciencenter/duck-35.svg" alt="Thirty-five flat paper shapes forming a rough yellow duck." ratio="1 / 1" caption="35 shapes" class="cs-figure--overlay" %}
+{% include figure.html src="/img/work/sciencenter/duck-100.svg" alt="One hundred flat paper shapes forming a clear yellow rubber duck with an orange beak." ratio="1 / 1" caption="100 shapes" class="cs-figure--overlay" %}
+</div>
+
 <div class="cs-pair">
-{% include figure.html label="Slot 3 · the loop, drawn as a diagram" %}
-{% include figure.html label="Slot 4 · Duck Certificate and Exhibit Directions" %}
+{% include figure.html src="/img/work/sciencenter/factory-back.jpg" alt="Rear of the cardboard factory showing the open cutaway, black tubing, orange-banded chimneys and pink tissue-paper smoke." %}
+{% include figure.html src="/img/work/sciencenter/certificate.png" alt="Duck Certificate with fields for the duck name and guardian signature and checkboxes for shapes and colors." class="cs-figure--contain" %}
 </div>
 
 A take-home certificate and simple wayfinding let children run the loop alone.
@@ -104,6 +118,8 @@ A take-home certificate and simple wayfinding let children run the loop alone.
 
 Each child took home their duck and a Duck Certificate asking which shapes and colors they had found. The final version added Shape Finder tubes, a "calibrate the system" button panel and guide arrows, so children could find their own way through.
 {: .detail}
+
+{% include figure.html src="/img/work/sciencenter/v3-entrance.jpg" alt="Wide view of the finished exhibit with the Shape Factory pole signs, brick-wall display and cardboard factory beside the craft bench." ratio="3 / 4" class="cs-figure--portrait" %}
 
 ## Outcome
 
@@ -113,7 +129,7 @@ Engaged children stayed over 15 minutes, about 10 more than at Prototype 1.
 At the final exhibit, engaged children, those who stayed more than a minute or two, averaged over 15 minutes at our exhibit, about 10 minutes longer than at Prototype 1.
 {: .detail}
 
-{% include figure.html label="Slot 5 · wall of creations, 4:3" %}
+{% include figure.html src="/img/work/sciencenter/shape-corner.jpg" alt="Wall of paper-shape artworks displayed above a bench scattered with colorful paper shape scraps." %}
 
 A 28-page user guide lets the Sciencenter rebuild it.
 {: .lead}

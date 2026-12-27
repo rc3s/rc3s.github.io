@@ -34,7 +34,7 @@ To be written.
 
 ## Try it
 
-Demo link coming soon.
+[Try the Mastermind demo](https://rc3s.github.io/mastermind-demo/)
 
 ## What I learned
 

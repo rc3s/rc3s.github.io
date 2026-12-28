@@ -60,7 +60,7 @@ The page shows a message naming the line of any row it can't read (a repeated `i
 
 ## The restaurants list
 
-`data/restaurants.json` is a list of places. Each one has `id` (`r-0001`), `name`, `country`, `region` (state or province), `city`, `type` (optional), `score` (out of 10, or `""`), `star` (`true` or `false`), `visits`, `location` (`"latitude, longitude"`), `pin` (`exact` or `city`), `date_added`, `status`, `tags` and `note`. A visit is `{ "date": "", "score": "", "ordered_wrong": false, "dishes": [{ "name": "", "mark": "standout" }] }`, where the mark is `standout`, `solid`, `miss` or blank.
+`data/restaurants.json` is a list of places. Each one has `id` (`r-0001`), `name`, `country`, `region` (state or province), `city`, `type` (optional), `score` (out of 10, or `""`), `star` (`true` or `false`), `visits`, `location` (`"latitude, longitude"`), `pin` (`exact` or `city`), `date_added`, `status`, `tags` and `note`. A visit is `{ "date": "", "score": "", "ordered_wrong": false, "dishes": [{ "name": "", "mark": "standout", "score": 9.5 }] }`, where the mark is `standout`, `solid`, `miss` or blank and a dish's `score` is optional. The Top dishes view ranks standouts, and any dish scored 9 or higher, across all places.
 
 The page draws the map with [MapLibre](https://maplibre.org/) and [OpenFreeMap](https://openfreemap.org/) tiles, which need no key. If the map can't load, the list still works.
 

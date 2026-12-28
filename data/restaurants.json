@@ -16,7 +16,8 @@
         "dishes": [
           {
             "name": "Provoleta",
-            "mark": "standout"
+            "mark": "standout",
+            "score": 9
           },
           {
             "name": "Skirt steak",
@@ -138,7 +139,8 @@
         "dishes": [
           {
             "name": "Dulce de leche",
-            "mark": "standout"
+            "mark": "standout",
+            "score": 9
           },
           {
             "name": "Lemon",
@@ -237,7 +239,8 @@
         "dishes": [
           {
             "name": "Yuzu shio ramen",
-            "mark": "standout"
+            "mark": "standout",
+            "score": 9.5
           },
           {
             "name": "Gyoza",
@@ -373,7 +376,8 @@
         "dishes": [
           {
             "name": "Al pastor",
-            "mark": "standout"
+            "mark": "standout",
+            "score": 9
           },
           {
             "name": "Suadero",
@@ -422,6 +426,44 @@
     "location": "38.7110, -9.1400",
     "pin": "exact",
     "date_added": "2026-06-11",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0013",
+    "name": "The Tin Teapot",
+    "country": "United States",
+    "region": "New York",
+    "city": "Ithaca",
+    "type": "diner",
+    "score": 5.5,
+    "star": false,
+    "visits": [
+      {
+        "date": "",
+        "score": "",
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Sticky cinnamon roll",
+            "mark": "standout",
+            "score": 9.8
+          },
+          {
+            "name": "Club sandwich",
+            "mark": "miss"
+          },
+          {
+            "name": "Filter coffee",
+            "mark": ""
+          }
+        ]
+      }
+    ],
+    "location": "42.4440, -76.5019",
+    "pin": "exact",
+    "date_added": "legacy",
     "status": "",
     "tags": "",
     "note": ""

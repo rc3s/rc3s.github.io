@@ -69,14 +69,54 @@
   color: var(--ink-soft);
 }
 
-/* Places */
+/* Places: collapsed cities holding one-line rows. */
 
-.region {
+.list[data-list="restaurants"] h2 {
+  font-size: var(--text-lg);
   margin: var(--space-3) 0 0;
-  font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+}
+
+.city {
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  cursor: pointer;
+}
+
+.city > summary,
+.row > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+/* One triangle, drawn the same everywhere. */
+.city > summary::before,
+.row > summary::before {
+  content: "▸";
+  flex: none;
+  width: 0.75rem;
+  margin-right: calc(-1 * var(--space-2));
   color: var(--ink-soft);
+}
+
+.city[open] > summary::before,
+.row[open] > summary::before {
+  content: "▾";
+}
+
+.city > summary {
+  padding: var(--space-2) 0;
+}
+
+.list[data-list="restaurants"] .city h3 {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-base);
+  color: var(--ink);
 }
 
 .places,
@@ -87,37 +127,67 @@
 }
 
 .place {
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
 }
 
-.place p {
-  margin: 0;
+.place:nth-child(even) {
+  background: var(--card);
 }
 
-.place-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-3);
+.row > summary {
+  padding: var(--space-1) 0;
+  line-height: 1.5;
 }
 
 .place-name {
-  font-size: var(--text-lg);
-  font-weight: 500;
-  line-height: 1.3;
+  flex: 1;
   min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.row[open] .place-name {
+  white-space: normal;
+}
+
+.preview {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
 }
 
 .score {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  white-space: nowrap;
+  flex: none;
+  min-width: 2rem;
+  text-align: right;
   font-weight: 600;
-  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
 }
 
+/* On a narrow screen the row is just name and score. Dish rows keep theirs,
+   which says where the dish is. */
+@media (max-width: 34rem) {
+  .row > summary .preview:not(:last-child) {
+    display: none;
+  }
+}
+
+.row-body {
+  padding: var(--space-1) 0 var(--space-3) var(--space-3);
+}
+
+.row-body p {
+  margin: 0;
+}
+
+.region,
+.where,
 .suggested,
 .place-meta,
 .visit-head,

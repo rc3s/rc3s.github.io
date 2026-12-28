@@ -26,5 +26,34 @@
       { "name": "note", "type": "text" }
     ],
     "renderer": "words"
+  },
+  {
+    "slug": "restaurants",
+    "title": "Restaurants",
+    "noun": "restaurants",
+    "file": "restaurants.json",
+    "format": "json",
+    "id_prefix": "r",
+    "sort": { "field": "name", "dir": "asc" },
+    "search_label": "Search places and dishes",
+    "filters": [],
+    "fields": [
+      { "name": "id", "type": "id", "required": true },
+      { "name": "name", "type": "text", "required": true },
+      { "name": "country", "type": "text", "required": true },
+      { "name": "region", "type": "text" },
+      { "name": "city", "type": "text", "required": true },
+      { "name": "type", "type": "text" },
+      { "name": "score", "type": "text" },
+      { "name": "star", "type": "enum", "required": false, "values": ["true", "false"] },
+      { "name": "visits", "type": "list" },
+      { "name": "location", "type": "text" },
+      { "name": "pin", "type": "enum", "required": false, "values": ["exact", "city"] },
+      { "name": "date_added", "type": "date", "allow": ["legacy"], "default": "legacy" },
+      { "name": "status", "type": "text" },
+      { "name": "tags", "type": "text" },
+      { "name": "note", "type": "text" }
+    ],
+    "renderer": "restaurants"
   }
 ]

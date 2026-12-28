@@ -16,8 +16,7 @@
         "dishes": [
           {
             "name": "Provoleta",
-            "mark": "standout",
-            "score": 9
+            "mark": "standout"
           },
           {
             "name": "Skirt steak",
@@ -139,8 +138,7 @@
         "dishes": [
           {
             "name": "Dulce de leche",
-            "mark": "standout",
-            "score": 9
+            "mark": "standout"
           },
           {
             "name": "Lemon",
@@ -239,8 +237,7 @@
         "dishes": [
           {
             "name": "Yuzu shio ramen",
-            "mark": "standout",
-            "score": 9.5
+            "mark": "standout"
           },
           {
             "name": "Gyoza",
@@ -376,8 +373,7 @@
         "dishes": [
           {
             "name": "Al pastor",
-            "mark": "standout",
-            "score": 9
+            "mark": "standout"
           },
           {
             "name": "Suadero",
@@ -447,8 +443,7 @@
         "dishes": [
           {
             "name": "Sticky cinnamon roll",
-            "mark": "standout",
-            "score": 9.8
+            "mark": "standout"
           },
           {
             "name": "Club sandwich",

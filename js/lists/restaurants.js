@@ -6,9 +6,9 @@
    Each entry in data/restaurants.json has a name, country, region, city,
    type, score (out of 10, may be blank), star, location ("lat, lon"), pin
    ("exact" or "city") and visits: [{ date, score, ordered_wrong, dishes:
-   [{ name, mark, score }] }], where mark is standout, solid, miss or blank
-   and a dish's score (out of 10) is optional. The Top dishes view ranks every
-   standout, and any dish scored 9 or higher, across all places.
+   [{ name, mark }] }], where mark is standout, solid, miss or blank. The Top
+   dishes view lists every standout across all places. Which dishes earn the
+   mark is decided when the data is prepared (see README), not here.
 
    The map is MapLibre (kept in js/vendor/) with OpenFreeMap tiles. */
 
@@ -18,7 +18,6 @@
   var LIB = new URL('../vendor/maplibre-gl/', document.currentScript.src).href;
   var STYLE = 'https://tiles.openfreemap.org/styles/positron';
   var MARKS = ['standout', 'solid', 'miss', ''];
-  var GREAT = 9; // a dish scored this high is a top dish even without a mark
   var el, norm; // the engine's helpers, set in setup
 
   /* ---------- Reading an entry ---------- */
@@ -49,7 +48,6 @@
         var d = dishes[j];
         if (!d || !d.name) return 'a dish in visit ' + (i + 1) + ' has no name';
         if (MARKS.indexOf(d.mark || '') === -1) return 'the mark for "' + d.name + '" must be standout, solid, miss or blank';
-        if (d.score != null && d.score !== '' && !isScore(d.score)) return 'the score for "' + d.name + '" must be a number from 0 to 10, or blank';
       }
     }
     return null;
@@ -74,11 +72,7 @@
     if (standouts.length) {
       var ul = el('ul', 'standouts');
       ul.setAttribute('aria-label', 'Standout dishes');
-      standouts.forEach(function (d) {
-        var li = el('li', '', d.name);
-        if (isScore(d.score)) li.appendChild(el('span', 'mark', d.score + '/10'));
-        ul.appendChild(li);
-      });
+      standouts.forEach(function (d) { ul.appendChild(el('li', '', d.name)); });
       box.appendChild(ul);
     }
     if (rest.length) {
@@ -87,8 +81,7 @@
       rest.sort(function (a, b) { return MARKS.indexOf(a.mark || '') - MARKS.indexOf(b.mark || ''); });
       rest.forEach(function (d) {
         var li = el('li', '', d.name);
-        var note = [d.mark, isScore(d.score) ? d.score + '/10' : ''].filter(Boolean).join(' ');
-        if (note) li.appendChild(el('span', 'mark', note));
+        if (d.mark) li.appendChild(el('span', 'mark', d.mark));
         other.appendChild(li);
       });
       box.appendChild(other);
@@ -175,33 +168,25 @@
 
   /* ---------- Top dishes ---------- */
 
-  // Every standout or highly scored dish at these places, once per place (its
-  // best visit). Scored dishes come first, highest first; standouts without a
-  // score follow, those from higher-scored places first. A search that names
-  // a dish narrows to matching dishes; one that names a place keeps them all.
+  // Every standout at these places, once per place, ordered by the place's
+  // score and then its name. A search that names a place keeps all its
+  // standouts; otherwise only the dishes it names.
   function topDishes(places, query) {
     var out = [];
     var q = norm(query.trim());
-    places.forEach(function (r) {
-      var best = {};
+    places.slice().sort(byScore).forEach(function (r) {
+      var seen = {};
+      var wholePlace = [r.name, r.city, r.region, r.country, r.type].some(function (t) { return norm(t).indexOf(q) !== -1; });
       Array.prototype.forEach.call(r.visits || [], function (v) {
         (v.dishes || []).forEach(function (d) {
-          var score = isScore(d.score) ? Number(d.score) : null;
-          if (d.mark === 'miss' || (d.mark !== 'standout' && !(score !== null && score >= GREAT))) return;
           var key = norm(d.name);
-          if (!best[key] || (score !== null && (best[key].score === null || score > best[key].score))) {
-            best[key] = { name: d.name, score: score, place: r };
-          }
+          if (d.mark !== 'standout' || seen[key]) return;
+          seen[key] = true;
+          if (wholePlace || key.indexOf(q) !== -1) out.push({ name: d.name, place: r });
         });
       });
-      var found = Object.keys(best).map(function (k) { return best[k]; });
-      var wholePlace = [r.name, r.city, r.region, r.country, r.type].some(function (t) { return norm(t).indexOf(q) !== -1; });
-      out = out.concat(wholePlace ? found : found.filter(function (d) { return norm(d.name).indexOf(q) !== -1; }));
     });
-    return out.sort(function (a, b) {
-      var x = a.score === null ? -1 : a.score, y = b.score === null ? -1 : b.score;
-      return y - x || byScore(a.place, b.place) || a.name.localeCompare(b.name);
-    });
+    return out;
   }
 
   // "first" marks a place's first dish, which the map popup jumps to.
@@ -209,12 +194,7 @@
     var r = d.place;
     var li = el('li', 'place');
     if (first) { li.id = ctx.id(r.id); li.tabIndex = -1; }
-    var head = el('div', 'place-head');
-    head.appendChild(el('p', 'place-name', d.name));
-    var score = el('p', 'score');
-    if (d.score !== null) score.appendChild(el('span', '', d.score + '/10'));
-    head.appendChild(score);
-    li.appendChild(head);
+    li.appendChild(el('p', 'place-name', d.name));
     li.appendChild(el('p', 'place-meta', [r.name, r.city, r.country !== r.city ? r.country : ''].filter(Boolean).join(' · ')));
     li.appendChild(placeActions(r, ctx));
     return li;

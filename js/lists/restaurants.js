@@ -123,47 +123,61 @@
     return actions;
   }
 
-  function placeItem(r, ctx, showWhere, rank) {
+  // A one-line row that opens. "cells" are the summary's columns.
+  function row(cells) {
     var li = el('li', 'place');
-    li.id = ctx.id(r.id);
-    li.tabIndex = -1;
+    var box = el('details', 'row');
+    var summary = el('summary');
+    cells.forEach(function (c) { summary.appendChild(c); });
+    box.appendChild(summary);
+    var body = el('div', 'row-body');
+    box.appendChild(body);
+    li.appendChild(box);
+    return { li: li, body: body };
+  }
 
-    var head = el('div', 'place-head');
-    var name = el('p', 'place-name', (rank ? rank + '. ' : '') + r.name);
+  // The row shows name, standout dishes and score; the rest is inside it.
+  function placeItem(r, ctx, showWhere, rank) {
+    var name = el('span', 'place-name', (rank ? rank + '. ' : '') + r.name);
     if (r.star === 'true') {
       var star = el('span', 'star', ' ★');
       star.setAttribute('role', 'img');
       star.setAttribute('aria-label', 'starred');
       name.appendChild(star);
     }
-    head.appendChild(name);
+    if (showWhere) name.appendChild(el('span', 'where', ' · ' + r.city));
 
-    // Own score first; the average of the visit scores sits faintly beside
-    // it, and stands in when there is no score of its own.
-    var score = el('p', 'score');
-    if (isScore(r.score)) {
-      score.appendChild(el('span', '', r.score + '/10'));
-      if (r._suggested !== null && r._suggested !== Number(r.score)) {
-        score.appendChild(el('span', 'suggested', 'suggested ' + r._suggested));
-      }
-    } else if (r._suggested !== null) {
-      score.appendChild(el('span', 'suggested', 'suggested ' + r._suggested));
-    }
-    head.appendChild(score);
-    li.appendChild(head);
-
-    var meta = [r.type];
-    if (showWhere) meta.push(r.city, r.country !== r.city ? r.country : '');
-    meta = meta.filter(Boolean);
-    if (meta.length) li.appendChild(el('p', 'place-meta', meta.join(' · ')));
-
+    var standouts = [];
     var visits = r.visits || [];
-    Array.prototype.forEach.call(visits, function (v, i) {
-      li.appendChild(visitBlock(v, visits.length > 1 ? 'Visit ' + (i + 1) : ''));
+    Array.prototype.forEach.call(visits, function (v) {
+      (v.dishes || []).forEach(function (d) {
+        if (d.mark === 'standout' && standouts.indexOf(d.name) === -1) standouts.push(d.name);
+      });
     });
 
-    li.appendChild(placeActions(r, ctx));
-    return li;
+    // Own score first; the average of the visit scores stands in, faintly,
+    // when there is none.
+    var score = el('span', 'score');
+    if (isScore(r.score)) score.textContent = r.score;
+    else if (r._suggested !== null) {
+      score.textContent = r._suggested;
+      score.className = 'score suggested';
+      score.title = 'Suggested from visit scores';
+    }
+
+    var made = row([name, el('span', 'preview', standouts.join(', ')), score]);
+    made.li.id = ctx.id(r.id);
+
+    var meta = [r.type];
+    if (showWhere && r.country !== r.city) meta.push(r.country);
+    if (isScore(r.score) && r._suggested !== null && r._suggested !== Number(r.score)) meta.push('suggested ' + r._suggested);
+    meta = meta.filter(Boolean);
+    if (meta.length) made.body.appendChild(el('p', 'place-meta', meta.join(' · ')));
+    Array.prototype.forEach.call(visits, function (v, i) {
+      made.body.appendChild(visitBlock(v, visits.length > 1 ? 'Visit ' + (i + 1) : ''));
+    });
+    made.body.appendChild(placeActions(r, ctx));
+    return made.li;
   }
 
   /* ---------- Top dishes ---------- */
@@ -192,12 +206,11 @@
   // "first" marks a place's first dish, which the map popup jumps to.
   function dishItem(d, ctx, first) {
     var r = d.place;
-    var li = el('li', 'place');
-    if (first) { li.id = ctx.id(r.id); li.tabIndex = -1; }
-    li.appendChild(el('p', 'place-name', d.name));
-    li.appendChild(el('p', 'place-meta', [r.name, r.city, r.country !== r.city ? r.country : ''].filter(Boolean).join(' · ')));
-    li.appendChild(placeActions(r, ctx));
-    return li;
+    var made = row([el('span', 'place-name', d.name), el('span', 'preview', r.name + ' · ' + r.city)]);
+    if (first) made.li.id = ctx.id(r.id);
+    made.body.appendChild(el('p', 'place-meta', [r.name, r.city, r.country !== r.city ? r.country : ''].filter(Boolean).join(' · ')));
+    made.body.appendChild(placeActions(r, ctx));
+    return made.li;
   }
 
   /* ---------- Map ---------- */
@@ -356,8 +369,14 @@
         go.type = 'button';
         go.title = 'Show in the list';
         go.addEventListener('click', function () {
-          var row = document.getElementById(ctx.id(r.id));
-          if (row) { row.scrollIntoView({ block: 'start' }); row.focus({ preventScroll: true }); }
+          var item = document.getElementById(ctx.id(r.id));
+          if (!item) return;
+          // Open the row and the city that holds it, then go there.
+          for (var n = item.querySelector('details'); n && n !== ctx.results; n = n.parentNode) {
+            if (n.tagName === 'DETAILS') n.open = true;
+          }
+          item.scrollIntoView({ block: 'start' });
+          item.querySelector('summary').focus({ preventScroll: true });
         });
         item.appendChild(go);
         var bits = [isScore(r.score) ? r.score + '/10' : '', r.star === 'true' ? '★' : ''].filter(Boolean);
@@ -427,25 +446,30 @@
     return b;
   }
 
-  // Country, then region, then city. A region that only repeats the country
-  // or the city gets no heading of its own.
-  function grouped(places, ctx) {
+  // Country, then region, then city. Each city is a closed section with its
+  // count, unless "open" says to show it. A region that only repeats the
+  // country or the city gets no label of its own.
+  function grouped(places, ctx, open) {
     var frag = document.createDocumentFragment();
     unique(places, 'country').forEach(function (country) {
       var inCountry = places.filter(function (r) { return r.country === country; });
       frag.appendChild(el('h2', '', country));
       unique(inCountry, 'region').forEach(function (region) {
         var inRegion = inCountry.filter(function (r) { return r.region === region; });
-        var cities = unique(inRegion, 'city');
-        if (region && region !== country && !(cities.length === 1 && cities[0] === region)) {
-          frag.appendChild(el('p', 'region', region));
-        }
-        cities.forEach(function (city) {
-          frag.appendChild(el('h3', '', city));
+        unique(inRegion, 'city').forEach(function (city) {
+          var here = inRegion.filter(function (r) { return r.city === city; }).sort(byScore);
+          var box = el('details', 'city');
+          box.open = open;
+          var summary = el('summary');
+          var h = el('h3', '', city);
+          if (region && region !== country && region !== city) h.appendChild(el('span', 'region', ' ' + region));
+          summary.appendChild(h);
+          summary.appendChild(el('span', 'count', String(here.length)));
+          box.appendChild(summary);
           var ul = el('ul', 'places');
-          inRegion.filter(function (r) { return r.city === city; }).sort(byScore)
-            .forEach(function (r) { ul.appendChild(placeItem(r, ctx, false)); });
-          frag.appendChild(ul);
+          here.forEach(function (r) { ul.appendChild(placeItem(r, ctx, false)); });
+          box.appendChild(ul);
+          frag.appendChild(box);
         });
       });
     });
@@ -453,6 +477,13 @@
   }
 
   var parts = {};
+
+  // "Open all" turns into "Close all" once every city is open.
+  function labelAll() {
+    var boxes = parts.list.querySelectorAll('details.city');
+    parts.all.hidden = !boxes.length;
+    parts.all.textContent = parts.list.querySelectorAll('details.city:not([open])').length ? 'Open all cities' : 'Close all cities';
+  }
 
   window.RCList.register('restaurants', {
     prepare: function (rows, ctx) {
@@ -501,7 +532,17 @@
       parts.count.id = ctx.id('count');
       parts.count.setAttribute('aria-live', 'polite');
       parts.list = el('div');
-      [map.note, map.box, map.key, parts.count, parts.list].forEach(function (n) { ctx.results.appendChild(n); });
+      parts.all = el('button', 'btn');
+      parts.all.type = 'button';
+      parts.all.id = ctx.id('open-all');
+      parts.all.addEventListener('click', function () {
+        var boxes = parts.list.querySelectorAll('details.city');
+        var open = parts.list.querySelectorAll('details.city:not([open])').length > 0;
+        Array.prototype.forEach.call(boxes, function (d) { d.open = open; });
+        labelAll();
+      });
+      parts.list.addEventListener('toggle', labelAll, true);
+      [map.note, map.box, map.key, parts.count, parts.all, parts.list].forEach(function (n) { ctx.results.appendChild(n); });
     },
 
     render: function (ctx) {
@@ -535,8 +576,11 @@
         places.forEach(function (r, i) { ol.appendChild(placeItem(r, ctx, true, i + 1)); });
         parts.list.appendChild(ol);
       } else {
-        parts.list.appendChild(grouped(places, ctx));
+        // Show what was asked for: a search, one city, or only one to show.
+        var open = !!(view.city || ctx.state.q.trim()) || unique(places, 'city').length === 1;
+        parts.list.appendChild(grouped(places, ctx, open));
       }
+      labelAll();
       // The engine says so itself when search alone leaves nothing.
       var n = view.dishes ? found.length : places.length;
       var noun = view.dishes ? ['dish', 'dishes'] : ['place', 'places'];

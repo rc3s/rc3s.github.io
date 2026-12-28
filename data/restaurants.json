@@ -1,0 +1,466 @@
+[
+  {
+    "id": "r-0001",
+    "name": "La Parrilla del Faro Azul",
+    "country": "Argentina",
+    "region": "Buenos Aires",
+    "city": "Buenos Aires",
+    "type": "parrilla",
+    "score": 9,
+    "star": true,
+    "visits": [
+      {
+        "date": "2026-03-14",
+        "score": 9,
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Provoleta",
+            "mark": "standout"
+          },
+          {
+            "name": "Skirt steak",
+            "mark": "solid"
+          },
+          {
+            "name": "Fries",
+            "mark": "miss"
+          },
+          {
+            "name": "House red",
+            "mark": ""
+          }
+        ]
+      }
+    ],
+    "location": "-34.5889, -58.4306",
+    "pin": "exact",
+    "date_added": "2026-03-14",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0002",
+    "name": "Café Ñandú Feliz",
+    "country": "Argentina",
+    "region": "Buenos Aires",
+    "city": "Buenos Aires",
+    "type": "café",
+    "score": 8,
+    "star": false,
+    "visits": [
+      {
+        "date": "2026-02-02",
+        "score": 7,
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Medialunas",
+            "mark": "standout"
+          },
+          {
+            "name": "Cortado",
+            "mark": "solid"
+          }
+        ]
+      },
+      {
+        "date": "2026-04-19",
+        "score": 8,
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Tostado",
+            "mark": "solid"
+          },
+          {
+            "name": "Submarino",
+            "mark": "standout"
+          }
+        ]
+      }
+    ],
+    "location": "-34.6212, -58.3731",
+    "pin": "exact",
+    "date_added": "2026-02-02",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0003",
+    "name": "Empanadas Doña Petunia",
+    "country": "Argentina",
+    "region": "Buenos Aires",
+    "city": "Buenos Aires",
+    "type": "",
+    "score": 8,
+    "star": false,
+    "visits": [
+      {
+        "date": "",
+        "score": "",
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Beef empanada",
+            "mark": "standout"
+          },
+          {
+            "name": "Corn empanada",
+            "mark": ""
+          }
+        ]
+      }
+    ],
+    "location": "-34.6037, -58.3816",
+    "pin": "city",
+    "date_added": "legacy",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0004",
+    "name": "Heladería Polo Sur",
+    "country": "Uruguay",
+    "region": "Montevideo",
+    "city": "Montevideo",
+    "type": "ice cream",
+    "score": 8.5,
+    "star": true,
+    "visits": [
+      {
+        "date": "2026-01-08",
+        "score": 8.5,
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Dulce de leche",
+            "mark": "standout"
+          },
+          {
+            "name": "Lemon",
+            "mark": "solid"
+          }
+        ]
+      }
+    ],
+    "location": "-34.9133, -56.1500",
+    "pin": "exact",
+    "date_added": "2026-01-08",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0005",
+    "name": "The Crooked Kettle",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "city": "Copenhagen",
+    "type": "bakery",
+    "score": 8,
+    "star": false,
+    "visits": [
+      {
+        "date": "",
+        "score": "",
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Cardamom bun",
+            "mark": "standout"
+          },
+          {
+            "name": "Rye loaf",
+            "mark": "solid"
+          }
+        ]
+      }
+    ],
+    "location": "55.6890, 12.5540",
+    "pin": "exact",
+    "date_added": "legacy",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0006",
+    "name": "Smørrebrød & Søn",
+    "country": "Denmark",
+    "region": "Capital Region of Denmark",
+    "city": "Copenhagen",
+    "type": "lunch",
+    "score": 6,
+    "star": false,
+    "visits": [
+      {
+        "date": "2026-05-03",
+        "score": 6,
+        "ordered_wrong": true,
+        "dishes": [
+          {
+            "name": "Pork belly",
+            "mark": "miss"
+          },
+          {
+            "name": "Pickled herring",
+            "mark": ""
+          }
+        ]
+      }
+    ],
+    "location": "55.6761, 12.5683",
+    "pin": "city",
+    "date_added": "2026-05-03",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0007",
+    "name": "Noodle Lantern",
+    "country": "Japan",
+    "region": "Kyoto",
+    "city": "Kyoto",
+    "type": "ramen",
+    "score": 9.5,
+    "star": true,
+    "visits": [
+      {
+        "date": "",
+        "score": "",
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Yuzu shio ramen",
+            "mark": "standout"
+          },
+          {
+            "name": "Gyoza",
+            "mark": "standout"
+          },
+          {
+            "name": "Chashu rice",
+            "mark": "solid"
+          }
+        ]
+      }
+    ],
+    "location": "35.0050, 135.7680",
+    "pin": "exact",
+    "date_added": "legacy",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0008",
+    "name": "Mochi Moon",
+    "country": "Japan",
+    "region": "Kyoto",
+    "city": "Kyoto",
+    "type": "sweets",
+    "score": "",
+    "star": false,
+    "visits": [
+      {
+        "date": "",
+        "score": "",
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Strawberry daifuku",
+            "mark": ""
+          },
+          {
+            "name": "Roasted tea",
+            "mark": ""
+          }
+        ]
+      }
+    ],
+    "location": "35.0116, 135.7681",
+    "pin": "city",
+    "date_added": "legacy",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0009",
+    "name": "Blue Heron Diner",
+    "country": "United States",
+    "region": "New York",
+    "city": "New York City",
+    "type": "diner",
+    "score": 7,
+    "star": false,
+    "visits": [
+      {
+        "date": "",
+        "score": "",
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Pancakes",
+            "mark": "solid"
+          },
+          {
+            "name": "Home fries",
+            "mark": "miss"
+          }
+        ]
+      }
+    ],
+    "location": "40.7265, -73.9840",
+    "pin": "exact",
+    "date_added": "legacy",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0010",
+    "name": "Saffron Bicycle",
+    "country": "United States",
+    "region": "New York",
+    "city": "Ithaca",
+    "type": "",
+    "score": 8,
+    "star": true,
+    "visits": [
+      {
+        "date": "2025-10-21",
+        "score": 8,
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Lamb biryani",
+            "mark": "standout"
+          },
+          {
+            "name": "Garlic naan",
+            "mark": "solid"
+          }
+        ]
+      }
+    ],
+    "location": "42.4396, -76.4966",
+    "pin": "exact",
+    "date_added": "2025-10-21",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0011",
+    "name": "Tía Rosalía",
+    "country": "Mexico",
+    "region": "Mexico City",
+    "city": "Mexico City",
+    "type": "taquería",
+    "score": 9,
+    "star": true,
+    "visits": [
+      {
+        "date": "",
+        "score": "",
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Al pastor",
+            "mark": "standout"
+          },
+          {
+            "name": "Suadero",
+            "mark": "solid"
+          },
+          {
+            "name": "Horchata",
+            "mark": ""
+          }
+        ]
+      }
+    ],
+    "location": "19.4150, -99.1620",
+    "pin": "exact",
+    "date_added": "legacy",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0012",
+    "name": "Casa Sardinha",
+    "country": "Portugal",
+    "region": "Lisbon",
+    "city": "Lisbon",
+    "type": "seafood",
+    "score": 7.5,
+    "star": false,
+    "visits": [
+      {
+        "date": "2026-06-11",
+        "score": 7.5,
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Grilled sardines",
+            "mark": "solid"
+          },
+          {
+            "name": "Custard tart",
+            "mark": "standout"
+          }
+        ]
+      }
+    ],
+    "location": "38.7110, -9.1400",
+    "pin": "exact",
+    "date_added": "2026-06-11",
+    "status": "",
+    "tags": "",
+    "note": ""
+  },
+  {
+    "id": "r-0013",
+    "name": "The Tin Teapot",
+    "country": "United States",
+    "region": "New York",
+    "city": "Ithaca",
+    "type": "diner",
+    "score": 5.5,
+    "star": false,
+    "visits": [
+      {
+        "date": "",
+        "score": "",
+        "ordered_wrong": false,
+        "dishes": [
+          {
+            "name": "Sticky cinnamon roll",
+            "mark": "standout"
+          },
+          {
+            "name": "Club sandwich",
+            "mark": "miss"
+          },
+          {
+            "name": "Filter coffee",
+            "mark": ""
+          }
+        ]
+      }
+    ],
+    "location": "42.4440, -76.5019",
+    "pin": "exact",
+    "date_added": "legacy",
+    "status": "",
+    "tags": "",
+    "note": ""
+  }
+]

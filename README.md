@@ -16,9 +16,9 @@ It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-
 
 | Folder | What lives there |
 | --- | --- |
-| `css/` | `tokens.css` (colors, type, spacing), `base.css` (page layout), `list.css` (shared by every list page), `case-study.css`, `work.css` (the Work index) and one stylesheet per list that needs its own layout, like `words.css` |
-| `js/` | `list.js` is the shared list engine; `lists/` holds one optional layout script per list, like `lists/words.js` |
-| `data/` | `lists.json` (the registry of lists) and the lists themselves: words now; restaurants and the commonplace book later |
+| `css/` | `tokens.css` (colors, type, spacing), `base.css` (page layout), `list.css` (shared by every list page), `case-study.css`, `work.css` (the Work index) and one stylesheet per list that needs its own layout, like `words.css` and `restaurants.css` |
+| `js/` | `list.js` is the shared list engine; `lists/` holds one optional layout script per list, like `lists/words.js`; `vendor/` holds third-party code, unchanged (MapLibre, for the restaurants map) |
+| `data/` | `lists.json` (the registry of lists) and the lists themselves: words and restaurants (sample entries for now); the commonplace book later |
 | `work/` | The Work index page |
 | `_work/` | Case studies, one Markdown file each, published at `/work/<file name>/` |
 | `_layouts/` | Shared page layouts: `default.html` (header, nav, footer) and `case-study.html` |
@@ -58,6 +58,14 @@ Rules for CSV rows, because one slip shifts every column after it:
 
 The page shows a message naming the line of any row it can't read (a repeated `id` counts), and still shows the rest of the list.
 
+## The restaurants list
+
+`data/restaurants.json` is a list of places. Each one has `id` (`r-0001`), `name`, `country`, `region` (state or province), `city`, `type` (optional), `score` (out of 10, or `""`), `star` (`true` or `false`), `visits`, `location` (`"latitude, longitude"`), `pin` (`exact` or `city`), `date_added`, `status`, `tags` and `note`. A visit is `{ "date": "", "score": "", "ordered_wrong": false, "dishes": [{ "name": "", "mark": "standout" }] }`, where the mark is `standout`, `solid`, `miss` or blank.
+
+The Top dishes view lists every `standout`. A dish gets that mark when the data is prepared if it was marked standout, or had an original score of 9 or higher, or is the only dish listed at a place scored 9 or higher.
+
+The page draws the map with [MapLibre](https://maplibre.org/) and [OpenFreeMap](https://openfreemap.org/) tiles, which need no key. If the map can't load, the list still works.
+
 ## How to add a list
 
 Every list page is the same engine reading a different data file, so a new list is mostly data. Say the new list is called `restaurants`:
@@ -84,7 +92,7 @@ The page address can set filters: `personal/restaurants/?type=cheap` shows only 
 
 ## Status
 
-Skeleton, the shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
+Skeleton, the shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal. A Restaurants page (`personal/restaurants/`) with a map shows made-up sample entries. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
 
 ## Credits
 

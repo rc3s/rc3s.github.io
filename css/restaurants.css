@@ -1,0 +1,173 @@
+/* Restaurants page layout: the map, then places by country, region and city.
+   Controls, chips and messages are in list.css. Colors, sizes and spacing
+   come from tokens.css. */
+
+.sample-note {
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--ink-soft);
+  border-radius: 6px;
+}
+
+.list[data-list="restaurants"] .search {
+  flex-basis: 100%;
+}
+
+.pick select {
+  font: inherit;
+  font-size: var(--text-sm);
+  max-width: 100%;
+  padding: var(--space-1) var(--space-2);
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* Map */
+
+.map {
+  height: min(26rem, 60vh);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.map-note,
+.map-key,
+.result-count {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.map-key {
+  margin-top: var(--space-1);
+}
+
+.popup p {
+  margin: 0;
+}
+
+.popup-place + .popup-place {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.popup-name {
+  font: inherit;
+  font-weight: 600;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  text-align: left;
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+
+.popup-city {
+  color: var(--ink-soft);
+}
+
+/* Places */
+
+.region {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.places,
+.dishes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.place {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.place p {
+  margin: 0;
+}
+
+.place-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.place-name {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.suggested,
+.place-meta,
+.visit-head,
+.mark {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.visit {
+  margin-top: var(--space-2);
+}
+
+.standouts,
+.other-dishes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+
+.standouts li {
+  padding: 0 var(--space-2);
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+}
+
+.other-dishes {
+  margin-top: var(--space-1) ;
+  column-gap: var(--space-3) ;
+  font-size: var(--text-sm);
+}
+
+.mark {
+  margin-left: var(--space-1);
+  font-size: 0.75rem;
+}
+
+.ordered-wrong {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--line);
+  color: var(--ink-soft);
+}
+
+.place .place-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}

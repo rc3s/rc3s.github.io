@@ -80,6 +80,28 @@
   border-top: 1px solid var(--line);
 }
 
+/* A state or region with several cities: a label, then its cities set in. */
+.region-group {
+  margin: var(--space-3) 0;
+}
+
+.list[data-list="restaurants"] .region-head {
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  border: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.region-group .city {
+  margin-left: var(--space-3);
+}
+
+.region-group .city h4 {
+  font-weight: 500;
+}
+
 summary {
   cursor: pointer;
 }
@@ -110,7 +132,8 @@ summary {
   padding: var(--space-2) 0;
 }
 
-.list[data-list="restaurants"] .city h3 {
+.list[data-list="restaurants"] .city h3,
+.list[data-list="restaurants"] .city h4 {
   flex: 1;
   margin: 0;
   padding: 0;

@@ -18,7 +18,7 @@ It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-
 | --- | --- |
 | `css/` | `tokens.css` (colors, type, spacing), `base.css` (page layout), `list.css` (shared by every list page), `case-study.css`, `work.css` (the Work index) and one stylesheet per list that needs its own layout, like `words.css` and `restaurants.css` |
 | `js/` | `list.js` is the shared list engine; `lists/` holds one optional layout script per list, like `lists/words.js`; `vendor/` holds third-party code, unchanged (MapLibre, for the restaurants map) |
-| `data/` | `lists.json` (the registry of lists) and the lists themselves: words and restaurants (sample entries for now); the commonplace book later |
+| `data/` | `lists.json` (the registry of lists) and the lists themselves: words and restaurants; the commonplace book later |
 | `work/` | The Work index page |
 | `_work/` | Case studies, one Markdown file each, published at `/work/<file name>/` |
 | `_layouts/` | Shared page layouts: `default.html` (header, nav, footer) and `case-study.html` |
@@ -60,7 +60,9 @@ The page shows a message naming the line of any row it can't read (a repeated `i
 
 ## The restaurants list
 
-`data/restaurants.json` is a list of places. Each one has `id` (`r-0001`), `name`, `country`, `region` (state or province), `city`, `type` (optional), `score` (out of 10, or `""`), `star` (`true` or `false`), `visits`, `location` (`"latitude, longitude"`), `pin` (`exact` or `city`), `date_added`, `status`, `tags` and `note`. A visit is `{ "date": "", "score": "", "ordered_wrong": false, "dishes": [{ "name": "", "mark": "standout" }] }`, where the mark is `standout`, `solid`, `miss` or blank.
+`data/restaurants.json` is a list of places. Each one has `id` (`r-0001`), `name`, `country`, `region` (state or province), `city`, `type` (optional), `score` (out of 10, or `""`), `star` (`true` or `false`), `visits`, `location` (`"latitude, longitude"`), `more_locations` (other branches, optional, separated by semicolons), `pin` (`exact`, or `city` for an approximate spot), `date_added`, `status`, `tags` and `note`. A visit is `{ "date": "", "score": "", "ordered_wrong": false, "dishes": [{ "name": "", "mark": "standout" }] }`, where the mark is `standout`, `solid`, `miss` or blank.
+
+A country gets region headings once it has 10 or more cities and at least two regions with two or more cities. A region with one city there is a single row, like "Illinois: Chicago". Both cutoffs are at the top of the grouping code in `js/lists/restaurants.js`.
 
 The Top dishes view lists every `standout`. A dish gets that mark when the data is prepared if it was marked standout, or had an original score of 9 or higher, or is the only dish listed at a place scored 9 or higher.
 
@@ -92,11 +94,13 @@ The page address can set filters: `personal/restaurants/?type=cheap` shows only 
 
 ## Status
 
-Skeleton, the shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal. A Restaurants page (`personal/restaurants/`) with a map shows made-up sample entries. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
+Skeleton, the shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal. A Restaurants page (`personal/restaurants/`) shows 483 places on a map and in a list, from `data/restaurants.json`. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
 
 ## Credits
 
 Most word meanings are shortened from [Wiktionary](https://en.wiktionary.org/), available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were taken from the kaikki.org copy of Wiktionary's data. About 20 entries were written or reworded by hand. The credit also appears in the footer of the Words page.
+
+Restaurant locations come from [Overture Maps](https://docs.overturemaps.org/attribution/) (release 2026-12-16.0; sources include Meta, Microsoft and Foursquare), [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, the Danish Agency for Data Supply and Infrastructure, and G-NAF © Geoscape Australia. The credit also appears in the footer of the Restaurants page.
 
 ## Adding a case study
 

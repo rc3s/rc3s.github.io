@@ -48,6 +48,7 @@
       { "name": "star", "type": "enum", "required": false, "values": ["true", "false"] },
       { "name": "visits", "type": "list" },
       { "name": "location", "type": "text" },
+      { "name": "more_locations", "type": "text" },
       { "name": "pin", "type": "enum", "required": false, "values": ["exact", "city"] },
       { "name": "date_added", "type": "date", "allow": ["legacy"], "default": "legacy" },
       { "name": "status", "type": "text" },

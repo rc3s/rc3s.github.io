@@ -5,7 +5,8 @@
 
    Each entry in data/restaurants.json has a name, country, region, city,
    type, score (out of 10, may be blank), star, location ("lat, lon"), pin
-   ("exact" or "city") and visits: [{ date, score, ordered_wrong, dishes:
+   ("exact" or "city"), more_locations (other branches, "lat, lon; lat, lon")
+   and visits: [{ date, score, ordered_wrong, dishes:
    [{ name, mark }] }], where mark is standout, solid, miss or blank. The Top
    dishes view lists every standout across all places. Which dishes earn the
    mark is decided when the data is prepared (see README), not here.
@@ -228,7 +229,7 @@
       self.note = el('p', 'map-note', 'Loading the map…');
       self.note.id = ctx.id('map-note');
       self.note.setAttribute('role', 'status');
-      self.key = el('p', 'map-key', 'Solid pins are the exact spot. Ringed pins only show the city.');
+      self.key = el('p', 'map-key', 'Solid pins are the exact spot. Ringed pins are approximate.');
 
       var css = el('link');
       css.rel = 'stylesheet';
@@ -338,10 +339,11 @@
     draw: function () {
       var bySpot = {}, points = [];
       this.places.forEach(function (r) {
-        if (!r._coords) return;
-        var key = r._coords.join();
-        if (!bySpot[key]) { bySpot[key] = { coords: r._coords, places: [] }; points.push(bySpot[key]); }
-        bySpot[key].places.push(r);
+        r._spots.forEach(function (spot) {
+          var key = spot.join();
+          if (!bySpot[key]) { bySpot[key] = { coords: spot, places: [] }; points.push(bySpot[key]); }
+          bySpot[key].places.push(r);
+        });
       });
       this.points = points;
       if (this.popup) this.popup.remove();
@@ -381,7 +383,7 @@
         item.appendChild(go);
         var bits = [isScore(r.score) ? r.score + '/10' : '', r.star === 'true' ? '★' : ''].filter(Boolean);
         if (bits.length) item.appendChild(el('p', '', bits.join(' ')));
-        if (r.pin !== 'exact') item.appendChild(el('p', 'popup-city', 'City pin, not the exact spot'));
+        if (r.pin !== 'exact') item.appendChild(el('p', 'popup-city', 'Approximate, not the exact spot'));
         var link = el('a', '', 'Google Maps');
         link.href = mapsUrl(r);
         link.target = '_blank';
@@ -446,31 +448,69 @@
     return b;
   }
 
-  // Country, then region, then city. Each city is a closed section with its
-  // count, unless "open" says to show it. A region that only repeats the
-  // country or the city gets no label of its own.
+  // A country gets region headings once it has REGION_MIN_CITIES cities and at
+  // least REGION_MIN_GROUPS regions with two or more of them.
+  var REGION_MIN_CITIES = 10;
+  var REGION_MIN_GROUPS = 2;
+
+  // { country: { region: number of cities } }, for the countries that qualify.
+  function headedCountries(rows) {
+    var out = {};
+    unique(rows, 'country').forEach(function (country) {
+      var inCountry = rows.filter(function (r) { return r.country === country; });
+      var sizes = {}, cities = 0, groups = 0;
+      unique(inCountry, 'region').forEach(function (region) {
+        var n = unique(inCountry.filter(function (r) { return r.region === region; }), 'city').length;
+        sizes[region] = n;
+        cities += n;
+        if (n > 1) groups += 1;
+      });
+      if (cities >= REGION_MIN_CITIES && groups >= REGION_MIN_GROUPS) out[country] = sizes;
+    });
+    return out;
+  }
+
+  // One closed section for a city, with its count.
+  function cityBox(heading, here, ctx, open) {
+    var box = el('details', 'city');
+    box.open = open;
+    var summary = el('summary');
+    summary.appendChild(heading);
+    summary.appendChild(el('span', 'count', String(here.length)));
+    box.appendChild(summary);
+    var ul = el('ul', 'places');
+    here.forEach(function (r) { ul.appendChild(placeItem(r, ctx, false)); });
+    box.appendChild(ul);
+    return box;
+  }
+
+  // Country, then region, then city. In a country with region headings, a
+  // region with one city is a single "Region: City" row. Elsewhere the region
+  // sits beside the city, unless it only repeats the country or the city.
+  // Headings depend on the whole list, so searching doesn't move them.
   function grouped(places, ctx, open) {
     var frag = document.createDocumentFragment();
+    var headed = headedCountries(ctx.rows);
     unique(places, 'country').forEach(function (country) {
       var inCountry = places.filter(function (r) { return r.country === country; });
+      var sizes = headed[country];
       frag.appendChild(el('h2', '', country));
       unique(inCountry, 'region').forEach(function (region) {
         var inRegion = inCountry.filter(function (r) { return r.region === region; });
+        var group = sizes && region && sizes[region] > 1 ? el('div', 'region-group') : null;
+        if (group) group.appendChild(el('h3', 'region-head', region));
         unique(inRegion, 'city').forEach(function (city) {
           var here = inRegion.filter(function (r) { return r.city === city; }).sort(byScore);
-          var box = el('details', 'city');
-          box.open = open;
-          var summary = el('summary');
-          var h = el('h3', '', city);
-          if (region && region !== country && region !== city) h.appendChild(el('span', 'region', ' ' + region));
-          summary.appendChild(h);
-          summary.appendChild(el('span', 'count', String(here.length)));
-          box.appendChild(summary);
-          var ul = el('ul', 'places');
-          here.forEach(function (r) { ul.appendChild(placeItem(r, ctx, false)); });
-          box.appendChild(ul);
-          frag.appendChild(box);
+          var h;
+          if (group) h = el('h4', '', city);
+          else if (sizes && region && region !== city) h = el('h3', '', region + ': ' + city);
+          else {
+            h = el('h3', '', city);
+            if (region && region !== country && region !== city) h.appendChild(el('span', 'region', ' ' + region));
+          }
+          (group || frag).appendChild(cityBox(h, here, ctx, open));
         });
+        if (group) frag.appendChild(group);
       });
     });
     return frag;
@@ -498,6 +538,9 @@
         r._suggested = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length * 10) / 10 : null;
         r._score = isScore(r.score) ? Number(r.score) : r._suggested;
         r._coords = coords(r.location);
+        var more = r.more_locations ? r.more_locations.split(';').map(coords) : [];
+        if (more.indexOf(null) !== -1) return ctx.problem(r, 'more_locations must be "latitude, longitude", separated by semicolons');
+        r._spots = r._coords ? [r._coords].concat(more) : [];
       });
     },
 

@@ -133,6 +133,17 @@
   color: var(--ink-soft);
 }
 
+/* Not there yet: faded, with a dotted line under it */
+.next-stop {
+  color: #687166;
+  white-space: nowrap;
+}
+
+.next-stop > span:last-child {
+  padding-bottom: 0.15em;
+  border-bottom: 2px dotted;
+}
+
 /* Work, below the ground line */
 .work {
   position: relative;

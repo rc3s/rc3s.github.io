@@ -1,12 +1,13 @@
 /* Words layout for the shared list engine (js/list.js).
 
    Everything that belongs to the Words page and no other list lives here:
-   the Kept and New shelves, Recently added, the Random word button, the
-   open card ("Found March 2026 · Kept June 2026") and the quiet meaning
-   preview. The engine hands over rows already checked and sorted; row
-   fields keep their column names (word, status, meaning, long_meaning, why,
-   where_found, date_added, date_kept, note). date_added and date_kept are
-   YYYY-MM-DD, "legacy", or (date_kept only) blank. */
+   one A to Z list with new words marked, the key, the letter bar down the
+   side, the Random word button, the open card ("Found March 2026 · Kept
+   June 2026") and the quiet meaning preview. The engine hands over rows
+   already checked and sorted; row fields keep their column names (word,
+   status, meaning, long_meaning, why, where_found, date_added, date_kept,
+   note). date_added and date_kept are YYYY-MM-DD, "legacy", or (date_kept
+   only) blank. */
 
 (function () {
   'use strict';
@@ -19,17 +20,6 @@
 
   function realDate(s) {
     return s && s !== 'legacy';
-  }
-
-  // Newest real dates first; words without a real date follow, and within
-  // the same date a later row in the file counts as newer.
-  function recentTen(words) {
-    return words.slice().sort(function (a, b) {
-      var da = realDate(a.date_added) ? a.date_added : '';
-      var db = realDate(b.date_added) ? b.date_added : '';
-      if (da !== db) return da < db ? 1 : -1;
-      return b._index - a._index;
-    }).slice(0, 10);
   }
 
   function hasDetail(w) {
@@ -55,17 +45,26 @@
       return card;
     }
 
+    // The word, plus a leaf when it is new (and the word "new" for screen readers).
+    function label(node, w) {
+      node.appendChild(document.createTextNode(w.word));
+      if (w.status === 'new') {
+        node.appendChild(el('span', 'sr-only', ', new'));
+        node.appendChild(el('span', 'leaf'));
+      }
+      return node;
+    }
+
     function wordItem(w) {
-      var li = el('li', 'word-item');
-      if (w.word.length > 13) li.classList.add('long');
+      var li = el('li', 'word-item' + (w.status === 'new' ? ' is-new' : ''));
 
       if (!hasDetail(w)) {
-        li.appendChild(el('span', 'word', w.word));
+        li.appendChild(label(el('span', 'word'), w));
         return li;
       }
 
       var id = ctx.id('card-' + (++uid));
-      var btn = el('button', 'word', w.word);
+      var btn = label(el('button', 'word'), w);
       btn.type = 'button';
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-controls', id);
@@ -116,12 +115,120 @@
       return li;
     }
 
-    function fillList(ul, words) {
-      ul.textContent = '';
-      words.forEach(function (w) { ul.appendChild(wordItem(w)); });
+    return wordItem;
+  }
+
+  /* The letter bar. It stays beside the list while the page scrolls and calls
+     out the letter you are on. Click or tap a letter to go to it, or drag along
+     the bar. Keyboard: arrow keys move along it, Enter goes to the letter. */
+  function makeBar(ctx) {
+    var el = ctx.helpers.el;
+    var bar = el('nav', 'letter-bar');
+    bar.setAttribute('aria-label', 'Jump to a letter');
+    var track = el('div', 'letter-track');
+    bar.appendChild(track);
+    var buttons = [];
+    var current = null;
+    var held = null;     // the letter just picked, kept until the reader scrolls
+    var dragging = false;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function mark(b) {
+      if (b === current) return;
+      if (current) { current.removeAttribute('aria-current'); current.tabIndex = -1; }
+      current = b;
+      if (b) { b.setAttribute('aria-current', 'true'); b.tabIndex = 0; }
     }
 
-    return { wordItem: wordItem, fillList: fillList };
+    // The last letter whose heading has passed the reading line. Near the end of
+    // the page that line slides down, so the last few letters get their turn.
+    function follow() {
+      if (held || !buttons.length) return;
+      var h = window.innerHeight;
+      var left = document.documentElement.scrollHeight - h - window.scrollY;
+      var line = h * 0.2 + h * 0.8 * Math.max(0, 1 - left / h);
+      var pick = buttons[0];
+      buttons.forEach(function (b) { if (b._group.getBoundingClientRect().top <= line) pick = b; });
+      mark(pick);
+    }
+
+    function go(b, smooth) {
+      held = b;
+      mark(b);
+      b._group.scrollIntoView({ behavior: smooth && !calm.matches ? 'smooth' : 'auto', block: 'start' });
+    }
+
+    function at(y) {
+      var best = null;
+      buttons.forEach(function (b) { if (b.getBoundingClientRect().top <= y) best = b; });
+      return best || buttons[0];
+    }
+
+    track.addEventListener('pointerdown', function (e) {
+      if (e.button || !buttons.length) return;
+      dragging = false;
+      track.setPointerCapture(e.pointerId);
+      track._down = e.clientY;
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!track.hasPointerCapture(e.pointerId)) return;
+      if (!dragging && Math.abs(e.clientY - track._down) < 6) return;
+      dragging = true;
+      track.classList.add('dragging');
+      var b = at(e.clientY);
+      if (b !== current) go(b, false);
+    });
+    track.addEventListener('pointerup', function (e) {
+      if (!dragging && buttons.length && track.hasPointerCapture(e.pointerId)) go(at(e.clientY), true);
+    });
+    track.addEventListener('lostpointercapture', function () {
+      dragging = false;
+      track.classList.remove('dragging');
+    });
+    // Pointers are handled above; this is Enter, Space and screen readers.
+    track.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b || e.detail) return;
+      go(b, false);
+      b._group.firstChild.focus({ preventScroll: true });
+    });
+    track.addEventListener('keydown', function (e) {
+      var i = buttons.indexOf(document.activeElement);
+      if (i < 0) return;
+      var to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: buttons.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      if (buttons[to]) buttons[to].focus();
+    });
+
+    // Scrolling by hand lets go of the picked letter. A finger or key on the
+    // bar itself is still picking.
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (type) {
+      window.addEventListener(type, function (e) {
+        if (type === 'wheel' || !track.contains(e.target)) held = null;
+      }, { passive: true });
+    });
+    window.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('resize', follow);
+
+    return {
+      node: bar,
+      fill: function (groups) {
+        track.textContent = '';
+        current = held = null;
+        buttons = groups.map(function (g) {
+          var b = el('button', '', g.letter);
+          b.type = 'button';
+          b.setAttribute('data-letter', g.letter);
+          b.tabIndex = -1;
+          b._group = g.node;
+          track.appendChild(b);
+          return b;
+        });
+        bar.hidden = groups.length < 2;
+        requestAnimationFrame(follow); // the first draw happens before the list is shown
+      }
+    };
   }
 
   var parts = {}; // built in setup, used by render
@@ -129,9 +236,7 @@
   window.RCList.register('words', {
     setup: function (ctx) {
       var el = ctx.helpers.el;
-      var made = makeItems(ctx);
-      parts.fillList = made.fillList;
-      parts.wordItem = made.wordItem;
+      parts.wordItem = makeItems(ctx);
 
       var random = el('button', 'btn', 'Random word');
       random.type = 'button';
@@ -142,40 +247,19 @@
       parts.randomBox.id = ctx.id('random-result');
       parts.randomBox.setAttribute('aria-live', 'polite');
 
-      function section(name, heading, withCount) {
-        var sec = el('section');
-        sec.id = ctx.id(name + '-section');
-        sec.setAttribute('aria-labelledby', ctx.id(name + '-h'));
-        var h = el('h2', '', heading);
-        h.id = ctx.id(name + '-h');
-        if (withCount) {
-          h.appendChild(document.createTextNode(' '));
-          var count = el('span', 'count');
-          count.id = ctx.id(name + '-count');
-          h.appendChild(count);
-          sec[name + 'Count'] = count;
-        }
-        sec.appendChild(h);
-        return sec;
-      }
+      var layout = el('div', 'words-layout');
+      parts.groups = el('div', 'letter-groups');
+      parts.groups.id = ctx.id('groups');
+      parts.bar = makeBar(ctx);
+      layout.appendChild(parts.groups);
+      layout.appendChild(parts.bar.node);
+      ctx.results.appendChild(parts.randomBox);
+      ctx.results.appendChild(layout);
 
-      parts.recentSec = section('recent', 'Recently added', false);
-      parts.recentList = el('ul', 'word-list');
-      parts.recentList.id = ctx.id('recent');
-      parts.recentSec.appendChild(parts.recentList);
-
-      parts.newSec = section('new', 'New', true);
-      parts.newList = el('ul', 'word-list');
-      parts.newList.id = ctx.id('new-list');
-      parts.newSec.appendChild(parts.newList);
-
-      parts.keptSec = section('kept', 'Kept', true);
-      parts.keptGroups = el('div');
-      parts.keptGroups.id = ctx.id('kept-groups');
-      parts.keptSec.appendChild(parts.keptGroups);
-
-      [parts.randomBox, parts.recentSec, parts.newSec, parts.keptSec].forEach(function (n) {
-        ctx.results.appendChild(n);
+      // Counts for the key, which sits in the page itself.
+      ['new', 'kept'].forEach(function (status) {
+        var spot = document.getElementById('key-' + status);
+        if (spot) spot.textContent = ctx.rows.filter(function (w) { return w.status === status; }).length;
       });
 
       // Random picks from what is on screen right now, so read ctx.shown
@@ -193,39 +277,26 @@
 
     render: function (ctx) {
       var el = ctx.helpers.el;
-      var letterOf = ctx.helpers.letterOf;
-      var shown = ctx.shown;
-
-      // Recently added shows only on the unfiltered view.
-      var unfiltered = ctx.isUnfiltered();
-      parts.recentSec.hidden = !unfiltered;
-      if (unfiltered) parts.fillList(parts.recentList, recentTen(ctx.rows));
-      else parts.recentList.textContent = '';
-
-      var newWords = shown.filter(function (w) { return w.status === 'new'; });
-      var keptWords = shown.filter(function (w) { return w.status === 'kept'; });
-
-      parts.newSec.hidden = !newWords.length;
-      parts.newSec.newCount.textContent = newWords.length;
-      parts.fillList(parts.newList, newWords);
-
-      parts.keptSec.hidden = !keptWords.length;
-      parts.keptSec.keptCount.textContent = keptWords.length;
-      parts.keptGroups.textContent = '';
-      var lastLetter = null;
+      var groups = [];
       var ul = null;
-      keptWords.forEach(function (w) {
-        var l = letterOf(w.word);
-        if (l !== lastLetter) {
-          var sec = el('div', 'letter-group');
-          sec.appendChild(el('h3', '', l));
+      parts.groups.textContent = '';
+      ctx.shown.forEach(function (w) {
+        var l = ctx.helpers.letterOf(w.word);
+        if (!groups.length || groups[groups.length - 1].letter !== l) {
+          var sec = el('section', 'letter-group');
+          var h = el('h2', '', l);
+          h.id = ctx.id('letter-' + (l === '#' ? 'other' : l));
+          h.tabIndex = -1;
+          sec.setAttribute('aria-labelledby', h.id);
+          sec.appendChild(h);
           ul = el('ul', 'word-list');
           sec.appendChild(ul);
-          parts.keptGroups.appendChild(sec);
-          lastLetter = l;
+          parts.groups.appendChild(sec);
+          groups.push({ letter: l, node: sec });
         }
         ul.appendChild(parts.wordItem(w));
       });
+      parts.bar.fill(groups);
     }
   });
 })();

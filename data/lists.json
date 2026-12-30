@@ -10,8 +10,7 @@
     "search": ["word", "meaning", "long_meaning"],
     "search_label": "Search words and meanings",
     "filters": [
-      { "type": "chips", "field": "status", "label": "Show", "values": ["new", "kept"] },
-      { "type": "letter", "field": "word", "label": "Filter by first letter" }
+      { "type": "chips", "field": "status", "label": "Show", "values": ["new", "kept"] }
     ],
     "fields": [
       { "name": "id", "type": "id", "required": true },

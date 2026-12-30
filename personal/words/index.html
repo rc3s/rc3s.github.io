@@ -21,7 +21,16 @@ nav: personal
   <main id="main">
     <div class="wrap">
       <h1>Words</h1>
-      <p class="lede">Words I'm collecting. Select a word to open it.</p>
+      <p class="lede">This is my list of words I find cool. It is mostly composed of words I took favor to for some reason or another (etymology, prosody, use in language, etc.), but also includes a selection of words whose meaning I did not know and had to seek out. I love language and lexicology, and so figure that mindfulness of their presence in my life, both new and peculiar, will only further that enjoyment.</p>
+
+      <div class="words-key">
+        <h2>Key</h2>
+        <dl>
+          <div><dt>Kept</dt><dd>A word I took favor to. <span class="count" id="key-kept"></span></dd></div>
+          <div class="is-new"><dt>New<span class="leaf"></span></dt><dd>A word I had to look up. <span class="count" id="key-new"></span></dd></div>
+        </dl>
+        <p>Select any word to see its meaning.</p>
+      </div>
 
       <div class="list" data-list="words" data-registry="../../data/lists.json">
         <noscript><p>The word list needs JavaScript to display.</p></noscript>

@@ -63,7 +63,7 @@ Lists are plain data files in `data/`, read by their page through the shared eng
 | `date_kept` | `YYYY-MM-DD` when it moved to kept (optional) |
 | `note` | Anything else (optional) |
 
-To add a word, add one row at the bottom of the file. A later row counts as newer, which is how the Recently added list is ordered.
+To add a word, add one row at the bottom of the file. A word whose `status` is `new` shows in green with a leaf.
 
 Rules for CSV rows, because one slip shifts every column after it:
 

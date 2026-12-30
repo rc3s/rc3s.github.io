@@ -25,7 +25,7 @@
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 .chips {
@@ -40,7 +40,7 @@
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
   cursor: pointer;
 }
 
@@ -100,7 +100,7 @@
   padding: var(--space-3);
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .card p {
@@ -137,7 +137,7 @@
 .list-status[role="alert"] {
   padding: var(--space-3);
   border: 1px solid var(--ink-soft);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 .problems {
@@ -146,7 +146,7 @@
   font-size: var(--text-sm);
   background: var(--card);
   border: 1px solid var(--ink-soft);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 .problems summary {
@@ -157,4 +157,81 @@
 .problems ul {
   margin: var(--space-2) 0 0;
   padding-left: var(--space-4);
+}
+
+/* ---------- Site look (homepage) ----------
+   Personal pages stay above ground: linen, a serif title, and the plant. */
+
+main:has(> .wrap > .list) > .wrap {
+  background: url("../img/theme/sprig.svg") right var(--gutter) top / auto 13rem no-repeat;
+}
+
+main:has(> .wrap > .list) h1 {
+  padding-top: var(--space-5);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3.25rem, 2.2rem + 5vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+main:has(> .wrap > .list) .lede {
+  max-width: min(var(--measure), calc(100% - 10rem));
+  margin-bottom: var(--space-5);
+}
+
+.search input {
+  background: var(--card);
+  border: var(--rule) solid var(--ink);
+}
+
+.btn {
+  min-height: 2.5rem;
+  border: var(--rule) solid var(--ink);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--sage);
+}
+
+.btn[aria-pressed="true"],
+.btn[aria-pressed="true"]:hover {
+  color: var(--linen);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.letter {
+  min-width: 2.5rem;
+  font-family: var(--font-mono);
+}
+
+.list h2 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.count {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+}
+
+.card {
+  border: var(--rule) solid var(--ink);
+  box-shadow: 6px 6px 0 var(--shadow);
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 40rem) {
+  main:has(> .wrap > .list) > .wrap {
+    background-size: auto 8.5rem;
+  }
+
+  main:has(> .wrap > .list) h1 {
+    padding-top: var(--space-4);
+  }
+
+  main:has(> .wrap > .list) .lede {
+    max-width: calc(100% - 6.5rem);
+  }
 }

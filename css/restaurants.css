@@ -6,7 +6,7 @@
   font-size: var(--text-sm);
   padding: var(--space-2) var(--space-3);
   border: 1px dashed var(--ink-soft);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 .list[data-list="restaurants"] .search {
@@ -21,7 +21,7 @@
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 /* Map */
@@ -29,7 +29,7 @@
 .map {
   height: min(26rem, 60vh);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .map-note,
@@ -236,7 +236,7 @@ summary {
   font-weight: 600;
   background: var(--card);
   border: 1px solid var(--ink);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 .other-dishes {
@@ -263,4 +263,70 @@ summary {
   gap: var(--space-3);
   margin-top: var(--space-2);
   font-size: var(--text-sm);
+}
+
+/* ---------- Site look (homepage) ---------- */
+
+.map {
+  height: min(32rem, 62vh);
+  border: var(--rule) solid var(--ink);
+  box-shadow: 12px 12px 0 var(--shadow);
+  margin-bottom: var(--space-4);
+}
+
+.pick select {
+  min-height: 2.5rem;
+  border: var(--rule) solid var(--ink);
+}
+
+.list[data-list="restaurants"] h2 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--text-xl);
+}
+
+.list[data-list="restaurants"] .region-head {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.625rem;
+}
+
+.city > summary {
+  padding: 0.6rem 0;
+}
+
+.row > summary {
+  padding: 0.45rem var(--space-2);
+}
+
+.place,
+.place-name {
+  font-size: 1rem;
+}
+
+.place-name {
+  font-weight: 600;
+}
+
+.score {
+  font-family: var(--font-mono);
+}
+
+.star {
+  color: var(--accent);
+}
+
+.standouts li {
+  background: var(--sage);
+  border: 0;
+}
+
+.mark {
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 40rem) {
+  .map {
+    box-shadow: 8px 8px 0 var(--shadow);
+  }
 }

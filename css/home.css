@@ -353,13 +353,16 @@
 
 .home .portrait .frame {
   height: calc(520 * var(--u));
-  padding-bottom: calc(150 * var(--u));
   border-color: var(--ink);
   box-shadow: 20px 20px 0 var(--shadow);
   background: #e6e0d0;
 }
 
-.home .portrait .frame img {
+.home .portrait .imagining {
+  padding-bottom: calc(150 * var(--u));
+}
+
+.home .portrait .imagining img {
   height: 60%;
 }
 
@@ -719,8 +722,11 @@
   .home .portrait .frame {
     height: auto;
     aspect-ratio: 1;
-    padding-bottom: 6rem;
     box-shadow: 12px 12px 0 var(--shadow);
+  }
+
+  .home .portrait .imagining {
+    padding-bottom: 6rem;
   }
 
   .portrait {

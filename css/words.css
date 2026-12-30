@@ -67,7 +67,7 @@ button.word:hover {
   color: var(--ink-soft);
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
   pointer-events: none;
 }
 
@@ -136,4 +136,51 @@ button.word:hover {
   font-size: var(--text-xl);
   font-weight: 500;
   line-height: 1.2;
+}
+
+/* ---------- Site look (homepage) ---------- */
+
+.word-list {
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+}
+
+.word,
+button.word,
+.random-word {
+  font-family: var(--font-serif-upright);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.word {
+  font-size: 1.75rem;
+}
+
+.random-word {
+  font-size: 2.75rem;
+}
+
+.word-item.open .word {
+  font-family: var(--font-serif);
+}
+
+button.word:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.peek {
+  border: var(--rule) solid var(--ink);
+}
+
+.list h3 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+@media (max-width: 40rem) {
+  .word {
+    font-size: 1.625rem;
+  }
 }

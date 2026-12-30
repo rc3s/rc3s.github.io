@@ -16,15 +16,16 @@ It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-
 
 | Folder | What lives there |
 | --- | --- |
-| `css/` | `tokens.css` (colors, type, spacing), `base.css` (page layout), `list.css` (shared by every list page), `case-study.css`, `work.css` (the Work index) and one stylesheet per list that needs its own layout, like `words.css` and `restaurants.css` |
+| `css/` | `tokens.css` (colors, type, spacing), `base.css` (page layout, header, footer, the "Under imagination" block), `home.css` (the homepage), `list.css` (shared by every list page), `case-study.css`, `work.css` (the Work index) and one stylesheet per list that needs its own layout, like `words.css` and `restaurants.css` |
 | `js/` | `list.js` is the shared list engine; `lists/` holds one optional layout script per list, like `lists/words.js`; `vendor/` holds third-party code, unchanged (MapLibre, for the restaurants map) |
 | `data/` | `lists.json` (the registry of lists) and the lists themselves: words and restaurants; the commonplace book later |
 | `work/` | The Work index page |
+| `fonts/` | The site's typefaces and their licenses |
 | `_work/` | Case studies, one Markdown file each, published at `/work/<file name>/` |
 | `_layouts/` | Shared page layouts: `default.html` (header, nav, footer) and `case-study.html` |
 | `_includes/` | Small reusable pieces, like `figure.html` for an image or a placeholder slot |
 | `personal/` | Personal pages and project write-ups |
-| `img/` | Images (compress before adding); case-study images in `img/work/<study>/` |
+| `img/` | Images (compress before adding); case-study images in `img/work/<study>/`; the drawings (tree, vine, cave edge, plant, brain in a hard hat) in `img/theme/` |
 | `_tools/` | Code that makes site graphics, not published (Jekyll skips `_` folders); see `_tools/sciencenter-graphics/README.md` |
 
 Links between pages are relative, so the site keeps working if the repo is renamed or a custom domain is added.
@@ -94,9 +95,15 @@ The page address can set filters: `personal/restaurants/?type=cheap` shows only 
 
 ## Status
 
-Skeleton, the shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`, and placeholder pages for Work, About and Personal. A Restaurants page (`personal/restaurants/`) shows 483 places on a map and in a list, from `data/restaurants.json`. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
+The homepage and a shared look for every page. About, Travel, and the EY × USYD and Mastermind case studies are "Under imagination" placeholders. The shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`. A Restaurants page (`personal/restaurants/`) shows 483 places on a map and in a list, from `data/restaurants.json`. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
+
+## Under imagination
+
+Unfinished pages use the `.imagining` block (see `about/index.html`). An unfinished case study leaves `hero` out of its front matter to get the graphic in the green band, and uses `{% include outline.html %}` in place of its sections.
 
 ## Credits
+
+Typefaces: Archivo, Instrument Serif and JetBrains Mono, under the SIL Open Font License (texts in `fonts/`). "RC Slant Serif" is a modified copy of Instrument Serif, widened and slanted, under the same license.
 
 Most word meanings are shortened from [Wiktionary](https://en.wiktionary.org/), available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were taken from the kaikki.org copy of Wiktionary's data. About 20 entries were written or reworded by hand. The credit also appears in the footer of the Words page.
 

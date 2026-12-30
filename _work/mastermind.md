@@ -13,7 +13,7 @@ summary:
   role: "Designed and built it, with Claude"
   team: "Just me"
   timeline: "2026"
-  result: "To come"
+  result: "A working demo you can try"
 
 hero:
   src: "/img/work/mastermind/hero.jpg"
@@ -22,21 +22,6 @@ hero:
   label: "Mastermind home page"
 ---
 
-## The problem
+[Try the Mastermind demo ↗](https://rc3s.github.io/mastermind-demo/){: .button target="_blank" rel="noopener"}
 
-To be written.
-{: .lead}
-
-## What I built
-
-To be written.
-{: .lead}
-
-## Try it
-
-[Try the Mastermind demo](https://rc3s.github.io/mastermind-demo/)
-
-## What I learned
-
-To be written.
-{: .lead}
+{% include outline.html %}

@@ -259,3 +259,243 @@
 .cs-body .cs-figure:not(.cs-figure--float) {
   clear: both;
 }
+
+/* ---------- Site look (homepage) ----------
+   Work sits below the ground line, as it does on the homepage: the title,
+   summary and hero image share one green band, roots at the top and the cave
+   edge at the bottom, then the study itself reads on linen. */
+
+.case-study {
+  display: block;
+}
+
+main:has(.case-study) {
+  padding-top: 0;
+  overflow-x: clip;
+}
+
+.cs-header,
+.cs-summary,
+.cs-figure--hero {
+  position: relative;
+  color: var(--linen);
+  /* Paints the green to both edges of the window (main clips the rest). */
+  border: 0 solid;
+  border-image: conic-gradient(var(--green) 0 0) fill 0 / 0 / 0 100vmax 1px;
+}
+
+.cs-header {
+  padding: 10rem 0 var(--space-5);
+}
+
+.cs-header::before,
+.cs-figure--hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: max(1440px, 100vw);
+  transform: translateX(-50%);
+  background: center top / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.cs-header::before {
+  top: -3px;
+  height: 150px;
+  background-image: url("../img/theme/ground.svg");
+}
+
+.cs-header h1 {
+  max-width: 20ch;
+  margin-bottom: var(--space-3);
+}
+
+.cs-header .lede {
+  max-width: 34ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  color: var(--linen);
+}
+
+.cs-summary {
+  background: none;
+}
+
+.cs-summary > div,
+.cs-summary > div:nth-child(n) {
+  border-color: var(--sage);
+  border-top: var(--rule) solid var(--sage);
+  border-bottom: var(--rule) solid var(--sage);
+}
+
+.cs-summary > div:first-child {
+  padding-left: 0;
+}
+
+.cs-summary dt {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--sage);
+}
+
+.cs-summary dd {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--linen);
+}
+
+.cs-figure--hero {
+  margin: 0;
+  padding: var(--space-5) 0 calc(170px + var(--space-6));
+}
+
+.cs-figure--hero::after {
+  bottom: -2px;
+  height: 180px;
+  background-color: var(--surface);
+  background-image: url("../img/theme/cave.svg");
+}
+
+.cs-figure.cs-figure--hero img {
+  border: var(--rule) solid var(--sage);
+  box-shadow: 14px 14px 0 var(--green-deep);
+}
+
+.cs-body {
+  max-width: var(--measure);
+  margin: var(--space-4) auto 0;
+}
+
+.cs-body h2 {
+  margin: var(--space-6) 0 var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--rule) solid var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.cs-body .lead {
+  margin-top: var(--space-5);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.cs-body h2 + .lead {
+  margin-top: 0;
+}
+
+.cs-figure img {
+  border: var(--rule) solid var(--ink);
+}
+
+.cs-figure--overlay img {
+  border-color: var(--line);
+}
+
+.cs-carousel-track {
+  border: var(--rule) solid var(--ink);
+}
+
+.cs-carousel-track > img {
+  border: 0;
+}
+
+.cs-carousel-nav button {
+  border: var(--rule) solid var(--ink);
+}
+
+.cs-pair,
+.cs-strip,
+.cs-body > .cs-figure:not(.cs-figure--float) {
+  margin-block: var(--space-5);
+}
+
+/* Images run wider than the text when there is room. */
+@media (min-width: 68rem) {
+  .cs-pair,
+  .cs-strip,
+  .cs-body > .cs-figure:not(.cs-figure--float, .cs-figure--portrait) {
+    margin-inline: -7rem;
+  }
+}
+
+.cs-next {
+  max-width: var(--measure);
+  margin: var(--space-6) auto 0;
+  border-top: var(--rule) solid var(--ink);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  .cs-summary > div:nth-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .cs-summary > div:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .cs-header {
+    padding-top: 8.5rem;
+  }
+
+  .cs-header::before {
+    height: 120px;
+  }
+
+  .cs-figure--hero img {
+    box-shadow: 8px 8px 0 var(--green-deep);
+  }
+}
+
+.cs-figure--hero figcaption {
+  margin-top: calc(var(--space-4) + 0.25rem);
+  color: var(--sage);
+}
+
+/* An empty hero, and the outline shown until a study is written. */
+.cs-figure--hero .imagining {
+  aspect-ratio: 16 / 9;
+  border: var(--rule) solid var(--sage);
+  box-shadow: 14px 14px 0 var(--green-deep);
+}
+
+.cs-figure.cs-figure--hero .imagining img {
+  width: clamp(7rem, 24vw, 17rem);
+  border: 0;
+  box-shadow: none;
+}
+
+.cs-outline {
+  margin-top: var(--space-5);
+}
+
+.cs-outline-note {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.cs-outline ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-outline li {
+  padding: var(--space-3) 0 var(--space-4);
+  border-top: var(--rule) solid var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  line-height: 1.1;
+}

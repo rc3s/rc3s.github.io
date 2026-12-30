@@ -53,7 +53,7 @@ Too much freedom turned the lesson into "fun with shapes".
 The challenge was turning that into something a 3-to-13-year-old visitor could feel with their hands and take something away from, all with a parent alongside. When given too much freedom it became no more than "fun with shapes". The loose materials read as arts and crafts rather than a meaningful activity.
 {: .detail}
 
-## Process
+## The process
 
 We tested three versions with real visitors over six sessions in two months.
 {: .lead}
@@ -118,7 +118,7 @@ A take-home certificate and simple wayfinding let children run the loop alone.
 Each child took home their duck and a Duck Certificate asking which shapes and colors they had found. The final version added Shape Finder tubes, a "calibrate the system" button panel and guide arrows, so children could find their own way through.
 {: .detail}
 
-## Outcome
+## The outcome
 
 Engaged children stayed over 15 minutes, about 10 more than at Prototype 1.
 {: .lead}

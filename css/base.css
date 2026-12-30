@@ -151,3 +151,178 @@ p {
   white-space: nowrap;
   border: 0;
 }
+
+/* ---------- Site look (homepage) ---------- */
+
+body {
+  overflow-x: clip;
+}
+
+.site-header {
+  border-bottom: 0;
+  padding: var(--space-4) 0;
+}
+
+.site-name {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.site-nav {
+  font-family: var(--font-mono);
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--accent);
+}
+
+.site-nav a[aria-current] {
+  box-shadow: inset 0 calc(-1 * var(--rule)) 0 var(--ink);
+}
+
+h1 {
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+main > .wrap > .lede,
+main > .wrap > p,
+main > .wrap > ul:not([class]) {
+  max-width: var(--measure);
+}
+
+/* The page ends below ground, like the homepage. */
+main {
+  padding-bottom: var(--space-6);
+}
+
+.site-footer {
+  border-top: 0;
+  padding: clamp(6.5rem, 14vw, 9.5rem) 0 var(--space-5);
+  color: var(--sage);
+  background:
+    url("../img/theme/floor.svg") center top / max(1440px, 100%) 130px no-repeat,
+    linear-gradient(transparent 129px, var(--floor) 129px);
+}
+
+.site-footer a {
+  color: var(--linen);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--linen);
+}
+
+.site-footer .credit {
+  max-width: var(--measure);
+}
+
+.site-name span {
+  color: var(--accent);
+}
+
+/* "Under imagination": the stand-in for anything not made yet. */
+.imagining {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  margin: var(--space-5) 0;
+}
+
+.imagining img {
+  width: clamp(11rem, 34vw, 17rem);
+}
+
+.imagining figcaption {
+  flex: 1 1 16rem;
+  max-width: 26rem;
+  color: var(--ink-soft);
+}
+
+.imagining strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.imagining figcaption strong {
+  margin-bottom: var(--space-3);
+}
+
+/* The same, filling an empty picture frame. */
+.imagining--panel {
+  flex-flow: column;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--sage);
+}
+
+.imagining--panel strong {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+}
+
+/* Links to the pages inside a section. */
+.doors {
+  max-width: 48rem;
+  margin: var(--space-4) 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.doors a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: var(--rule) solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.doors strong {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+.doors span {
+  color: var(--ink-soft);
+}
+
+.doors a:hover strong {
+  color: var(--accent);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 700;
+  color: var(--linen);
+  background: var(--accent);
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink);
+}

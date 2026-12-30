@@ -22,8 +22,15 @@ layout: default
   </dl>
   {% endif %}
 
-  {% if page.hero %}
+  {% if page.hero.src %}
     {% include figure.html src=page.hero.src alt=page.hero.alt caption=page.hero.caption ratio="16 / 9" label=page.hero.label class="cs-figure--hero" %}
+  {% else %}
+    <figure class="cs-figure cs-figure--hero">
+      <div class="imagining imagining--panel">
+        <img src="{{ '/img/theme/imagination.svg' | relative_url }}" alt="" width="260" height="230">
+        <strong>Under imagination</strong>
+      </div>
+    </figure>
   {% endif %}
 
   <div class="cs-body">

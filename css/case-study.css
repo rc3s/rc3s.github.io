@@ -349,12 +349,12 @@ main:has(.case-study) {
 
 .cs-figure--hero {
   margin: 0;
-  padding: var(--space-5) 0 calc(170px + var(--space-6));
+  padding: var(--space-5) 0 calc(120px + var(--space-5));
 }
 
 .cs-figure--hero::after {
   bottom: -2px;
-  height: 180px;
+  height: 130px;
   background-color: var(--surface);
   background-image: url("../img/theme/cave.svg");
 }

@@ -138,7 +138,7 @@
   position: relative;
   display: grid;
   gap: calc(40 * var(--u));
-  padding: calc(76 * var(--u)) var(--side) calc(96 * var(--u));
+  padding: calc(76 * var(--u)) var(--side) calc(40 * var(--u));
   color: var(--linen);
   background:
     linear-gradient(to top, var(--green), #4e664900 260px),
@@ -336,14 +336,15 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: calc(80 * var(--u));
-  padding: calc(350 * var(--u)) var(--side) calc(104 * var(--u));
+  padding: calc(232 * var(--u)) var(--side) calc(104 * var(--u));
 }
 
 .cave {
   position: absolute;
   inset: -1px 0 auto;
-  height: calc(330 * var(--u));
-  background: url("../img/theme/cave.svg") center top / 100% 100% no-repeat;
+  height: calc(180 * var(--u));
+  /* Starts below the drawing's solid top, and a little flatter than drawn. */
+  background: url("../img/theme/cave.svg") center calc(-40 * var(--u)) / 100% calc(264 * var(--u)) no-repeat;
 }
 
 .portrait {
@@ -554,10 +555,10 @@
 
 /* Footer */
 .home .site-footer {
-  padding: calc(260 * var(--u)) 0 calc(56 * var(--u));
+  padding: calc(150 * var(--u)) 0 calc(36 * var(--u));
   background:
-    url("../img/theme/floor.svg") center top / 100% calc(130 * var(--u)) no-repeat,
-    linear-gradient(transparent calc(129 * var(--u)), var(--floor) calc(129 * var(--u)));
+    url("../img/theme/floor.svg") center top / 100% calc(100 * var(--u)) no-repeat,
+    linear-gradient(transparent calc(99 * var(--u)), var(--floor) calc(99 * var(--u)));
 }
 
 .home .site-footer .wrap {
@@ -706,7 +707,7 @@
 
   .work {
     gap: 2.75rem;
-    padding-block: 4rem 3rem;
+    padding-block: 4rem 1.5rem;
   }
 
   .work-head h2 {
@@ -751,12 +752,13 @@
   .about {
     grid-template-columns: minmax(0, 1fr);
     gap: 3.75rem;
-    padding-block: 13rem 4rem;
+    padding-block: 8.5rem 4rem;
   }
 
   .cave {
-    height: 190px;
-    background-size: 1000px 190px;
+    height: 110px;
+    background-position: center -22px;
+    background-size: 1000px 160px;
   }
 
   .home .portrait .frame {
@@ -817,10 +819,10 @@
   }
 
   .home .site-footer {
-    padding: 10rem 0 2.5rem;
+    padding: 6.5rem 0 1.5rem;
     background:
-      url("../img/theme/floor.svg") center top / 1000px 90px no-repeat,
-      linear-gradient(transparent 89px, var(--floor) 89px);
+      url("../img/theme/floor.svg") center top / 1000px 70px no-repeat,
+      linear-gradient(transparent 69px, var(--floor) 69px);
   }
 
   .sign-off em {

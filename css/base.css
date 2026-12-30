@@ -207,11 +207,11 @@ main {
 
 .site-footer {
   border-top: 0;
-  padding: clamp(6.5rem, 14vw, 9.5rem) 0 var(--space-5);
+  padding: 7rem 0 var(--space-4);
   color: var(--sage);
   background:
-    url("../img/theme/floor.svg") center top / max(1440px, 100%) 130px no-repeat,
-    linear-gradient(transparent 129px, var(--floor) 129px);
+    url("../img/theme/floor.svg") center top / max(1440px, 100%) 90px no-repeat,
+    linear-gradient(transparent 89px, var(--floor) 89px);
 }
 
 .site-footer a {

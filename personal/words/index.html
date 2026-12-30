@@ -13,15 +13,21 @@ nav: personal
   <link rel="stylesheet" href="../../css/list.css">
   <link rel="stylesheet" href="../../css/words.css">
 </head>
-<body>
+<body class="words-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   {% include header.html %}
 
   <main id="main">
-    <div class="wrap">
-      <h1>Words</h1>
-      <p class="lede">Words I'm collecting. Select a word to open it.</p>
+    <div class="words">
+      <div class="intro">
+        <div>
+          <h1>Words</h1>
+          <p>This is my list of words I find cool. It is mostly composed of words I am partial to for some reason or another (etymology, prosody, use in language, etc.), but also includes a selection of words whose meaning I did not know and had to seek out. I love language and lexicology, and so figure that mindfulness of their presence in my life, both new and peculiar, will only further that enjoyment.</p>
+          <p class="key"><span><b>Kept</b> A word I am partial to.</span><span><b class="new">New<span class="leaf"></span></b> A word I had to look up.</span></p>
+        </div>
+        <img src="../../img/theme/sprig.svg" alt="" width="235" height="331">
+      </div>
 
       <div class="list" data-list="words" data-registry="../../data/lists.json">
         <noscript><p>The word list needs JavaScript to display.</p></noscript>

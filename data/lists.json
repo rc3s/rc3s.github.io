@@ -7,11 +7,10 @@
     "format": "csv",
     "id_prefix": "w",
     "sort": { "field": "word", "dir": "asc" },
-    "search": ["word", "meaning", "long_meaning"],
+    "search": ["word", "meaning"],
     "search_label": "Search words and meanings",
     "filters": [
-      { "type": "chips", "field": "status", "label": "Show", "values": ["new", "kept"] },
-      { "type": "letter", "field": "word", "label": "Filter by first letter" }
+      { "type": "chips", "field": "status", "label": "Show", "values": ["new", "kept"] }
     ],
     "fields": [
       { "name": "id", "type": "id", "required": true },

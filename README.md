@@ -63,7 +63,7 @@ Lists are plain data files in `data/`, read by their page through the shared eng
 | `date_kept` | `YYYY-MM-DD` when it moved to kept (optional) |
 | `note` | Anything else (optional) |
 
-To add a word, add one row at the bottom of the file. A word whose `status` is `new` shows in green with a leaf.
+To add a word, add one row at the bottom of the file. A word whose `status` is `new` shows in green with a leaf. The page deals the words out to pages by itself, so nothing else needs changing. Opening a word shows its short `meaning`, plus `why` and `where_found` when filled in; the other columns are kept in the file but not shown.
 
 Rules for CSV rows, because one slip shifts every column after it:
 
@@ -111,7 +111,7 @@ The page address can set filters: `personal/restaurants/?type=cheap` shows only 
 
 ## Status
 
-The homepage and a shared look for every page. About, Travel, and the EY × USYD and Mastermind case studies are "Under imagination" placeholders. The shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`. A Restaurants page (`personal/restaurants/`) shows 483 places on a map and in a list, from `data/restaurants.json`. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
+The homepage and a shared look for every page. About, Travel, and the EY × USYD and Mastermind case studies are "Under imagination" placeholders. The shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`, laid out as dictionary pages you drag to turn (`js/lists/words.js`). A Restaurants page (`personal/restaurants/`) shows 483 places on a map and in a list, from `data/restaurants.json`. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
 
 ## Under imagination
 

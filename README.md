@@ -2,7 +2,7 @@
 
 Personal portfolio site of Richard Sidoli III. Live at https://rc3s.github.io/.
 
-It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-in builder) used only for case-study pages. GitHub builds the site on every merge to `main`, usually within a minute or two; there is nothing to install. Files without a front-matter block (the two `---` lines at the top) are published exactly as they are. If a build fails, the live site stays on its last good version and the pull request shows a failed check.
+It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-in builder) used for the shared menu and the case-study pages. GitHub builds the site on every merge to `main`, usually within a minute or two; there is nothing to install. Files without a front-matter block (the two `---` lines at the top) are published exactly as they are. If a build fails, the live site stays on its last good version and the pull request shows a failed check.
 
 ## How changes get made
 
@@ -22,13 +22,29 @@ It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-
 | `work/` | The Work index page |
 | `fonts/` | The site's typefaces and their licenses |
 | `_work/` | Case studies, one Markdown file each, published at `/work/<file name>/` |
-| `_layouts/` | Shared page layouts: `default.html` (header, nav, footer) and `case-study.html` |
-| `_includes/` | Small reusable pieces, like `figure.html` for an image or a placeholder slot |
+| `_layouts/` | Shared page layouts: `default.html` (page frame and footer) and `case-study.html` |
+| `_includes/` | Small reusable pieces: `header.html` (the site's one header and menu) and others like `figure.html` for an image or a placeholder slot |
 | `personal/` | Personal pages and project write-ups |
 | `img/` | Images (compress before adding); case-study images in `img/work/<study>/`; the drawings (tree, vine, cave edge, plant, brain in a hard hat) in `img/theme/` |
 | `_tools/` | Code that makes site graphics, not published (Jekyll skips `_` folders); see `_tools/sciencenter-graphics/README.md` |
 
-Links between pages are relative, so the site keeps working if the repo is renamed or a custom domain is added.
+Links in the page text are relative. Links in the menu use `relative_url`, which follows the `baseurl` line in `_config.yml`. Both keep working if a custom domain is added.
+
+## Changing the menu
+
+The menu lives in one file, `_includes/header.html`. Change it there and every page picks it up. Each page needs two things to show it:
+
+1. A front-matter block as the very first lines of the file. `nav` says which menu item to underline: `work`, `about` or `personal`. The homepage uses `home`, which has no menu item because the site name links there. Leave it out to underline none.
+
+   ```
+   ---
+   nav: work
+   ---
+   ```
+
+2. The line `{% include header.html %}` where the header goes.
+
+Case studies get both automatically. Opening one of these files straight from a folder shows the include line instead of the menu, because the menu is added when the site is built. To see the finished page on your own computer, [run Jekyll locally](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll).
 
 ## Editing a list
 

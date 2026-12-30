@@ -1,0 +1,19 @@
+{%- comment -%}
+  The site's header and main menu. This is the only copy: every page pulls it
+  in with {% raw %}{% include header.html %}{% endraw %}, so a menu change is made here once.
+  To underline the current section, a page sets nav (home, work, about or
+  personal) in the front matter at the top of its file. Case studies get
+  theirs from _config.yml.
+{%- endcomment -%}
+<header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="{{ '/' | relative_url }}"{% if page.nav == 'home' %} aria-current="page"{% endif %}>RC Sidoli III<span>.</span></a>
+      <nav aria-label="Main">
+        <ul class="site-nav">
+          <li><a href="{{ '/work/' | relative_url }}"{% if page.nav == 'work' %} aria-current="page"{% endif %}>/work</a></li>
+          <li><a href="{{ '/personal/' | relative_url }}"{% if page.nav == 'personal' %} aria-current="page"{% endif %}>/personal</a></li>
+          <li><a href="{{ '/#about' | relative_url }}"{% if page.nav == 'about' %} aria-current="page"{% endif %}>/about</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>

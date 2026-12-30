@@ -14,18 +14,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="site-name" href="{{ '/' | relative_url }}">RC Sidoli III<span>.</span></a>
-      <nav aria-label="Main">
-        <ul class="site-nav">
-          <li><a href="{{ '/work/' | relative_url }}"{% if page.nav == 'work' %} aria-current="page"{% endif %}>/work</a></li>
-          <li><a href="{{ '/personal/' | relative_url }}"{% if page.nav == 'personal' %} aria-current="page"{% endif %}>/personal</a></li>
-          <li><a href="{{ '/#about' | relative_url }}"{% if page.nav == 'about' %} aria-current="page"{% endif %}>/about</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  {% include header.html %}
 
   <main id="main">
     <div class="wrap">

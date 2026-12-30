@@ -1,8 +1,9 @@
 # Jekyll settings (backlog item 8: case-study template).
 #
 # Only files that start with a front-matter block (two lines of ---) are
-# processed. Every other file, including the existing HTML pages, the CSS,
-# the JavaScript and data/words.csv, is published exactly as it is.
+# processed. The HTML pages have one so they can use the shared menu in
+# _includes/header.html. Every other file, including the CSS, the JavaScript
+# and data/words.csv, is published exactly as it is.
 
 title: Richard Sidoli III
 

@@ -377,6 +377,46 @@
   width: calc(206 * var(--u));
 }
 
+/* Over a photo the plant turns light inside the frame and stays dark outside:
+   shadow, dark plant, photo, then a light copy of the plant cut to the frame. */
+.portrait--photo {
+  --plant-x: calc(-52 * var(--u));
+  --plant-y: calc(-40 * var(--u));
+  --plant-w: calc(206 * var(--u));
+  --drop: 20px;
+}
+
+.portrait--photo::before {
+  content: "";
+  position: absolute;
+  inset: var(--drop) calc(-1 * var(--drop)) calc(-1 * var(--drop)) var(--drop);
+  background: var(--shadow);
+}
+
+.home .portrait--photo .frame {
+  position: relative;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.portrait--photo .frame::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--plant-x) - var(--rule));
+  bottom: calc(var(--plant-y) - var(--rule));
+  width: var(--plant-w);
+  aspect-ratio: 206 / 290;
+  background: url("../img/theme/sprig-light.svg") 0 0 / 100% 100% no-repeat;
+}
+
+.portrait--photo .plant {
+  z-index: 0;
+}
+
+.portrait--photo .frame {
+  z-index: 1;
+}
+
 .about-words {
   display: grid;
   gap: calc(28 * var(--u));
@@ -732,6 +772,13 @@
   .portrait {
     width: 100%;
     max-width: 30rem;
+  }
+
+  .portrait--photo {
+    --plant-x: -0.75rem;
+    --plant-y: -1.75rem;
+    --plant-w: 7.5rem;
+    --drop: 12px;
   }
 
   .plant {

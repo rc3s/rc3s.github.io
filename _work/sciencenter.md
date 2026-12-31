@@ -5,10 +5,11 @@
 #
 # Paragraph tags (they look like plain paragraphs today):
 #   {: .lead}    the always-visible headline for a block of detail
-#   {: .detail}  supporting text that the design pass may turn into a dropdown
+#   {: .detail}  supporting text that may later collapse under its lead
 # Inline expander candidates use _includes/aside.html (note stored, not shown).
 
-title: "The Shape Factory: an exhibit about how we recognize objects"
+project: sciencenter # its name and dates, in _data/projects.yml
+tagline: "an exhibit about how we recognize objects"
 subtitle: "A children's science exhibit where kids build rubber ducks from 2D shapes and a prop factory makes them real."
 description: "Case study: The Shape Factory, a children's exhibit on object recognition built with the Sciencenter in Ithaca."
 
@@ -18,7 +19,6 @@ draft_page: true
 summary:
   role: "Led the gameplay loop redesign"
   team: "Four: me, two PhD candidates and an undergraduate"
-  timeline: "Aug–Dec 2025"
   result: "15+ minutes average for engaged children"
 
 hero:
@@ -26,9 +26,6 @@ hero:
   alt: "Brick-wall paper-craft factory display with a five-step orange process sign above a table of colored paper scraps and rubber duck photos."
   caption: ""
   label: "Slot 1 · Hero image, 16:9 · factory wall and five-step sign"
-
-featured: true
-order: 1
 ---
 
 ## The problem

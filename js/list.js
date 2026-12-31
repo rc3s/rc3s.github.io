@@ -2,14 +2,16 @@
 
    For the list named in the page's <div class="list" data-list="..."> it:
    fetches the registry, fetches the list's data file (CSV or JSON), checks
-   every row against the registry's "fields", and draws search, filter chips,
-   a first-letter strip and the results. A row it can't read is skipped and
+   every row against the registry's "fields", and draws the search box, the
+   filter tabs and the results. A row it can't read is skipped and
    named in a message (CSV: by line; JSON: by entry number); the rest of the
    list still shows. A missing or empty file gets a plain message, never a
    blank page. All text goes in with textContent, never innerHTML, so nothing
    in a data file can inject markup.
 
-   Nothing here knows about any one list. A list that needs its own layout
+   Nothing here knows about any one list. A list with "renderer": null gets
+   the plain look (rows on one sheet, see css/list-page.css), the starting
+   point for new lists. A list that needs its own layout
    registers a renderer (see js/lists/words.js):
 
      RCList.register('name', {
@@ -31,7 +33,7 @@
    Anything a renderer needs to redraw itself (a view toggle, say) goes in
    ctx.state.view, followed by ctx.rerender().
 
-   Filters can also be set from the address: ?q=text&status=open&letter=B.
+   Filters can also be set from the address: ?q=text&status=open.
    Unknown names and values are ignored. The page address is never rewritten. */
 
 (function () {
@@ -320,24 +322,16 @@
       var rows = result.rows;
       var problems = result.problems;
 
-      var state = { q: '', filters: {}, letter: '', view: null };
+      var state = { q: '', filters: {}, view: null };
       var ctx = {
-        root: root, spec: spec, data: source.data, rows: rows, shown: [], base: [], state: state,
+        root: root, spec: spec, data: source.data, rows: rows, shown: [], state: state,
         helpers: helpers, controls: null, results: null,
         id: function (name) { return slug + '-' + name; },
         problem: function (row, msg) { row._bad = true; problems.push({ where: row._where, msg: msg }); },
-        isUnfiltered: function () {
-          if (state.letter || norm(state.q.trim())) return false;
-          return chipFilters.every(function (f) { return state.filters[f.field] === 'all'; });
-        },
         rerender: render
       };
 
-      // Set up before prepare() runs, so a renderer's prepare can call
-      // ctx.isUnfiltered(). (ctx.rerender() needs the page built, so it is
-      // for setup() and later.)
       var chipFilters = (spec.filters || []).filter(function (f) { return f.type === 'chips'; });
-      var letterFilter = (spec.filters || []).filter(function (f) { return f.type === 'letter'; })[0] || null;
       chipFilters.forEach(function (f) { state.filters[f.field] = 'all'; });
 
       if (renderer.prepare) {
@@ -345,7 +339,7 @@
         rows = ctx.rows = rows.filter(function (r) { return !r._bad; });
       }
       showProblems(problems, spec, fileName);
-      if (!rows.length) return showError('No ' + spec.noun + ' to show yet: ' + fileName + ' has no readable rows.');
+      if (!rows.length && (job.renderer || problems.length)) return showError('No ' + spec.noun + ' to show yet: ' + fileName + ' has no readable rows.');
 
       /* Controls: built once, so focus stays where it is while the results redraw. */
       var controls = el('div', 'controls');
@@ -375,27 +369,6 @@
       });
       app.appendChild(controls);
 
-      var lettersBox = null;
-      if (letterFilter) {
-        lettersBox = el('div', 'letters');
-        lettersBox.id = slug + '-letters';
-        lettersBox.setAttribute('role', 'group');
-        lettersBox.setAttribute('aria-label', letterFilter.label);
-        var present = {};
-        rows.forEach(function (r) { present[letterOf(r[letterFilter.field])] = true; });
-        var all = el('button', 'btn letter', 'All');
-        all.type = 'button';
-        all.setAttribute('data-letter', '');
-        lettersBox.appendChild(all);
-        'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').filter(function (l) { return present[l]; }).forEach(function (l) {
-          var b = el('button', 'btn letter', l);
-          b.type = 'button';
-          b.setAttribute('data-letter', l);
-          lettersBox.appendChild(b);
-        });
-        app.appendChild(lettersBox);
-      }
-
       var results = el('div', 'list-results');
       app.appendChild(results);
       var empty = el('p', '', 'No ' + spec.noun + ' match.');
@@ -424,40 +397,22 @@
 
       function render() {
         var q = norm(state.q.trim());
-        var base = rows.filter(function (r) {
+        ctx.shown = rows.filter(function (r) {
           for (var i = 0; i < chipFilters.length; i++) {
             var f = chipFilters[i];
             if (state.filters[f.field] !== 'all' && r[f.field] !== state.filters[f.field]) return false;
           }
           return !q || matches(r, q);
-        });
-
-        var avail = {};
-        if (letterFilter) {
-          base.forEach(function (r) { avail[letterOf(r[letterFilter.field])] = true; });
-          if (state.letter && !avail[state.letter]) state.letter = '';
-        }
-        var shown = base.filter(function (r) {
-          return !letterFilter || !state.letter || letterOf(r[letterFilter.field]) === state.letter;
         }).sort(compare);
-        ctx.base = base;
-        ctx.shown = shown;
 
         chipFilters.forEach(function (f) {
           Array.prototype.forEach.call(controls.querySelectorAll('[data-' + f.field + ']'), function (b) {
             b.setAttribute('aria-pressed', String(b.getAttribute('data-' + f.field) === state.filters[f.field]));
           });
         });
-        if (lettersBox) {
-          Array.prototype.forEach.call(lettersBox.querySelectorAll('[data-letter]'), function (b) {
-            var l = b.getAttribute('data-letter');
-            b.setAttribute('aria-pressed', String(l === state.letter));
-            b.disabled = l !== '' && !avail[l];
-          });
-        }
 
         renderer.render(ctx);
-        empty.hidden = shown.length > 0;
+        empty.hidden = ctx.shown.length > 0 || !job.renderer; // the plain look has its own message
       }
 
       /* Events */
@@ -474,23 +429,14 @@
           });
         });
       });
-      if (lettersBox) {
-        lettersBox.addEventListener('click', function (e) {
-          var b = e.target.closest('[data-letter]');
-          if (!b || b.disabled) return;
-          state.letter = b.getAttribute('data-letter');
-          render();
-        });
-      }
 
-      /* Starting state from the address (?q=, ?letter=, ?<filter>=). */
+      /* Starting state from the address (?q=, ?<filter>=). */
       var params = new URLSearchParams(window.location.search);
       if (params.get('q')) { state.q = params.get('q'); input.value = state.q; }
       chipFilters.forEach(function (f) {
         var v = (params.get(f.field) || '').toLowerCase();
         if (f.values.indexOf(v) !== -1) state.filters[f.field] = v;
       });
-      if (letterFilter) state.letter = (params.get('letter') || '').toUpperCase();
 
       if (renderer.setup) renderer.setup(ctx);
       statusEl.textContent = '';
@@ -516,28 +462,65 @@
     }
   }
 
-  /* A list with no renderer of its own gets a plain stack of cards: the
-     first non-id field as the heading, the other filled-in fields as lines. */
+  /* A list with no renderer of its own gets the plain look in
+     css/list-page.css: one sheet with a row per entry. The first non-id field
+     is the name, the second is the line beside it, and any other filled-in
+     fields open under the row. */
   function defaultRenderer(spec) {
     var skip = { id: true, status: true, date_added: true, tags: true }; // the common fields
     var names = spec.fields.map(function (f) { return f.name; }).filter(function (n) { return !skip[n]; });
     return {
       setup: function (ctx) {
-        ctx.list = el('ul', 'entry-list');
-        ctx.results.appendChild(ctx.list);
+        // How many entries each tab holds.
+        (spec.filters || []).forEach(function (f) {
+          if (f.type !== 'chips') return;
+          f.values.forEach(function (v) {
+            var b = ctx.controls.querySelector('[data-' + f.field + '="' + v + '"]');
+            b.appendChild(el('small', '', String(ctx.rows.filter(function (r) { return r[f.field] === v; }).length)));
+          });
+        });
+        ctx.sheet = el('div', 'sheet');
+        ctx.results.appendChild(ctx.sheet);
       },
       render: function (ctx) {
-        ctx.list.textContent = '';
+        ctx.sheet.textContent = '';
+        if (!ctx.shown.length) {
+          ctx.sheet.appendChild(ctx.rows.length
+            ? note('No matches', 'Try another word or tab.')
+            : note('Nothing here yet', 'The first ' + spec.noun + ' are on their way.'));
+          return;
+        }
+        var list = el('ul', 'entries');
         ctx.shown.forEach(function (row) {
-          var li = el('li', 'card');
-          li.appendChild(el('p', 'card-title', row[names[0]]));
-          names.slice(1).forEach(function (n) {
-            if (row[n]) li.appendChild(el('p', 'card-meta', row[n]));
-          });
-          ctx.list.appendChild(li);
+          var extra = names.slice(2).filter(function (n) { return row[n]; });
+          var li = el('li');
+          var top = el(extra.length ? 'summary' : 'div', 'entry-top');
+          top.appendChild(el('span', 'entry-name', row[names[0]]));
+          if (names[1]) top.appendChild(el('span', 'entry-line', row[names[1]]));
+          if (extra.length) {
+            var d = el('details');
+            var dl = el('dl', 'entry-more');
+            extra.forEach(function (n) {
+              dl.appendChild(el('dt', '', capitalize(n.replace(/_/g, ' '))));
+              dl.appendChild(el('dd', '', row[n]));
+            });
+            d.appendChild(top);
+            d.appendChild(dl);
+            li.appendChild(d);
+          } else li.appendChild(top);
+          list.appendChild(li);
         });
+        ctx.sheet.appendChild(list);
       }
     };
+
+    function note(title, text) {
+      var p = el('p', 'sheet-note');
+      p.setAttribute('role', 'status');
+      p.appendChild(el('strong', '', title));
+      p.appendChild(document.createTextNode(text));
+      return p;
+    }
   }
 
   function boot() {

@@ -1,0 +1,22 @@
+# Each project's name and dates, kept once. Home, Work and the case studies
+# read them from here, so a change shows up in all of them. Descriptions are
+# written on each page, because they can differ.
+#
+# To use one in a page: {{ site.data.projects.sciencenter.name }}
+# A case study says which project it is with a "project:" line at its top.
+
+sciencenter:
+  name: "The Shape Factory"
+  dates: "Aug–Dec 2025"
+
+ey-usyd:
+  name: "Campus Connect"
+  dates: "Feb–Jun 2025"
+
+mastermind:
+  name: "Mastermind"
+  dates: "2026"
+
+second-wind:
+  name: "Second Wind food pantry"
+  dates: "Jan–Jun 2026"

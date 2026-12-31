@@ -1,278 +1,15 @@
-/* Case-study pages (backlog item 8).
-   Structure only: every color, size and gap comes from tokens.css, so the
-   design pass (item 6) restyles these pages without touching this file. */
+/* Case-study pages: the layout is _layouts/case-study.html, the words are in
+   _work/. Colors, fonts and sizes come from tokens.css.
 
-.case-study {
-  display: grid;
-  gap: var(--space-5);
-}
-
-.cs-header h1 {
-  margin-bottom: var(--space-2);
-}
-
-.cs-header .lede {
-  margin: 0;
-}
-
-/* Summary strip: four cells, two per row on narrow screens. */
-.cs-summary {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin: 0;
-  border: 1px solid var(--line);
-  background: var(--card);
-}
-
-.cs-summary > div {
-  padding: var(--space-3);
-  border-left: 1px solid var(--line);
-}
-
-.cs-summary > div:first-child {
-  border-left: 0;
-}
-
-.cs-summary dt {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  margin-bottom: var(--space-1);
-}
-
-.cs-summary dd {
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--ink-soft);
-}
-
-@media (max-width: 40rem) {
-  .cs-summary {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .cs-summary > div:nth-child(3) {
-    border-left: 0;
-  }
-
-  .cs-summary > div:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-}
-
-/* Sections written in the study's Markdown file. */
-.cs-body h2 {
-  font-size: var(--text-xl);
-  line-height: 1.25;
-  margin: var(--space-5) 0 var(--space-3);
-}
-
-.cs-body h2:first-child {
-  margin-top: 0;
-}
-
-/* Images and placeholder slots. */
-.cs-figure {
-  margin: var(--space-4) 0;
-}
-
-.cs-figure img,
-.cs-slot {
-  display: block;
-  width: 100%;
-  object-fit: cover;
-}
-
-.cs-slot {
-  display: grid;
-  place-items: center;
-  border: 1px dashed var(--line);
-  background: var(--surface);
-  color: var(--ink-soft);
-  font-size: var(--text-sm);
-  text-align: center;
-  padding: var(--space-3);
-}
-
-.cs-figure figcaption {
-  margin-top: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--ink-soft);
-}
-
-/* Two slots side by side, stacked on narrow screens. */
-.cs-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-3);
-}
-
-.cs-pair .cs-figure {
-  margin: 0;
-}
-
-@media (max-width: 40rem) {
-  .cs-pair {
-    grid-template-columns: 1fr;
-  }
-}
-
-.cs-next {
-  border-top: 1px solid var(--line);
-  padding-top: var(--space-3);
-  font-size: var(--text-sm);
-}
-
-/* Paragraph roles (content PR). Leads read as short headlines; details are
-   plain paragraphs until the design pass decides how each one behaves. */
-.cs-body .lead {
-  font-weight: 600;
-  margin-top: var(--space-4);
-  margin-bottom: var(--space-2);
-}
-
-.cs-pair {
-  margin: var(--space-4) 0;
-}
-
-/* Images PR (2026-12-16). */
-
-/* A document or printable shown whole inside its slot, not cropped. */
-.cs-figure--contain img {
-  object-fit: contain;
-  background: #fff;
-  border: 1px solid var(--line);
-}
-
-/* A portrait (3:4) photo on its own: about 60% of the column on wide
-   screens, full width on phones. */
-.cs-figure--portrait {
-  max-width: 60%;
-  margin-inline: auto;
-}
-
-@media (max-width: 40rem) {
-  .cs-figure--portrait {
-    max-width: none;
-  }
-}
-
-/* Three frames in a row (the duck sequence), one column on phones. */
-.cs-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin: var(--space-4) 0;
-}
-
-.cs-strip .cs-figure {
-  margin: 0;
-}
-
-@media (max-width: 40rem) {
-  .cs-strip {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* A small caption set inside the image, bottom left, as real text. */
-.cs-figure--overlay {
-  position: relative;
-}
-
-.cs-figure--overlay figcaption {
-  position: absolute;
-  left: 0.75em;
-  bottom: 0.5em;
-  margin: 0;
-  font-size: var(--text-sm);
-  color: #7a6a55;
-}
-
-/* Carousel: two or three views of one thing in a single slot. A native
-   sideways scroller with snap points; buttons and a counter below. */
-.cs-carousel-track {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.cs-carousel-track::-webkit-scrollbar {
-  display: none;
-}
-
-.cs-carousel-track > img {
-  flex: 0 0 100%;
-  min-width: 0;
-  scroll-snap-align: start;
-}
-
-.cs-carousel-track:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
-.cs-carousel-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--ink-soft);
-}
-
-.cs-carousel-nav[hidden] {
-  display: none;
-}
-
-.cs-carousel-nav button {
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--line);
-  background: var(--surface, #fff);
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cs-carousel-track {
-    scroll-behavior: auto;
-  }
-}
-
-/* A portrait photo floated beside its paragraph on wide screens, so the
-   text wraps around it; full width on phones. Headings and other figures
-   clear it so nothing slides underneath. */
-@media (min-width: 48rem) {
-  .cs-figure--float {
-    float: right;
-    width: 36%;
-    margin: 0.35rem 0 var(--space-3) var(--space-4);
-  }
-}
-
-.cs-body h2,
-.cs-body .cs-pair,
-.cs-body .cs-strip,
-.cs-body .cs-figure:not(.cs-figure--float) {
-  clear: both;
-}
-
-/* ---------- Site look (homepage) ----------
    Work sits below the ground line, as it does on the homepage: the title,
    summary and hero image share one green band, roots at the top and the cave
    edge at the bottom, then the study itself reads on linen. */
-
-.case-study {
-  display: block;
-}
-
 main:has(.case-study) {
   padding-top: 0;
   overflow-x: clip;
 }
+
+/* ---------- The green band ---------- */
 
 .cs-header,
 .cs-summary,
@@ -311,6 +48,7 @@ main:has(.case-study) {
 }
 
 .cs-header .lede {
+  margin: 0;
   max-width: 34ch;
   font-family: var(--font-serif);
   font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
@@ -319,32 +57,72 @@ main:has(.case-study) {
   color: var(--linen);
 }
 
+/* Summary strip: four cells, two per row on narrow screens. */
 .cs-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
   background: none;
 }
 
-.cs-summary > div,
-.cs-summary > div:nth-child(n) {
-  border-color: var(--sage);
-  border-top: var(--rule) solid var(--sage);
-  border-bottom: var(--rule) solid var(--sage);
+.cs-summary > div {
+  padding: var(--space-3);
+  border: var(--rule) solid var(--sage);
+  border-width: var(--rule) 0 var(--rule) 1px;
 }
 
 .cs-summary > div:first-child {
+  border-left: 0;
   padding-left: 0;
 }
 
 .cs-summary dt {
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-1);
   font-family: var(--font-mono);
   font-weight: 400;
   color: var(--sage);
 }
 
 .cs-summary dd {
+  margin: 0;
   font-size: var(--text-base);
   font-weight: 600;
   line-height: 1.35;
   color: var(--linen);
+}
+
+/* ---------- Pictures ---------- */
+.cs-figure {
+  margin: var(--space-4) 0;
+}
+
+.cs-figure img,
+.cs-slot {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.cs-figure img {
+  border: var(--rule) solid var(--ink);
+}
+
+.cs-slot {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  text-align: center;
+  padding: var(--space-3);
+}
+
+.cs-figure figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
 }
 
 .cs-figure--hero {
@@ -364,6 +142,26 @@ main:has(.case-study) {
   box-shadow: 14px 14px 0 var(--green-deep);
 }
 
+.cs-figure--hero figcaption {
+  margin-top: calc(var(--space-4) + 0.25rem);
+  color: var(--sage);
+}
+
+/* An empty hero, until there is a picture. */
+.cs-figure--hero .imagining {
+  aspect-ratio: 16 / 9;
+  border: var(--rule) solid var(--sage);
+  box-shadow: 14px 14px 0 var(--green-deep);
+}
+
+.cs-figure.cs-figure--hero .imagining img {
+  width: clamp(7rem, 24vw, 17rem);
+  border: 0;
+  box-shadow: none;
+}
+
+/* ---------- The study ---------- */
+
 .cs-body {
   max-width: var(--measure);
   margin: var(--space-4) auto 0;
@@ -380,7 +178,15 @@ main:has(.case-study) {
   letter-spacing: -0.01em;
 }
 
+.cs-body h2:first-child {
+  margin-top: 0;
+}
+
+/* Paragraph roles: leads read as short headlines. Details (.detail) are plain
+   for now; they and the notes in _includes/aside.html are kept for the
+   collapsed paragraphs and popups planned for this page. */
 .cs-body .lead {
+  margin-bottom: var(--space-2);
   margin-top: var(--space-5);
   font-size: var(--text-lg);
   font-weight: 700;
@@ -393,24 +199,25 @@ main:has(.case-study) {
   margin-top: 0;
 }
 
-.cs-figure img {
-  border: var(--rule) solid var(--ink);
+/* Two pictures side by side, or three in a row; stacked on narrow screens. */
+.cs-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
 }
 
-.cs-figure--overlay img {
-  border-color: var(--line);
+.cs-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
 }
 
-.cs-carousel-track {
-  border: var(--rule) solid var(--ink);
+.cs-pair .cs-figure {
+  margin: 0;
 }
 
-.cs-carousel-track > img {
-  border: 0;
-}
-
-.cs-carousel-nav button {
-  border: var(--rule) solid var(--ink);
+.cs-strip .cs-figure {
+  margin: 0;
 }
 
 .cs-pair,
@@ -419,63 +226,93 @@ main:has(.case-study) {
   margin-block: var(--space-5);
 }
 
-/* Images run wider than the text when there is room. */
-@media (min-width: 68rem) {
-  .cs-pair,
-  .cs-strip,
-  .cs-body > .cs-figure:not(.cs-figure--float, .cs-figure--portrait) {
-    margin-inline: -7rem;
-  }
+/* A document or printable shown whole inside its slot, not cropped. */
+.cs-figure--contain img {
+  object-fit: contain;
+  background: #fff;
 }
 
-.cs-next {
-  max-width: var(--measure);
-  margin: var(--space-6) auto 0;
-  border-top: var(--rule) solid var(--ink);
-  font-size: var(--text-base);
-  font-weight: 600;
+/* A portrait (3:4) photo on its own: about 60% of the column on wide
+   screens, full width on phones. */
+.cs-figure--portrait {
+  max-width: 60%;
+  margin-inline: auto;
 }
 
-@media (max-width: 40rem) {
-  .cs-summary > div:nth-child(-n + 2) {
-    border-bottom: 0;
-  }
-
-  .cs-summary > div:nth-child(odd) {
-    padding-left: 0;
-  }
-
-  .cs-header {
-    padding-top: 8.5rem;
-  }
-
-  .cs-header::before {
-    height: 120px;
-  }
-
-  .cs-figure--hero img {
-    box-shadow: 8px 8px 0 var(--green-deep);
-  }
+/* A small caption set inside the image, bottom left, as real text. */
+.cs-figure--overlay {
+  position: relative;
 }
 
-.cs-figure--hero figcaption {
-  margin-top: calc(var(--space-4) + 0.25rem);
-  color: var(--sage);
+.cs-figure--overlay img {
+  border-color: var(--line);
 }
 
-/* An empty hero, and the outline shown until a study is written. */
-.cs-figure--hero .imagining {
-  aspect-ratio: 16 / 9;
-  border: var(--rule) solid var(--sage);
-  box-shadow: 14px 14px 0 var(--green-deep);
+.cs-figure--overlay figcaption {
+  position: absolute;
+  left: 0.75em;
+  bottom: 0.5em;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: #7a6a55;
 }
 
-.cs-figure.cs-figure--hero .imagining img {
-  width: clamp(7rem, 24vw, 17rem);
+/* Headings and other figures clear a floated photo, so nothing slides
+   underneath it. */
+.cs-body h2,
+.cs-body .cs-pair,
+.cs-body .cs-strip,
+.cs-body .cs-figure:not(.cs-figure--float) {
+  clear: both;
+}
+
+/* Carousel: two or three views of one thing in a single slot. A native
+   sideways scroller with snap points; buttons and a counter below. */
+.cs-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border: var(--rule) solid var(--ink);
+}
+
+.cs-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cs-carousel-track > img {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
   border: 0;
-  box-shadow: none;
 }
 
+.cs-carousel-track:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.cs-carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.cs-carousel-nav button {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--surface, #fff);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border: var(--rule) solid var(--ink);
+}
+
+/* The outline shown until a study is written. */
 .cs-outline {
   margin-top: var(--space-5);
 }
@@ -498,4 +335,66 @@ main:has(.case-study) {
   font-family: var(--font-serif);
   font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
   line-height: 1.1;
+}
+
+/* Back to all work */
+.cs-next {
+  padding-top: var(--space-3);
+  max-width: var(--measure);
+  margin: var(--space-6) auto 0;
+  border-top: var(--rule) solid var(--ink);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+/* ---------- Screen sizes ---------- */
+
+/* A photo floated beside its paragraph, so the text wraps around it. */
+@media (min-width: 48rem) {
+  .cs-figure--float {
+    float: right;
+    width: 36%;
+    margin: 0.35rem 0 var(--space-3) var(--space-4);
+  }
+}
+
+/* Images run wider than the text when there is room. */
+@media (min-width: 68rem) {
+  .cs-pair,
+  .cs-strip,
+  .cs-body > .cs-figure:not(.cs-figure--float, .cs-figure--portrait) {
+    margin-inline: -7rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .cs-header {
+    padding-top: 8.5rem;
+  }
+
+  .cs-header::before {
+    height: 120px;
+  }
+
+  .cs-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cs-summary > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .cs-summary > div:nth-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .cs-pair,
+  .cs-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-figure--portrait {
+    max-width: none;
+  }
 }

@@ -1,42 +1,18 @@
 ---
+layout: default
+title: Restaurants
 nav: personal
+description: >-
+  Places I have eaten, on a map and by city.
+styles: [/css/restaurants.css]
+body_class: restaurants-page
+scripts: [/js/list.js, /js/lists/restaurants.js]
+credit: >-
+  Place locations come from <a href="https://overturemaps.org/">Overture Maps Foundation</a>, including data from Meta, Microsoft and Foursquare, from &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, and from the Danish Agency for Data Supply and Infrastructure and G-NAF &copy; Geoscape Australia.
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Restaurants | Richard Sidoli III</title>
-  <meta name="description" content="Places I have eaten, on a map and by city.">
-  <link rel="stylesheet" href="../../css/tokens.css">
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/list.css">
-  <link rel="stylesheet" href="../../css/restaurants.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<h1>Restaurants</h1>
+<p class="lede">Places I've eaten, on a map and by city.</p>
 
-  {% include header.html %}
-
-  <main id="main">
-    <div class="wrap">
-      <h1>Restaurants</h1>
-      <p class="lede">Places I've eaten, on a map and by city.</p>
-
-      <div class="list" data-list="restaurants" data-registry="../../data/lists.json">
-        <noscript><p>The restaurant list needs JavaScript to display.</p></noscript>
-      </div>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>&copy; 2026 Richard Sidoli III</p>
-      <p class="credit">Place locations come from <a href="https://overturemaps.org/">Overture Maps Foundation</a>, including data from Meta, Microsoft and Foursquare, from &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, and from the Danish Agency for Data Supply and Infrastructure and G-NAF &copy; Geoscape Australia.</p>
-    </div>
-  </footer>
-
-  <script src="../../js/list.js"></script>
-  <script src="../../js/lists/restaurants.js"></script>
-</body>
-</html>
+<div class="list" data-list="restaurants" data-registry="../../data/lists.json">
+  <noscript><p>The restaurant list needs JavaScript to display.</p></noscript>
+</div>

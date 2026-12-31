@@ -2,7 +2,8 @@
 # Mastermind case study. Published at /work/mastermind/.
 # Placeholder page: the real words come from the case study draft.
 
-title: "Mastermind: a personal work hub"
+project: mastermind # its name and dates, in _data/projects.yml
+tagline: "a personal work hub"
 subtitle: "One place for tasks, files and meeting notes across several accounts, built with Claude."
 description: "Case study in progress: Mastermind, a personal work hub."
 
@@ -12,7 +13,6 @@ draft_page: true
 summary:
   role: "Designed and built it, with Claude"
   team: "Just me"
-  timeline: "2026"
   result: "A working demo you can try"
 
 hero:

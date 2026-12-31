@@ -1,5 +1,5 @@
-/* Bare layout (backlog item 3): reset, page frame, header, footer. */
-
+/* Shared by every page: reset, header, main text, footer, and a few blocks
+   used on more than one page. Colors, fonts and sizes come from tokens.css. */
 *,
 *::before,
 *::after {
@@ -21,6 +21,7 @@ body {
   display: flex;
   flex-direction: column;
   overflow-wrap: break-word;
+  overflow-x: clip;
 }
 
 img,
@@ -59,10 +60,10 @@ a {
   padding: 0 var(--gutter);
 }
 
-/* Header */
+/* ---------- Header ---------- */
+
 .site-header {
-  border-bottom: 1px solid var(--line);
-  padding: var(--space-3) 0;
+  padding: var(--space-4) 0;
 }
 
 .site-header .wrap {
@@ -75,9 +76,14 @@ a {
 
 .site-name {
   font-size: var(--text-lg);
-  font-weight: 600;
   color: var(--ink);
   text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.site-name span {
+  color: var(--accent);
 }
 
 .site-nav {
@@ -88,23 +94,38 @@ a {
   padding: 0;
   list-style: none;
   font-size: var(--text-sm);
+  font-family: var(--font-mono);
 }
 
-/* Nav items without a page yet are plain text until their page exists. */
-.site-nav .soon {
-  color: var(--ink-soft);
+.site-nav a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-/* Main */
+.site-nav a:hover {
+  color: var(--accent);
+}
+
+.site-nav a[aria-current] {
+  box-shadow: inset 0 calc(-1 * var(--rule)) 0 var(--ink);
+}
+
+/* ---------- Main ---------- */
+
 main {
   flex: 1;
-  padding: var(--space-5) 0;
+  padding: var(--space-5) 0 var(--space-6);
 }
 
 h1 {
   font-size: var(--text-2xl);
-  line-height: 1.2;
   margin: 0 0 var(--space-3);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 p {
@@ -116,12 +137,20 @@ p {
   color: var(--ink-soft);
 }
 
-/* Footer */
+main > .wrap > .lede,
+main > .wrap > p {
+  max-width: var(--measure);
+}
+
+/* ---------- Footer: the page ends below ground ---------- */
+
 .site-footer {
-  border-top: 1px solid var(--line);
-  padding: var(--space-3) 0;
   font-size: var(--text-sm);
-  color: var(--ink-soft);
+  padding: 7rem 0 var(--space-4);
+  color: var(--sage);
+  background:
+    url("../img/theme/floor.svg") center top / max(1440px, 100%) 90px no-repeat,
+    linear-gradient(transparent 89px, var(--floor) 89px);
 }
 
 .site-footer p {
@@ -130,9 +159,18 @@ p {
 
 .site-footer .credit {
   margin-top: var(--space-1);
+  max-width: var(--measure);
 }
 
-/* Utilities */
+.site-footer a {
+  color: var(--linen);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--linen);
+}
+
+/* ---------- Utilities ---------- */
 
 /* The hidden attribute must win over any display rule set elsewhere. */
 [hidden] {
@@ -152,83 +190,7 @@ p {
   border: 0;
 }
 
-/* ---------- Site look (homepage) ---------- */
-
-body {
-  overflow-x: clip;
-}
-
-.site-header {
-  border-bottom: 0;
-  padding: var(--space-4) 0;
-}
-
-.site-name {
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-.site-nav {
-  font-family: var(--font-mono);
-}
-
-.site-nav a {
-  display: inline-block;
-  padding: 0.35rem 0;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.site-nav a:hover {
-  color: var(--accent);
-}
-
-.site-nav a[aria-current] {
-  box-shadow: inset 0 calc(-1 * var(--rule)) 0 var(--ink);
-}
-
-h1 {
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-main > .wrap > .lede,
-main > .wrap > p,
-main > .wrap > ul:not([class]) {
-  max-width: var(--measure);
-}
-
-/* The page ends below ground, like the homepage. */
-main {
-  padding-bottom: var(--space-6);
-}
-
-.site-footer {
-  border-top: 0;
-  padding: 7rem 0 var(--space-4);
-  color: var(--sage);
-  background:
-    url("../img/theme/floor.svg") center top / max(1440px, 100%) 90px no-repeat,
-    linear-gradient(transparent 89px, var(--floor) 89px);
-}
-
-.site-footer a {
-  color: var(--linen);
-}
-
-.site-footer :focus-visible {
-  outline-color: var(--linen);
-}
-
-.site-footer .credit {
-  max-width: var(--measure);
-}
-
-.site-name span {
-  color: var(--accent);
-}
+/* ---------- Shared blocks ---------- */
 
 /* "Under imagination": the stand-in for anything not made yet. */
 .imagining {
@@ -325,4 +287,34 @@ main {
 
 .button:hover {
   background: var(--ink);
+}
+
+/* Messages from the list engine (js/list.js): loading, errors, skipped rows. */
+.list-status:empty {
+  display: none;
+}
+
+.list-status[role="alert"] {
+  padding: var(--space-3);
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius);
+}
+
+.problems {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  font-size: var(--text-sm);
+  background: var(--card);
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius);
+}
+
+.problems summary {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.problems ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
 }

@@ -1,5 +1,5 @@
 /* Work index: spotlight cards and the All experience list.
-   Kept plain on purpose; the design pass (tokens.css) sets the look. */
+   Colors, fonts and sizes come from tokens.css. */
 
 .spotlights {
   list-style: none;
@@ -23,7 +23,9 @@
   padding: var(--space-3);
 }
 
+/* The card's link fills it, so the status lines sit level along each row. */
 .spot > a {
+  flex: 1;
   color: inherit;
   text-decoration: none;
 }
@@ -75,11 +77,6 @@
   display: block;
   font-size: var(--text-sm);
   color: var(--ink-soft);
-}
-
-/* The card's link fills it, so the status lines sit level along each row. */
-.spot > a {
-  flex: 1;
 }
 
 /* Phones: the highlight runs full width, the rest pair up below it. */

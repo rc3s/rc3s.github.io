@@ -1,5 +1,5 @@
-/* Homepage, from board P (drawn 1440 wide).
-   --u is one board pixel, so sizes below read like the board's own numbers and
+/* Homepage, drawn 1440 wide.
+   --u is one pixel of that drawing, so sizes below read like its own numbers and
    the drawing and the words stay lined up at any width. Under 1000px the page
    has its own layout, further down. */
 
@@ -368,18 +368,6 @@
   border-color: var(--ink);
   box-shadow: 20px 20px 0 var(--shadow);
   background: #e6e0d0;
-}
-
-.home .portrait .imagining {
-  padding-bottom: calc(150 * var(--u));
-}
-
-.home .portrait .imagining img {
-  height: 60%;
-}
-
-.portrait strong {
-  font-size: max(1.25rem, calc(24 * var(--u)));
 }
 
 .plant {
@@ -776,10 +764,6 @@
     height: auto;
     aspect-ratio: 1;
     box-shadow: 12px 12px 0 var(--shadow);
-  }
-
-  .home .portrait .imagining {
-    padding-bottom: 6rem;
   }
 
   .portrait {

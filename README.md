@@ -2,7 +2,7 @@
 
 Personal portfolio site of Richard Sidoli III. Live at https://rc3s.github.io/.
 
-It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-in builder) used for the shared menu and the case-study pages. GitHub builds the site on every merge to `main`, usually within a minute or two; there is nothing to install. Files without a front-matter block (the two `---` lines at the top) are published exactly as they are. If a build fails, the live site stays on its last good version and the pull request shows a failed check.
+It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-in builder) used for the shared page frame, the menu and the case studies. GitHub builds the site on every merge to `main`, usually within a minute or two; there is nothing to install. Files without a front-matter block (the two `---` lines at the top) are published exactly as they are. If a build fails, the live site stays on its last good version and the pull request shows a failed check.
 
 ## How changes get made
 
@@ -16,35 +16,44 @@ It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-
 
 | Folder | What lives there |
 | --- | --- |
-| `css/` | `tokens.css` (colors, type, spacing), `base.css` (page layout, header, footer, the "Under imagination" block), `home.css` (the homepage), `list.css` (shared by every list page), `case-study.css`, `work.css` (the Work index) and one stylesheet per list that needs its own layout, like `words.css` and `restaurants.css` |
+| `css/` | `tokens.css` (colors, type, spacing) and `base.css` (page layout, header, footer, list messages, the "Under imagination" block) are on every page. Then one per kind of page: `home.css`, `work.css`, `case-study.css`, `list-page.css` (the starting look for a new list), `words.css` and `restaurants.css` |
+| `_data/` | `projects.yml`: each project's name and dates, kept once for Home, Work and the case studies |
 | `js/` | `list.js` is the shared list engine; `lists/` holds one optional layout script per list, like `lists/words.js`; `vendor/` holds third-party code, unchanged (MapLibre, for the restaurants map) |
-| `data/` | `lists.json` (the registry of lists) and the lists themselves: words and restaurants; the commonplace book later |
+| `data/` | `lists.json` (the registry of lists) and the lists themselves: words and restaurants. `words-notes.csv` holds the long meanings, which the site doesn't show |
 | `work/` | The Work index page |
 | `fonts/` | The site's typefaces and their licenses |
 | `_work/` | Case studies, one Markdown file each, published at `/work/<file name>/` |
-| `_layouts/` | Shared page layouts: `default.html` (page frame and footer) and `case-study.html` |
-| `_includes/` | Small reusable pieces: `header.html` (the site's one header and menu) and others like `figure.html` for an image or a placeholder slot |
+| `_layouts/` | `default.html`, the frame around every page (head, menu, footer), and `case-study.html`, which adds a case study's header to it |
+| `_includes/` | Small reusable pieces: `header.html` (the site's one header and menu), `home-footer.html` (the homepage's own footer) and others like `figure.html` for an image or a placeholder slot |
 | `personal/` | Personal pages and project write-ups |
 | `img/` | Images (compress before adding); case-study images in `img/work/<study>/`; the drawings (tree, vine, cave edge, plant, brain in a hard hat) in `img/theme/` |
 | `_tools/` | Code that makes site graphics, not published (Jekyll skips `_` folders); see `_tools/sciencenter-graphics/README.md` |
 
 Links in the page text are relative. Links in the menu use `relative_url`, which follows the `baseurl` line in `_config.yml`. Both keep working if a custom domain is added.
 
-## Changing the menu
+## How a page is built
 
-The menu lives in one file, `_includes/header.html`. Change it there and every page picks it up. Each page needs two things to show it:
+Every page uses the same frame, `_layouts/default.html`: the head, menu and footer live there once. A page's own file is a short settings block (the front matter) and then its content:
 
-1. A front-matter block as the very first lines of the file. `nav` says which menu item to underline: `work`, `about` or `personal`. The homepage uses `home`, which has no menu item because the site name links there. Leave it out to underline none.
+```
+---
+layout: default
+title: Travel
+nav: personal
+description: One line for search engines.
+---
+<h1>Travel</h1>
+```
 
-   ```
-   ---
-   nav: work
-   ---
-   ```
+`nav` is the menu item to underline: `work`, `about` or `personal`. `styles` and `scripts` name any extra files the page needs, like `styles: [/css/work.css]`. The full list of settings is at the top of `_layouts/default.html`.
 
-2. The line `{% include header.html %}` where the header goes.
+The menu itself is in `_includes/header.html`. Change it there and every page picks it up.
 
-Case studies get both automatically. Opening one of these files straight from a folder shows the include line instead of the menu, because the menu is added when the site is built. To see the finished page on your own computer, [run Jekyll locally](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll).
+Opening one of these files straight from a folder shows only its content, because the frame is added when the site is built. To see the finished page on your own computer, [run Jekyll locally](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll).
+
+## Project names and dates
+
+`_data/projects.yml` holds each project's name and dates. The homepage tiles, the Work page and the case studies all read them from there, so change them there once. Descriptions are written on each page, because they can differ.
 
 ## Editing a list
 
@@ -56,19 +65,16 @@ Lists are plain data files in `data/`, read by their page through the shared eng
 | `word` | The word |
 | `status` | `new` (still learning) or `kept` |
 | `meaning` | Short meaning, one line (optional) |
-| `long_meaning` | Longer meaning: part of speech, up to three senses, and word origin where known (optional) |
-| `why` | One line on why it's on the list (optional) |
-| `where_found` | Where you came across it (optional) |
 | `date_added` | `YYYY-MM-DD`, or `legacy` for words from before dates were tracked |
-| `date_kept` | `YYYY-MM-DD` when it moved to kept (optional) |
-| `note` | Anything else (optional) |
 
-To add a word, add one row at the bottom of the file. A word whose `status` is `new` shows in green with a leaf. The page deals the words out to pages by itself, so nothing else needs changing. Opening a word shows its short `meaning`, plus `why` and `where_found` when filled in; the other columns are kept in the file but not shown.
+To add a word, add one row at the bottom of the file. A word whose `status` is `new` shows in green with a leaf. The page deals the words out to pages by itself, so nothing else needs changing. Opening a word shows its `meaning`.
+
+Longer meanings are in `data/words-notes.csv`, by the same `id` and word. They are notes: the site doesn't read that file, and a word doesn't need a row in it.
 
 Rules for CSV rows, because one slip shifts every column after it:
 
-- Always keep all 10 columns, even when some are empty: `w-0435,Quay,new,"A landing place by the water.",,,,2026-12-01,,`
-- Wrap the **meaning**, **long_meaning**, **why**, **where_found** and **note** fields in double quotes, since they often contain commas.
+- Always keep all 5 columns, even when one is empty: `w-0435,Quay,new,"A landing place by the water.",2026-12-01`
+- Wrap the **meaning** in double quotes, since it often contains commas.
 - If a quoted field itself needs a double quote, write it twice: `"he said ""no"""`.
 - Dates are `YYYY-MM-DD`. New words get the real date.
 - Blank lines are ignored.
@@ -87,31 +93,57 @@ The page draws the map with [MapLibre](https://maplibre.org/) and [OpenFreeMap](
 
 ## How to add a list
 
-Every list page is the same engine reading a different data file, so a new list is mostly data. Say the new list is called `restaurants`:
+Every list page is the same engine (`js/list.js`) reading a different data file. A new list starts with the plain look in `css/list-page.css`: a title and intro, search, folder tabs, and rows that open for more. Say the new list is called `books`:
 
-1. **Make its data file** in `data/`, as `restaurants.csv` (flat lists) or `restaurants.json` (lists with nested items). Give every entry the common fields: `id`, `date_added`, `status`, `tags` and `note`, plus whatever the list needs. Ids look like `r-0001`, never repeat, and are never reused. In JSON files, use 2-space indentation and the same key order on every entry.
-2. **Add one entry to `data/lists.json`**, copying the `words` entry and changing it:
+1. **Make its data file**, `data/books.csv` (or `.json` for lists with nested items). Every entry needs an `id` like `b-0001`, never repeated or reused, plus whatever the list needs. In the plain look, the first column after `id` is the name, the second is the line beside it, and any other filled-in column opens under the row. (`status`, `date_added` and `tags` aren't shown.)
+2. **Add an entry to `data/lists.json`**, copying the `words` entry and changing it:
 
    | Key | What it is |
    | --- | --- |
-   | `slug`, `title`, `noun` | The folder name, the heading, and the plural word used in messages ("No restaurants match.") |
+   | `slug`, `title`, `noun` | The folder name, the heading, and the plural word used in messages ("No books match.") |
    | `file`, `format` | The data file's name (relative to `data/`) and `csv` or `json` |
    | `items` | JSON only, optional: the name of the list inside the file, when the file is an object like `{ "entries": [...] }` |
-   | `id_prefix` | The letter before the number in ids (`r` for `r-0001`) |
+   | `id_prefix` | The letter before the number in ids (`b` for `b-0001`) |
    | `sort` | The field to sort by and `asc` or `desc` |
    | `search`, `search_label` | The fields the search box looks in, and its placeholder (optional) |
-   | `filters` | `chips` (a button per value, e.g. status) and `letter` (a first-letter strip) |
+   | `filters` | A tab per value of a field, with `"type": "chips"`. Use `[]` for no tabs |
    | `fields` | Every column, in order, with its type: `id`, `text`, `enum` (with `values`) or `date` (`allow: ["legacy"]` and `default` are optional). A row that breaks these rules is skipped and named on the page |
-   | `renderer` | `null` for the plain list of cards, or the name of a layout script (step 4) |
+   | `renderer` | `null` for the plain look, or the name of a layout script (step 4) |
 
-3. **Copy `personal/words/` to `personal/restaurants/`.** Change the title, heading and intro line in the copy, and change `data-list="words"` to `data-list="restaurants"`. Remove the `words.css` link and the `words.js` script line unless the list has its own versions.
-4. **Optional: a layout script**, `js/lists/restaurants.js`, when the list needs more than a plain list of cards (grouped by place, shelves, a toggle). Copy `js/lists/words.js` and see the comment at the top of `js/list.js` for what a layout script can provide. Add its `<script>` line to the stub page after `list.js`, and put its styles in `css/restaurants.css`.
+3. **Make its page**, `personal/books/index.html`:
 
-The page address can set filters: `personal/restaurants/?type=cheap` shows only entries whose `type` is `cheap`, as long as `type` is one of the list's `chips` filters. Unknown names and values in the address are ignored.
+   ```
+   ---
+   layout: default
+   title: Books
+   nav: personal
+   description: One line about this list.
+   styles: [/css/list-page.css]
+   scripts: [/js/list.js]
+   body_class: list-page
+   ---
+   <div class="intro">
+     <div>
+       <h1>Books</h1>
+       <p>What the list is and why you keep it.</p>
+       <p class="key"><span><b>Read</b> What this label means.</span></p>
+     </div>
+     <img src="../../img/theme/sprig.svg" alt="" width="206" height="290">
+   </div>
+
+   <div class="list" data-list="books" data-registry="../../data/lists.json">
+     <noscript><p>This list needs JavaScript to display.</p></noscript>
+   </div>
+   ```
+
+   `data-list` is the `slug` from step 2. Leave out the `key` line if the list has no labels. Then link the page from `personal/index.html`.
+4. **Optional: its own look.** For small changes, add a stylesheet after `list-page.css` in `styles`. For a page built around its list, like Words and Restaurants, use its own stylesheet instead of `list-page.css` and its own layout script in `js/lists/`; the comment at the top of `js/list.js` says what a script can provide. Those two pages don't use `list-page.css`, so changing it never affects them.
+
+The page address can set tabs: `personal/words/?status=new` shows only the new words. Unknown names and values in the address are ignored.
 
 ## Status
 
-The homepage and a shared look for every page. About, Travel, and the EY × USYD and Mastermind case studies are "Under imagination" placeholders. The shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`, laid out as dictionary pages you drag to turn (`js/lists/words.js`). A Restaurants page (`personal/restaurants/`) shows 483 places on a map and in a list, from `data/restaurants.json`. Every word has a short meaning and nearly all have a long one, mostly from Wiktionary.
+The homepage and a shared look for every page. About, Travel, and the EY × USYD and Mastermind case studies are "Under imagination" placeholders. The shared list engine (`js/list.js`, with the registry in `data/lists.json`), the Words page (`personal/words/`) built on it with the full list (434 words) from `data/words.csv`, laid out as dictionary pages you drag to turn (`js/lists/words.js`). A Restaurants page (`personal/restaurants/`) shows 483 places on a map and in a list, from `data/restaurants.json`. Every word has a short meaning, mostly from Wiktionary.
 
 ## Under imagination
 
@@ -119,7 +151,7 @@ Unfinished pages use the `.imagining` block (see `about/index.html`). An unfinis
 
 ## Credits
 
-Typefaces: Archivo, Instrument Serif and JetBrains Mono, under the SIL Open Font License (texts in `fonts/`). "RC Slant Serif" is a modified copy of Instrument Serif, widened and slanted, under the same license.
+Typefaces: Archivo and JetBrains Mono, under the SIL Open Font License (texts in `fonts/`). The headings' "RC Slant Serif" is a modified copy of Instrument Serif, widened and slanted, under the same license.
 
 Most word meanings are shortened from [Wiktionary](https://en.wiktionary.org/), available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were taken from the kaikki.org copy of Wiktionary's data. About 20 entries were written or reworded by hand. The credit also appears in the footer of the Words page.
 
@@ -128,6 +160,7 @@ Restaurant locations come from [Overture Maps](https://docs.overturemaps.org/att
 ## Adding a case study
 
 1. Copy `_work/sciencenter.md` to `_work/<short-name>.md`.
-2. Change the front matter (title, subtitle, summary, hero) and the sections below it.
-3. Image slots use `{% include figure.html ... %}`; leave `src` out for a grey placeholder.
-4. Keep `draft_page: true` until the real copy and images are in; it stops search engines indexing the page.
+2. Add the project's name and dates to `_data/projects.yml`, and put its short name on the `project:` line at the top of the new file.
+3. Change the rest of the front matter (tagline, subtitle, summary, hero) and the sections below it.
+4. Image slots use `{% include figure.html ... %}`; leave `src` out for a grey placeholder.
+5. Keep `draft_page: true` until the real copy and images are in; it stops search engines indexing the page.

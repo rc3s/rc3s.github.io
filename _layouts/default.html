@@ -1,9 +1,23 @@
+{%- comment -%}
+  The frame around every page: head, menu, footer. A page sets what it needs in
+  the front matter at the top of its file:
+
+    title, description   for the browser tab and search engines (a case study
+                         sets project and tagline instead of title)
+    nav                  the menu item to underline: work, personal or about
+    styles, scripts      extra files for this page, after the shared ones
+    credit               a second line in the footer
+    body_class           a class on <body>, for pages with their own layout
+    wide: true           leave out the centered column around the content
+    home: true           the homepage's own wrapper and footer
+    draft_page: true     ask search engines not to list the page
+{%- endcomment -%}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <title>{% unless page.home %}{% include title.html %} | {% endunless %}{{ site.title }}</title>
   {% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
   {% if page.draft_page %}<meta name="robots" content="noindex">{% endif %}
   <link rel="stylesheet" href="{{ '/css/tokens.css' | relative_url }}">
@@ -11,21 +25,31 @@
   {% for sheet in page.styles %}<link rel="stylesheet" href="{{ sheet | relative_url }}">
   {% endfor %}
 </head>
-<body>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  {% if page.home %}<div class="home">{% endif %}
   {% include header.html %}
 
   <main id="main">
-    <div class="wrap">
-      {{ content }}
-    </div>
+    {% unless page.wide %}<div class="wrap">{% endunless %}
+{{ content }}
+    {% unless page.wide %}</div>{% endunless %}
   </main>
 
+  {% if page.home %}
+  {% include home-footer.html %}
+  </div>
+  {% else %}
   <footer class="site-footer">
     <div class="wrap">
       <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</p>
+      {% if page.credit %}<p class="credit">{{ page.credit }}</p>{% endif %}
     </div>
   </footer>
+  {% endif %}
+
+  {% for script in page.scripts %}<script src="{{ script | relative_url }}"></script>
+  {% endfor %}
 </body>
 </html>

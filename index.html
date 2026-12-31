@@ -1,133 +1,106 @@
 ---
+layout: default
 nav: home
+description: >-
+  Portfolio of Richard Sidoli III: case studies in exhibit design, research and systems, plus a few things kept along the way.
+styles: [/css/home.css]
+home: true
+wide: true
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Richard Sidoli III</title>
-  <meta name="description" content="Portfolio of Richard Sidoli III: case studies in exhibit design, research and systems, plus a few things kept along the way.">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/home.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- Built from board P. Each section stands alone, so they can be reordered,
-       except that the tree joins the hero to whatever green section follows it. -->
-  <div class="home">
-  {% include header.html %}
-
-  <main id="main">
-    <section class="hero">
-      <div class="tree" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="hero-words">
-        <h1><span class="why">Why do people do what they do?</span> <span class="what">What do we build because of it?</span></h1>
-        <p>Cognitive science and philosophy taught me to keep asking.</p>
-      </div>
-      <p class="hero-facts mono">Cornell ’26 · Cognitive Science + Philosophy · NJ → Ithaca → Copenhagen → Sydney <span class="next-stop">→ <span class="sr-only">next, </span><span>Buenos Aires</span></span></p>
-    </section>
-
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="work-head">
-        <div>
-          <p class="mono">01 / selected work</p>
-          <h2 id="work-title">Questions I chased, <em>things I built.</em></h2>
-        </div>
-        <a class="more" href="work/">See all work →</a>
-      </div>
-
-      <article class="tile tile--wide">
-        <div class="frame"><img src="img/work/sciencenter/hero.jpg" alt="" width="1600" height="900"></div>
-        <div class="tile-words">
-          <p class="mono eyebrow">Exhibit design · Ithaca Sciencenter · 2025</p>
-          <h3><a href="work/sciencenter/">The Shape Factory</a></h3>
-          <p class="hook">Kids recognize objects by their parts. Could an exhibit let them feel it happen?</p>
-          <p>Three prototype rounds, a cardboard “factory,” and observation sheets disguised as a Duck Birth Certificate.</p>
-          <p class="stat"><strong>15+</strong> <span>minutes on average for engaged children, about 10 more than at Prototype 1</span></p>
-        </div>
-      </article>
-
-      <div class="vine" aria-hidden="true"></div>
-
-      <div class="tiles">
-        <article class="tile">
-          <div class="frame imagining imagining--panel">
-            <img src="img/theme/imagination.svg" alt="" width="260" height="230">
-            <strong>Under imagination</strong>
-          </div>
-          <div class="tile-words">
-            <p class="mono eyebrow">Research · EY × University of Sydney · 2025</p>
-            <h3><a href="work/ey-usyd/">Campus Connect</a></h3>
-            <p class="hook">“International student” turned out not to be one group.</p>
-            <p>Surveys, expert interviews, and a redesigned segmentation, feeding a pilot first-year course for university leadership.</p>
-          </div>
-        </article>
-        <article class="tile">
-          <div class="frame"><img src="img/work/mastermind/hero.jpg" alt="" width="1600" height="900" loading="lazy"></div>
-          <div class="tile-words">
-            <p class="mono eyebrow">Systems · Self-initiated · 2026</p>
-            <h3><a href="work/mastermind/">Mastermind</a></h3>
-            <p class="hook">A personal work hub, built with Claude.</p>
-            <p>One place for tasks, files and meeting notes across several accounts.</p>
-            <p><a class="more" href="https://rc3s.github.io/mastermind-demo/" target="_blank" rel="noopener">Try the demo ↗<span class="sr-only"> (opens in a new tab)</span></a></p>
-          </div>
-        </article>
-      </div>
-
-      <p class="mono aside">Glad to see you’re still here. The real details live in the case studies.</p>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="cave" aria-hidden="true"></div>
-      <div class="portrait portrait--photo">
-        <div class="frame"><img src="img/portrait.jpg" alt="RC in a cap, gown and red stole, speaking to a room of graduates" width="1080" height="1123"></div>
-        <img class="plant" src="img/theme/sprig.svg" alt="" width="206" height="290">
-      </div>
-      <div class="about-words">
-        <p class="mono">02 / a glimpse into me</p>
-        <h2 id="about-title">Hi, I’m RC. I have <strong>follow-up questions.</strong></h2>
-        <p>From North Jersey by way of Ithaca, Copenhagen, and Sydney. I gave Cornell Cognitive Science’s 2026 commencement address, edited a comedy magazine, helped found and build an ethics debate team, and hosted a salon series for friends and acquaintances from different circles to discuss the topics that impassioned them.</p>
-        <ul class="facts">
-          <li><span class="mono">Print</span><strong>The Cornell Lunatic</strong>Editor-in-chief</li>
-          <li><span class="mono">Argue</span><strong>Ethics Bowl</strong>President</li>
-          <li><span class="mono">Build</span><strong>Kestral</strong>Offline AI, at home</li>
-        </ul>
-        <a class="more" href="about/">The longer story →</a>
-      </div>
-    </section>
-
-    <section class="travel" id="travel" aria-labelledby="travel-title">
-      <div class="travel-card">
-        <div class="travel-words">
-          <p class="mono">03 / travel</p>
-          <h2 id="travel-title">Up next: two years in Buenos Aires.</h2>
-          <p>Notes from Sydney, Copenhagen, Tasmania, Utah’s Narrows, rural Vietnam, and whatever comes next.</p>
-          <a class="more" href="personal/travel/">Open the travel log →</a>
-        </div>
-        <svg class="route" viewBox="0 0 700 400" role="img" aria-label="A dotted route from North Jersey to Ithaca, Copenhagen, Sydney and, next, Buenos Aires">
-          <path d="M70 300C80 230 105 190 150 165S290 60 370 90 500 200 560 160"/>
-          <path class="next" d="M560 160C640 110 660 240 560 300S450 330 400 320"/>
-          <g class="dots"><circle cx="70" cy="300" r="6"/><circle cx="150" cy="165" r="6"/><circle cx="370" cy="90" r="6"/><circle cx="560" cy="160" r="6"/></g>
-          <circle class="goal" cx="400" cy="320" r="9"/>
-          <g class="names"><text x="24" y="338">North Jersey</text><text x="150" y="140" text-anchor="middle">Ithaca</text><text x="370" y="66" text-anchor="middle">Copenhagen</text><text x="560" y="136" text-anchor="middle">Sydney</text><text x="382" y="326" text-anchor="end">Buenos Aires</text></g>
-        </svg>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p class="sign-off"><em>Have a why?</em> <strong>Let’s build the what.</strong></p>
-      <ul class="mono">
-        <li><a href="https://www.linkedin.com/in/rcs3/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
-        <li><a href="https://github.com/rc3s" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-      </ul>
-      <p class="copyright">&copy; 2026 Richard Sidoli III</p>
-    </div>
-  </footer>
+<!-- Each section stands alone, so they can be reordered, except that the tree
+     joins the hero to whatever green section follows it. -->
+<section class="hero">
+  <div class="tree" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-words">
+    <h1><span class="why">Why do people do what they do?</span> <span class="what">What do we build because of it?</span></h1>
+    <p>Cognitive science and philosophy taught me to keep asking.</p>
   </div>
-</body>
-</html>
+  <p class="hero-facts mono">Cornell ’26 · Cognitive Science + Philosophy · NJ → Ithaca → Copenhagen → Sydney <span class="next-stop">→ <span class="sr-only">next, </span><span>Buenos Aires</span></span></p>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="work-head">
+    <div>
+      <p class="mono">01 / selected work</p>
+      <h2 id="work-title">Questions I chased, <em>things I built.</em></h2>
+    </div>
+    <a class="more" href="work/">See all work →</a>
+  </div>
+
+  <article class="tile tile--wide">
+    <div class="frame"><img src="img/work/sciencenter/hero.jpg" alt="" width="1600" height="900"></div>
+    <div class="tile-words">
+      <p class="mono eyebrow">Exhibit design · Ithaca Sciencenter · 2025</p>
+      <h3><a href="work/sciencenter/">{{ site.data.projects.sciencenter.name }}</a></h3>
+      <p class="hook">Kids recognize objects by their parts. Could an exhibit let them feel it happen?</p>
+      <p>Three prototype rounds, a cardboard “factory,” and observation sheets disguised as a Duck Birth Certificate.</p>
+      <p class="stat"><strong>15+</strong> <span>minutes on average for engaged children, about 10 more than at Prototype 1</span></p>
+    </div>
+  </article>
+
+  <div class="vine" aria-hidden="true"></div>
+
+  <div class="tiles">
+    <article class="tile">
+      <div class="frame imagining imagining--panel">
+        <img src="img/theme/imagination.svg" alt="" width="260" height="230">
+        <strong>Under imagination</strong>
+      </div>
+      <div class="tile-words">
+        <p class="mono eyebrow">Research · EY × University of Sydney · 2025</p>
+        <h3><a href="work/ey-usyd/">{{ site.data.projects.ey-usyd.name }}</a></h3>
+        <p class="hook">“International student” turned out not to be one group.</p>
+        <p>Surveys, expert interviews, and a redesigned segmentation, feeding a pilot first-year course for university leadership.</p>
+      </div>
+    </article>
+    <article class="tile">
+      <div class="frame"><img src="img/work/mastermind/hero.jpg" alt="" width="1600" height="900" loading="lazy"></div>
+      <div class="tile-words">
+        <p class="mono eyebrow">Systems · Self-initiated · 2026</p>
+        <h3><a href="work/mastermind/">{{ site.data.projects.mastermind.name }}</a></h3>
+        <p class="hook">A personal work hub, built with Claude.</p>
+        <p>One place for tasks, files and meeting notes across several accounts.</p>
+        <p><a class="more" href="https://rc3s.github.io/mastermind-demo/" target="_blank" rel="noopener">Try the demo ↗<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+    </article>
+  </div>
+
+  <p class="mono aside">Glad to see you’re still here. The real details live in the case studies.</p>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="cave" aria-hidden="true"></div>
+  <div class="portrait portrait--photo">
+    <div class="frame"><img src="img/portrait.jpg" alt="RC in a cap, gown and red stole, speaking to a room of graduates" width="1080" height="1123"></div>
+    <img class="plant" src="img/theme/sprig.svg" alt="" width="206" height="290">
+  </div>
+  <div class="about-words">
+    <p class="mono">02 / a glimpse into me</p>
+    <h2 id="about-title">Hi, I’m RC. I have <strong>follow-up questions.</strong></h2>
+    <p>From North Jersey by way of Ithaca, Copenhagen, and Sydney. I gave Cornell Cognitive Science’s 2026 commencement address, edited a comedy magazine, helped found and build an ethics debate team, and hosted a salon series for friends and acquaintances from different circles to discuss the topics that impassioned them.</p>
+    <ul class="facts">
+      <li><span class="mono">Print</span><strong>The Cornell Lunatic</strong>Editor-in-chief</li>
+      <li><span class="mono">Argue</span><strong>Ethics Bowl</strong>President</li>
+      <li><span class="mono">Build</span><strong>Kestral</strong>Offline AI, at home</li>
+    </ul>
+    <a class="more" href="about/">The longer story →</a>
+  </div>
+</section>
+
+<section class="travel" id="travel" aria-labelledby="travel-title">
+  <div class="travel-card">
+    <div class="travel-words">
+      <p class="mono">03 / travel</p>
+      <h2 id="travel-title">Up next: two years in Buenos Aires.</h2>
+      <p>Notes from Sydney, Copenhagen, Tasmania, Utah’s Narrows, rural Vietnam, and whatever comes next.</p>
+      <a class="more" href="personal/travel/">Open the travel log →</a>
+    </div>
+    <svg class="route" viewBox="0 0 700 400" role="img" aria-label="A dotted route from North Jersey to Ithaca, Copenhagen, Sydney and, next, Buenos Aires">
+      <path d="M70 300C80 230 105 190 150 165S290 60 370 90 500 200 560 160"/>
+      <path class="next" d="M560 160C640 110 660 240 560 300S450 330 400 320"/>
+      <g class="dots"><circle cx="70" cy="300" r="6"/><circle cx="150" cy="165" r="6"/><circle cx="370" cy="90" r="6"/><circle cx="560" cy="160" r="6"/></g>
+      <circle class="goal" cx="400" cy="320" r="9"/>
+      <g class="names"><text x="24" y="338">North Jersey</text><text x="150" y="140" text-anchor="middle">Ithaca</text><text x="370" y="66" text-anchor="middle">Copenhagen</text><text x="560" y="136" text-anchor="middle">Sydney</text><text x="382" y="326" text-anchor="end">Buenos Aires</text></g>
+    </svg>
+  </div>
+</section>

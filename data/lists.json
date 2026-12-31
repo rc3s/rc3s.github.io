@@ -17,12 +17,7 @@
       { "name": "word", "type": "text", "required": true },
       { "name": "status", "type": "enum", "required": true, "values": ["new", "kept"] },
       { "name": "meaning", "type": "text" },
-      { "name": "long_meaning", "type": "text" },
-      { "name": "why", "type": "text" },
-      { "name": "where_found", "type": "text" },
-      { "name": "date_added", "type": "date", "allow": ["legacy"], "default": "legacy" },
-      { "name": "date_kept", "type": "date", "allow": ["legacy"] },
-      { "name": "note", "type": "text" }
+      { "name": "date_added", "type": "date", "allow": ["legacy"], "default": "legacy" }
     ],
     "renderer": "words"
   },

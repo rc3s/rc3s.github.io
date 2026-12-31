@@ -1,0 +1,297 @@
+/* The starting look for a new list: serif title, intro and key beside a
+   graphic, underlined search, folder tabs, and one sheet holding the entries.
+   Every page with "body_class: list-page" uses this file, so a change here
+   reaches all of them. A list that needs a bit more adds its own stylesheet
+   after this one. A list that outgrows it uses its own instead, like Words and
+   Restaurants, which don't use this file. Colors and fonts: tokens.css. */
+
+.list-page {
+  --tab: #cbd6c2;
+  --lift: 0 20px 44px -24px rgba(58, 76, 59, 0.5), 0 2px 8px -4px rgba(58, 76, 59, 0.3);
+}
+
+/* ---------- Top of the page ---------- */
+
+.list-page main {
+  padding: var(--space-3) 0 var(--space-6);
+}
+
+.list-page .intro {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.list-page h1 {
+  font: 400 clamp(60px, 7vw, 92px)/1 var(--font-serif);
+  letter-spacing: 0;
+  margin: 12px 0 16px;
+}
+
+.list-page .intro p {
+  max-width: 760px;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.list-page .intro img {
+  flex: none;
+  margin-top: 12px;
+}
+
+.list-page .intro .key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  margin-top: 32px;
+  font-size: 15px;
+}
+
+.key span {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.key b {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ---------- Search and tabs ---------- */
+
+.list-page .list {
+  margin-top: 36px;
+}
+
+.list-page .controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0 24px;
+  padding: 0 40px;
+}
+
+.list-page .search {
+  flex: 0 1 330px;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+
+.list-page .search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 2px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: var(--rule) solid var(--shadow);
+  border-radius: 0;
+}
+
+.list-page .search input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.list-page .chips {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.list-page .btn {
+  height: 44px;
+  padding: 0 20px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--sage);
+  border: 0;
+  border-radius: 18px 16px 0 0;
+  cursor: pointer;
+}
+
+.list-page .btn:hover {
+  background: var(--tab);
+}
+
+.list-page .btn[aria-pressed="true"] {
+  height: 54px;
+  font-weight: 600;
+  background: var(--card);
+  box-shadow: 0 -6px 14px -8px rgba(58, 76, 59, 0.45);
+}
+
+.list-page .btn small {
+  margin-left: 8px;
+  font: 500 13px var(--font-mono);
+  color: var(--ink-soft);
+}
+
+/* ---------- The sheet of entries ---------- */
+
+.list-page .sheet {
+  position: relative;
+  min-height: 320px;
+  padding: 16px 40px 32px;
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: var(--lift);
+}
+
+.list-page .entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entries > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.entries > li:last-child {
+  border-bottom: 0;
+}
+
+.entry-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 24px;
+  gap: 0 24px;
+  align-items: center;
+  min-height: 56px;
+  padding: 12px 0;
+  list-style: none;
+}
+
+summary.entry-top {
+  cursor: pointer;
+}
+
+summary.entry-top::-webkit-details-marker {
+  display: none;
+}
+
+summary.entry-top::after {
+  content: "+";
+  font-size: 24px;
+  line-height: 1;
+  text-align: right;
+  color: var(--green);
+}
+
+details[open] > summary.entry-top::after {
+  content: "\2212";
+}
+
+.entry-name {
+  font-weight: 500;
+}
+
+summary.entry-top:hover .entry-name {
+  text-decoration: underline;
+  text-decoration-color: var(--shadow);
+  text-underline-offset: 4px;
+}
+
+.entry-line {
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.entry-more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 24px;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0 0 20px;
+  font-size: 16px;
+}
+
+.entry-more dt {
+  color: var(--ink-soft);
+}
+
+.entry-more dd {
+  grid-column: 2 / 4;
+  margin: 0 0 6px;
+}
+
+/* ---------- Nothing to show ---------- */
+
+.sheet-note {
+  margin: 0;
+  padding: 88px 0;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.sheet-note strong {
+  display: block;
+  margin-bottom: 8px;
+  font: 400 40px/1.1 var(--font-serif);
+  color: var(--ink);
+}
+
+.list-page :focus-visible {
+  outline: 2px solid var(--green-deep);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  .list-page .intro img {
+    width: 170px;
+    height: auto;
+  }
+}
+
+@media (max-width: 859px) {
+  .list-page .intro img {
+    display: none;
+  }
+
+  .list-page .intro p {
+    font-size: 17px;
+  }
+
+  .list-page .controls {
+    display: block;
+    padding: 0;
+  }
+
+  .list-page .search {
+    margin: 0 0 32px;
+  }
+
+  .list-page .chips {
+    padding: 0 12px;
+  }
+
+  .list-page .btn {
+    padding: 0 14px;
+  }
+
+  .list-page .sheet {
+    padding: 8px 20px 24px;
+  }
+
+  .entry-top {
+    grid-template-columns: minmax(0, 1fr) 24px;
+  }
+
+  .entry-line {
+    grid-row: 2;
+  }
+
+  .entry-more {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-more dd {
+    grid-column: 1;
+  }
+}

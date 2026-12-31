@@ -2,14 +2,15 @@
 layout: default
 ---
 {%- comment -%}
-  Case-study shell (backlog item 8). Structure 1, story arc:
+  A case study, inside the frame from default.html:
   title and subtitle, summary strip, hero image, then the study's own
   sections from its Markdown file, then a link back to Work.
-  Every value comes from the study's front matter; see _work/sciencenter.md.
+  The name and dates come from _data/projects.yml, everything else from the
+  study's front matter; see _work/sciencenter.md.
 {%- endcomment -%}
 <article class="case-study">
   <header class="cs-header">
-    <h1>{{ page.title }}</h1>
+    <h1>{% include title.html %}</h1>
     {% if page.subtitle %}<p class="lede">{{ page.subtitle }}</p>{% endif %}
   </header>
 
@@ -17,7 +18,7 @@ layout: default
   <dl class="cs-summary">
     <div><dt>Role</dt><dd>{{ page.summary.role }}</dd></div>
     <div><dt>Team</dt><dd>{{ page.summary.team }}</dd></div>
-    <div><dt>Timeline</dt><dd>{{ page.summary.timeline }}</dd></div>
+    <div><dt>Timeline</dt><dd>{{ site.data.projects[page.project].dates }}</dd></div>
     <div><dt>Result</dt><dd>{{ page.summary.result }}</dd></div>
   </dl>
   {% endif %}

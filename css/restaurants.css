@@ -1,16 +1,75 @@
-/* Restaurants page layout: the map, then places by country, region and city.
-   Controls, chips and messages are in list.css. Colors, sizes and spacing
-   come from tokens.css. */
+/* The Restaurants page: the map, then places by country, region and city.
+   This file holds the whole look of the page, so it can change without
+   touching any other list. The layout script is js/lists/restaurants.js.
+   Colors, fonts and sizes come from tokens.css. */
 
-.sample-note {
-  font-size: var(--text-sm);
-  padding: var(--space-2) var(--space-3);
-  border: 1px dashed var(--ink-soft);
-  border-radius: var(--radius);
+/* ---------- Title, with the plant beside it ---------- */
+
+.restaurants-page main > .wrap {
+  background: url("../img/theme/sprig.svg") right var(--gutter) top / auto 13rem no-repeat;
 }
 
-.list[data-list="restaurants"] .search {
-  flex-basis: 100%;
+.restaurants-page h1 {
+  padding-top: var(--space-5);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3.25rem, 2.2rem + 5vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.restaurants-page main > .wrap > .lede {
+  max-width: min(var(--measure), calc(100% - 10rem));
+  margin-bottom: var(--space-5);
+}
+
+/* ---------- Search and filters ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.search {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.search input {
+  width: 100%;
+  font: inherit;
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  border: var(--rule) solid var(--ink);
+}
+
+.btn {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-1) var(--space-3);
+  color: var(--ink);
+  background: var(--card);
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 2.5rem;
+  border: var(--rule) solid var(--ink);
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+  background: var(--sage);
+}
+
+.btn[aria-pressed="true"],
+.btn[aria-pressed="true"]:hover {
+  color: var(--linen);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .pick select {
@@ -20,16 +79,19 @@
   padding: var(--space-1) var(--space-2);
   color: var(--ink);
   background: var(--card);
-  border: 1px solid var(--line);
   border-radius: var(--radius);
+  min-height: 2.5rem;
+  border: var(--rule) solid var(--ink);
 }
 
-/* Map */
+/* ---------- Map ---------- */
 
 .map {
-  height: min(26rem, 60vh);
-  border: 1px solid var(--line);
   border-radius: var(--radius);
+  height: min(32rem, 62vh);
+  border: var(--rule) solid var(--ink);
+  box-shadow: 12px 12px 0 var(--shadow);
+  margin-bottom: var(--space-4);
 }
 
 .map-note,
@@ -69,15 +131,13 @@
   color: var(--ink-soft);
 }
 
-/* Places: collapsed cities holding one-line rows. */
+/* ---------- Places: collapsed cities holding one-line rows ---------- */
 
-.list[data-list="restaurants"] h2 {
-  font-size: var(--text-lg);
-  margin: var(--space-3) 0 0;
-}
-
-.city {
-  border-top: 1px solid var(--line);
+.list h2 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 /* A state or region with several cities: a label, then its cities set in. */
@@ -85,21 +145,44 @@
   margin: var(--space-3) 0;
 }
 
-.list[data-list="restaurants"] .region-head {
-  margin: 0 0 var(--space-1);
+.list .region-head {
+  margin: var(--space-4) 0 var(--space-1);
   padding: 0;
   border: 0;
-  font-size: var(--text-base);
-  font-weight: 700;
   color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.625rem;
 }
 
 .region-group .city {
   margin-left: var(--space-3);
 }
 
+.city {
+  border-top: 1px solid var(--line);
+}
+
+.list .city h3,
+.list .city h4 {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-base);
+  color: var(--ink);
+}
+
 .region-group .city h4 {
   font-weight: 500;
+}
+
+.count {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  letter-spacing: 0;
 }
 
 summary {
@@ -111,6 +194,15 @@ summary {
   display: flex;
   align-items: baseline;
   gap: var(--space-3);
+}
+
+.city > summary {
+  padding: 0.6rem 0;
+}
+
+.row > summary {
+  line-height: 1.5;
+  padding: 0.45rem var(--space-2);
 }
 
 /* One triangle, drawn the same everywhere. */
@@ -128,20 +220,6 @@ summary {
   content: "▾";
 }
 
-.city > summary {
-  padding: var(--space-2) 0;
-}
-
-.list[data-list="restaurants"] .city h3,
-.list[data-list="restaurants"] .city h4 {
-  flex: 1;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: var(--text-base);
-  color: var(--ink);
-}
-
 .places,
 .dishes ul {
   list-style: none;
@@ -151,16 +229,11 @@ summary {
 
 .place {
   border-top: 1px solid var(--line);
-  font-size: var(--text-sm);
+  font-size: 1rem;
 }
 
 .place:nth-child(even) {
   background: var(--card);
-}
-
-.row > summary {
-  padding: var(--space-1) 0;
-  line-height: 1.5;
 }
 
 .place-name {
@@ -169,11 +242,15 @@ summary {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .row[open] .place-name {
   white-space: normal;
+}
+
+.star {
+  color: var(--accent);
 }
 
 .preview {
@@ -191,16 +268,10 @@ summary {
   text-align: right;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
 }
 
-/* On a narrow screen the row is just name and score. Dish rows keep theirs,
-   which says where the dish is. */
-@media (max-width: 34rem) {
-  .row > summary .preview:not(:last-child) {
-    display: none;
-  }
-}
-
+/* Inside an opened row */
 .row-body {
   padding: var(--space-1) 0 var(--space-3) var(--space-3);
 }
@@ -234,20 +305,20 @@ summary {
 .standouts li {
   padding: 0 var(--space-2);
   font-weight: 600;
-  background: var(--card);
-  border: 1px solid var(--ink);
   border-radius: var(--radius);
+  background: var(--sage);
+  border: 0;
 }
 
 .other-dishes {
-  margin-top: var(--space-1) ;
-  column-gap: var(--space-3) ;
+  margin-top: var(--space-1);
+  column-gap: var(--space-3);
   font-size: var(--text-sm);
 }
 
 .mark {
   margin-left: var(--space-1);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .ordered-wrong {
@@ -265,68 +336,30 @@ summary {
   font-size: var(--text-sm);
 }
 
-/* ---------- Site look (homepage) ---------- */
-
-.map {
-  height: min(32rem, 62vh);
-  border: var(--rule) solid var(--ink);
-  box-shadow: 12px 12px 0 var(--shadow);
-  margin-bottom: var(--space-4);
-}
-
-.pick select {
-  min-height: 2.5rem;
-  border: var(--rule) solid var(--ink);
-}
-
-.list[data-list="restaurants"] h2 {
-  margin: var(--space-5) 0 var(--space-2);
-  font-size: var(--text-xl);
-}
-
-.list[data-list="restaurants"] .region-head {
-  margin-top: var(--space-4);
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.625rem;
-}
-
-.city > summary {
-  padding: 0.6rem 0;
-}
-
-.row > summary {
-  padding: 0.45rem var(--space-2);
-}
-
-.place,
-.place-name {
-  font-size: 1rem;
-}
-
-.place-name {
-  font-weight: 600;
-}
-
-.score {
-  font-family: var(--font-mono);
-}
-
-.star {
-  color: var(--accent);
-}
-
-.standouts li {
-  background: var(--sage);
-  border: 0;
-}
-
-.mark {
-  font-size: 0.8125rem;
-}
+/* ---------- Phones ---------- */
 
 @media (max-width: 40rem) {
+  .restaurants-page main > .wrap {
+    background-size: auto 8.5rem;
+  }
+
+  .restaurants-page h1 {
+    padding-top: var(--space-4);
+  }
+
+  .restaurants-page main > .wrap > .lede {
+    max-width: calc(100% - 6.5rem);
+  }
+
   .map {
     box-shadow: 8px 8px 0 var(--shadow);
+  }
+}
+
+/* On a narrow screen the row is just name and score. Dish rows keep theirs,
+   which says where the dish is. */
+@media (max-width: 34rem) {
+  .row > summary .preview:not(:last-child) {
+    display: none;
   }
 }

@@ -1,221 +1,908 @@
 /* Words layout for the shared list engine (js/list.js).
 
-   The list sits in a window drawn as dictionary pages. The engine hands over
-   the rows that pass the search and the All / New / Kept tabs; this script
-   deals them out to pages that fit the screen (a big letter can run over two)
-   and draws one page at a time. Ways to turn a page: drag or swipe, the corner
-   arrows, the letters down the side, the left and right arrow keys, or a
+   The list sits in a window drawn as dictionary pages (the "book"). The engine
+   hands over the rows that pass the search and the All / New / Kept tabs; this
+   script deals them out to pages that fit the screen (a big letter can run over
+   two) and draws one page at a time. Ways to turn a page: drag or swipe, the
+   corner arrows, the letters down the side, the left and right arrow keys, or a
    sideways swipe on a trackpad. Normal scrolling is left alone.
 
    Also here: a word's meaning on a slip over the page, the Random word box,
    "Expand to full list" with its two orange tabs, and the drag hint shown on
    a first visit (remembered in the browser as "words-hint").
 
-   A row uses word, status and meaning, plus why and where_found when they are
-   filled in. */
+   A row uses word, status and meaning. The look is in css/words.css.
 
-(function(){
-'use strict';
-var SHELL=
-  '<div class="s2"></div><div class="s1"></div>'+
-  '<button type="button" class="pull" id="w-pull" aria-expanded="false"><i>+</i><span>Expand to full list</span></button>'+
-  '<button type="button" class="ribbon" id="w-ribbon" aria-expanded="false" aria-controls="w-rbox"><span>Random <br>word</span></button>'+
-  '<div class="rbox" id="w-rbox" aria-live="polite" hidden><div class="rin"><h2 id="w-rw"></h2><div class="rc"><button type="button" id="w-again">Another word</button><button type="button" id="w-shut" aria-label="Close">×</button></div><p id="w-rm"></p></div></div>'+
-  '<div class="rail"><button type="button" class="mark" id="w-totop" tabindex="-1" aria-hidden="true"><span>Back to top</span></button><button type="button" class="back" id="w-back"><span>Back to <br>pages</span></button></div>'+
-  '<div class="pages" id="w-pages"></div>'+
-  '<nav class="abc" aria-label="Letters"><div id="w-letters"></div></nav>'+
-  '<div class="corner left" id="w-cl"></div><div class="corner right" id="w-cr"></div>'+
-  '<div class="dots" id="w-count"></div>'+
-  '<div class="hint" id="w-hint" aria-hidden="true"><svg><use href="#w-arr"/></svg><span></span></div>'+
-  '<div class="sr-only" aria-live="polite" id="w-say"></div>'+
-  '<svg width="0" height="0" class="defs" aria-hidden="true">'+
-  '<symbol id="w-arr" viewBox="0 0 34 20"><path d="M1 9.7C5.241 9.458 11.38 9.839 18.18 9.819C22.604 9.806 27.271 9.264 32 9.5L32 10.5C20 11.1 8 10.7 1 10.3Z"/><path d="M33.2 10.5C28.4 9.5 25.2 6.8 23.2 2.6C22.9 2 23.6 1.7 24 2.2C26.5 5.7 29.2 7.9 33.2 9.5Z"/><path d="M33.2 9.5C28.4 10.5 25.2 13.2 23.2 17.4C22.9 18 23.6 18.3 24 17.8C26.5 14.3 29.2 12.1 33.2 10.5Z"/></symbol></svg>';
+   In order: the fixed parts, which words go on which page, drawing a page,
+   letters and arrows, turning, dragging, meanings, random word, full list,
+   first-visit hint, start. */
 
-function build(ctx){
-var el=ctx.helpers.el,$=function(i){return document.getElementById('w-'+i)},stage=ctx.root;
-var win=el('section','win');win.setAttribute('aria-label','Word list');win.innerHTML=SHELL; // fixed markup only; words always go in as text
-ctx.results.appendChild(win);
-var box=$('pages'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-function wrap(r){return r._w||(r._w={w:r.word,n:r.status==='new',m:r.meaning,l:ctx.helpers.letterOf(r.word),r:r})}
-var norm=ctx.helpers.norm,all=ctx.rows.slice().sort(function(a,b){return norm(a.word).localeCompare(norm(b.word))}).map(wrap),LET=[];
-all.forEach(function(w){if(LET.indexOf(w.l)<0)LET.push(w.l)});
-var list=all,pages=[],cur=0,full=false,H,cols,small,anim=null,slip=null,lastTurn=0;
-[['new',true],['kept',false]].forEach(function(x){
-  var b=ctx.controls.querySelector('[data-status='+x[0]+']');if(!b)return;if(x[1])b.appendChild(el('span','leaf'));
-  b.appendChild(el('small','',String(all.filter(function(w){return w.n===x[1]}).length)))});
-function icon(id){var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#w-'+id);s.appendChild(u);s.setAttribute('aria-hidden','true');return s}
+(function () {
+  'use strict';
 
-/* ---- which words go on which page ---- */
-function group(ws){var o=[];ws.forEach(function(w){var g=o[o.length-1];if(!g||g.l!==w.l)o.push(g={l:w.l,ws:[]});g.ws.push(w)});return o}
-function measure(){
-  small=innerWidth<860;var W=win.clientWidth;
-  H=Math.max(small?440:500,Math.min(small?600:746,innerHeight-(small?150:120)));
-  cols=small?Math.max(2,Math.floor((W-80+24)/184)):Math.max(2,Math.floor((W-196+24)/194));
-  win.style.setProperty('--h',H+'px');win.style.setProperty('--cols',cols);
-  win.style.setProperty('--lh',Math.min(small?20:25,((full?innerHeight:H)-(small?74:70))/LET.length-(small?1:2))+'px');
-}
-function paginate(){
-  var R=34,gap=small?14:24,head=small?38:0,cap=H-(small?54:64)-(small?56:78),left=0;pages=[];
-  group(list).forEach(function(g){
-    var ws=g.ws;
-    while(ws.length){
-      var rows=Math.ceil(ws.length/cols),need=head+rows*R,p=pages[pages.length-1];
-      if(p&&need<=left){p.push({l:g.l,ws:ws});left-=need+gap;return}
-      var room=Math.floor((left-head)/R);
-      if(p&&head+rows*R>cap&&room>=4){p.push({l:g.l,ws:ws.slice(0,room*cols)});ws=ws.slice(room*cols);left=0;continue}
-      pages.push([]);left=cap;
-      if(need>cap){room=Math.floor((cap-head)/R);pages[pages.length-1].push({l:g.l,ws:ws.slice(0,room*cols)});ws=ws.slice(room*cols);left=0}
+  var PHONE_WIDTH = 860; // narrower than this uses the phone layout, as in words.css
+  var TURN_TIME = 470; // milliseconds; a little over the .46s in words.css
+
+  // The parts that never change. Words always go in as text, never as markup.
+  var FIXED_PARTS =
+    '<div class="under under-2"></div>' +
+    '<div class="under under-1"></div>' +
+    '<button type="button" class="expand-tab" id="words-expand" aria-expanded="false"><i>+</i><span>Expand to full list</span></button>' +
+    '<button type="button" class="random-tab" id="words-random-tab" aria-expanded="false" aria-controls="words-random-box"><span>Random <br>word</span></button>' +
+    '<div class="random-box" id="words-random-box" aria-live="polite" hidden>' +
+      '<div class="random-card">' +
+        '<h2 id="words-random-word"></h2>' +
+        '<div class="random-buttons">' +
+          '<button type="button" id="words-random-again">Another word</button>' +
+          '<button type="button" id="words-random-close" aria-label="Close">×</button>' +
+        '</div>' +
+        '<p id="words-random-meaning"></p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="full-tabs">' +
+      '<button type="button" class="top-tab" id="words-top" tabindex="-1" aria-hidden="true"><span>Back to top</span></button>' +
+      '<button type="button" class="back-tab" id="words-back"><span>Back to <br>pages</span></button>' +
+    '</div>' +
+    '<div class="pages" id="words-pages"></div>' +
+    '<nav class="letter-tabs" aria-label="Letters"><div id="words-letters"></div></nav>' +
+    '<div class="corner left" id="words-corner-left"></div>' +
+    '<div class="corner right" id="words-corner-right"></div>' +
+    '<div class="counter" id="words-counter"></div>' +
+    '<div class="hint" id="words-hint" aria-hidden="true"><svg><use href="#words-arrow"/></svg><span></span></div>' +
+    '<div class="sr-only" aria-live="polite" id="words-say"></div>' +
+    '<svg width="0" height="0" class="defs" aria-hidden="true">' +
+      '<symbol id="words-arrow" viewBox="0 0 34 20">' +
+        '<path d="M1 9.7C5.241 9.458 11.38 9.839 18.18 9.819C22.604 9.806 27.271 9.264 32 9.5L32 10.5C20 11.1 8 10.7 1 10.3Z"/>' +
+        '<path d="M33.2 10.5C28.4 9.5 25.2 6.8 23.2 2.6C22.9 2 23.6 1.7 24 2.2C26.5 5.7 29.2 7.9 33.2 9.5Z"/>' +
+        '<path d="M33.2 9.5C28.4 10.5 25.2 13.2 23.2 17.4C22.9 18 23.6 18.3 24 17.8C26.5 14.3 29.2 12.1 33.2 10.5Z"/>' +
+      '</symbol>' +
+    '</svg>';
+
+  function part(name) {
+    return document.getElementById('words-' + name);
+  }
+
+  function toArray(list) {
+    return Array.prototype.slice.call(list);
+  }
+
+  function setup(ctx) {
+    var el = ctx.helpers.el;
+    var norm = ctx.helpers.norm;
+    var calm = matchMedia('(prefers-reduced-motion:reduce)');
+
+    var book = el('section', 'book');
+    book.setAttribute('aria-label', 'Word list');
+    book.innerHTML = FIXED_PARTS;
+    ctx.results.appendChild(book);
+    var pagesBox = part('pages');
+
+    // Every word, A to Z, as { text, isNew, meaning, letter }.
+    function toWord(row) {
+      if (!row._word) {
+        row._word = {
+          text: row.word,
+          isNew: row.status === 'new',
+          meaning: row.meaning,
+          letter: ctx.helpers.letterOf(row.word)
+        };
+      }
+      return row._word;
     }
+    var allWords = ctx.rows.slice().sort(function (a, b) {
+      return norm(a.word).localeCompare(norm(b.word));
+    }).map(toWord);
+
+    var letters = [];
+    allWords.forEach(function (word) {
+      if (letters.indexOf(word.letter) < 0) letters.push(word.letter);
+    });
+
+    // What is on screen now.
+    var shownWords = allWords; // the words that pass the search and tabs
+    var pages = []; // each page is a list of groups: { letter, words }
+    var current = 0; // the page showing, counted from 0
+    var isFull = false; // the full list is open
+    var isPhone, bookHeight, columns; // set in measure()
+    var finishMove = null; // while a page moves: call it to jump to the end
+    var slip = null; // the open meaning
+    var lastTurn = 0; // when a page last turned
+
+    // The New and Kept tabs get a leaf and a count.
+    function dressTab(status, isNew) {
+      var tab = ctx.controls.querySelector('[data-status=' + status + ']');
+      if (!tab) return;
+      if (isNew) tab.appendChild(el('span', 'leaf'));
+      var count = allWords.filter(function (word) { return word.isNew === isNew; }).length;
+      tab.appendChild(el('small', '', String(count)));
+    }
+    dressTab('new', true);
+    dressTab('kept', false);
+
+    /* ---------- Which words go on which page ---------- */
+
+    function groupByLetter(words) {
+      var groups = [];
+      words.forEach(function (word) {
+        var last = groups[groups.length - 1];
+        if (!last || last.letter !== word.letter) {
+          last = { letter: word.letter, words: [] };
+          groups.push(last);
+        }
+        last.words.push(word);
+      });
+      return groups;
+    }
+
+    // Sizes the window and its columns to the screen.
+    function measure() {
+      isPhone = innerWidth < PHONE_WIDTH;
+      var width = book.clientWidth;
+      if (isPhone) {
+        bookHeight = Math.max(440, Math.min(600, innerHeight - 150));
+        columns = Math.max(2, Math.floor((width - 80 + 24) / 184));
+      } else {
+        bookHeight = Math.max(500, Math.min(746, innerHeight - 120));
+        columns = Math.max(2, Math.floor((width - 196 + 24) / 194));
+      }
+      var room = (isFull ? innerHeight : bookHeight) - (isPhone ? 74 : 70);
+      var letterHeight = Math.min(isPhone ? 20 : 25, room / letters.length - (isPhone ? 1 : 2));
+      book.style.setProperty('--book-height', bookHeight + 'px');
+      book.style.setProperty('--columns', columns);
+      book.style.setProperty('--letter-height', letterHeight + 'px');
+    }
+
+    // Deals the shown words out to pages. The numbers match words.css: a row of
+    // words is 34px, and on phones the big letter sits above its words.
+    function paginate() {
+      var rowHeight = 34;
+      var gap = isPhone ? 14 : 24;
+      var letterRow = isPhone ? 38 : 0;
+      var pageRoom = bookHeight - (isPhone ? 54 : 64) - (isPhone ? 56 : 78);
+      var left = 0; // height still free on the last page
+      pages = [];
+
+      groupByLetter(shownWords).forEach(function (group) {
+        var words = group.words;
+
+        // Puts the first rows of words on the last page and keeps the rest.
+        function place(rows) {
+          pages[pages.length - 1].push({ letter: group.letter, words: words.slice(0, rows * columns) });
+          words = words.slice(rows * columns);
+          left = 0;
+        }
+
+        while (words.length) {
+          var needed = letterRow + Math.ceil(words.length / columns) * rowHeight;
+          var hasPage = pages.length > 0;
+          if (hasPage && needed <= left) {
+            pages[pages.length - 1].push({ letter: group.letter, words: words });
+            left -= needed + gap;
+            return;
+          }
+          // A letter too big for any one page starts here if 4 rows fit.
+          var rowsLeft = Math.floor((left - letterRow) / rowHeight);
+          if (hasPage && needed > pageRoom && rowsLeft >= 4) {
+            place(rowsLeft);
+            continue;
+          }
+          pages.push([]);
+          left = pageRoom;
+          if (needed > pageRoom) place(Math.floor((pageRoom - letterRow) / rowHeight));
+        }
+      });
+
+      if (!pages.length) pages = [[]];
+    }
+
+    function pageWith(word) {
+      var found = pages.findIndex(function (page) {
+        return page.some(function (group) { return group.words.indexOf(word) >= 0; });
+      });
+      return Math.max(0, found);
+    }
+
+    /* ---------- Drawing a page ---------- */
+
+    function wordButton(word) {
+      var button = el('button', word.isNew ? 'word is-new' : 'word', word.text);
+      button.type = 'button';
+      button._word = word;
+      if (word.isNew) {
+        button.appendChild(el('span', 'sr-only', ', new'));
+        button.appendChild(el('span', 'leaf'));
+      }
+      return button;
+    }
+
+    function makePage(groups) {
+      var page = el('div', 'page');
+      if (!groups.length) {
+        page.appendChild(el('p', 'none', 'No words match.'));
+        return page;
+      }
+      // The first and last word, across the top, like a dictionary.
+      var heads = el('div', 'page-heads');
+      var lastWords = groups[groups.length - 1].words;
+      heads.appendChild(el('span', '', groups[0].words[0].text));
+      heads.appendChild(el('span', '', lastWords[lastWords.length - 1].text));
+      page.appendChild(heads);
+
+      groups.forEach(function (group) {
+        var box = el('div', 'letter-group');
+        box.dataset.letter = group.letter;
+        box.appendChild(el('h2', '', group.letter));
+        var ul = el('ul');
+        group.words.forEach(function (word) {
+          var li = el('li');
+          li.appendChild(wordButton(word));
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        page.appendChild(box);
+      });
+      return page;
+    }
+
+    // A word too long for its column gets slightly smaller type.
+    function shrinkLongWords(page) {
+      var buttons = toArray(page.querySelectorAll('.word'));
+      var sizes = buttons.map(function (button) {
+        return { needs: button.scrollWidth, has: button.parentNode.clientWidth };
+      });
+      buttons.forEach(function (button, i) {
+        var size = sizes[i];
+        if (size.needs <= size.has) return;
+        var fitted = Math.floor(((17 * size.has) / size.needs) * 10) / 10 - 0.3;
+        button.style.fontSize = Math.max(10.5, fitted) + 'px';
+      });
+    }
+
+    function draw() {
+      if (finishMove) finishMove();
+      closeMeaning();
+      pagesBox.textContent = '';
+      if (isFull) {
+        pagesBox.appendChild(makePage(groupByLetter(shownWords)));
+        shrinkLongWords(pagesBox);
+        markLetterInView();
+      } else {
+        current = Math.min(current, pages.length - 1);
+        pagesBox.appendChild(makePage(pages[current]));
+        shrinkLongWords(pagesBox);
+        drawArrowsAndCounter();
+      }
+    }
+
+    // Works everything out again. Stays on the page holding "word", if given.
+    function layOut(word) {
+      measure();
+      paginate();
+      if (word) current = pageWith(word);
+      draw();
+    }
+
+    /* ---------- Letters, corner arrows, counter ---------- */
+
+    letters.forEach(function (letter, i) {
+      var button = el('button', '', letter);
+      button.style.setProperty('--i', i);
+      button.dataset.letter = letter;
+      part('letters').appendChild(button);
+    });
+
+    function lettersOn(page) {
+      return page.map(function (group) { return group.letter; });
+    }
+
+    function markLetters(marked) {
+      var first = letters.indexOf(marked[0]);
+      toArray(part('letters').children).forEach(function (button, i) {
+        var letter = button.dataset.letter;
+        if (marked.indexOf(letter) >= 0) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+        button.classList.toggle('past', i < first);
+        button.disabled = !shownWords.some(function (word) { return word.letter === letter; });
+      });
+    }
+
+    // step is -1 (back) or 1 (forward). An extra arrow only shows on hover.
+    function arrowButton(step, isExtra) {
+      var button = el('button', (step < 0 ? 'previous' : 'next') + (isExtra ? ' extra' : ''));
+      button.type = 'button';
+      button.setAttribute('aria-label', step < 0 ? 'Previous page' : 'Next page');
+      button.dataset.step = step;
+      if (isExtra) button.tabIndex = -1;
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#words-arrow');
+      svg.appendChild(use);
+      svg.setAttribute('aria-hidden', 'true');
+      button.appendChild(svg);
+      return button;
+    }
+
+    // arrows: "back", "next", "back extra" or "next extra", left to right.
+    function fillCorner(corner, arrows) {
+      var key = arrows.join();
+      if (corner.dataset.arrows === key) return;
+      var focused = corner.contains(document.activeElement) && document.activeElement.dataset.step;
+      corner.dataset.arrows = key;
+      corner.textContent = '';
+      arrows.forEach(function (arrow) {
+        corner.appendChild(arrowButton(/back/.test(arrow) ? -1 : 1, /extra/.test(arrow)));
+      });
+      if (focused) {
+        var again = corner.querySelector('[data-step="' + focused + '"]') || corner.firstChild;
+        if (again) again.focus({ preventScroll: true });
+      }
+    }
+
+    function drawArrowsAndCounter() {
+      var canGoBack = current > 0;
+      var canGoOn = current < pages.length - 1;
+
+      var left = [];
+      var right = [];
+      if (canGoBack && canGoOn) {
+        left = ['back', 'next extra'];
+        right = ['back extra', 'next'];
+      } else if (canGoBack) {
+        left = ['back'];
+        right = ['back'];
+      } else if (canGoOn) {
+        right = ['next'];
+      }
+      fillCorner(part('corner-left'), left);
+      fillCorner(part('corner-right'), right);
+
+      // Dots for up to 12 pages, "3 of 20" for more, nothing for one.
+      var counter = part('counter');
+      if (pages.length < 2) counter.textContent = '';
+      else if (pages.length > 12) counter.textContent = current + 1 + ' of ' + pages.length;
+      else {
+        if (counter.querySelectorAll('i').length !== pages.length) {
+          counter.textContent = '';
+          pages.forEach(function () { counter.appendChild(el('i')); });
+        }
+        toArray(counter.children).forEach(function (dot, i) {
+          dot.className = i === current ? 'on' : '';
+        });
+      }
+      markLetters(lettersOn(pages[current]));
+    }
+
+    /* ---------- Turning a page ----------
+       Forward: this page slides off to the left. Back: the last one slides
+       back in. A turn is { page: the one that moves, forward, to }. */
+
+    function slide(page, x) {
+      var tilt = 4 * Math.max(-1, x / book.clientWidth);
+      page.style.transform = x ? 'translateX(' + x + 'px) rotate(' + tilt + 'deg)' : '';
+    }
+
+    // Far enough left to be out of sight.
+    function offScreen() {
+      return -(book.getBoundingClientRect().right + 80);
+    }
+
+    // Leaves only one page in the window, sitting still.
+    function keepOnly(page) {
+      toArray(pagesBox.children).forEach(function (other) {
+        if (other !== page) other.remove();
+      });
+      page.classList.remove('move');
+      slide(page, 0);
+    }
+
+    // Puts the other page in place, under or over this one.
+    function startTurn(to) {
+      var forward = to > current;
+      var here = pagesBox.lastElementChild;
+      var other = makePage(pages[to]);
+      closeMeaning();
+      if (forward) {
+        pagesBox.insertBefore(other, here);
+        shrinkLongWords(other);
+        return { page: here, forward: true, to: to };
+      }
+      pagesBox.appendChild(other);
+      shrinkLongWords(other);
+      slide(other, offScreen());
+      return { page: other, forward: false, to: to };
+    }
+
+    // Slides the page the rest of the way, or back if the turn is called off.
+    function finishTurn(turn, goAhead) {
+      var page = turn.page;
+      var leaves = turn.forward === goAhead;
+      if (goAhead) {
+        current = turn.to;
+        lastTurn = Date.now();
+        drawArrowsAndCounter();
+        part('say').textContent =
+          'Page ' + (current + 1) + ' of ' + pages.length + ', ' + lettersOn(pages[current]).join(', ');
+      }
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        finishMove = null;
+        keepOnly(leaves ? pagesBox.firstElementChild : page);
+      }
+      page.offsetWidth; // makes the browser draw the start, so the slide shows
+      page.classList.add('move');
+      slide(page, leaves ? offScreen() : 0);
+      var timer = setTimeout(finish, calm.matches ? 20 : TURN_TIME);
+      finishMove = finish;
+    }
+
+    function turnTo(to) {
+      if (isFull || to < 0 || to >= pages.length || to === current) return;
+      stopHint();
+      closeRandom();
+      if (finishMove) finishMove();
+      finishTurn(startTurn(to), true);
+    }
+
+    book.addEventListener('click', function (e) {
+      var arrow = e.target.closest('.corner button');
+      if (!arrow) return;
+      // On the last page the right arrow flips: ignore a stray extra click.
+      var isLast = current >= pages.length - 1;
+      if (isLast && arrow.closest('.right') && Date.now() - lastTurn < 800) return;
+      turnTo(current + Number(arrow.dataset.step));
+    });
+
+    part('letters').addEventListener('click', function (e) {
+      var button = e.target.closest('button');
+      if (!button) return;
+      var letter = button.dataset.letter;
+      if (isFull) {
+        holdLetter(letter);
+        showTopTab(false);
+        var group = groupBox(letter);
+        if (group) scrollTo({ top: topOf(group), behavior: calm.matches ? 'auto' : 'smooth' });
+        return;
+      }
+      turnTo(pages.findIndex(function (page) { return lettersOn(page).indexOf(letter) >= 0; }));
+    });
+
+    addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (slip) closeMeaning(true);
+        else closeRandom();
+      }
+      if (e.target.matches('input') || e.altKey || e.metaKey || e.ctrlKey) return;
+      if (e.key === 'ArrowRight') turnTo(current + 1);
+      if (e.key === 'ArrowLeft') turnTo(current - 1);
+    });
+
+    /* ---------- Dragging a page ---------- */
+
+    var drag = null; // the drag under way
+    var dragEnded = 0; // when the last one ended
+
+    pagesBox.addEventListener('pointerdown', function (e) {
+      stopHint();
+      if (isFull || e.button || e.target.closest('.slip')) return;
+      drag = {
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        lastX: e.clientX,
+        lastTime: e.timeStamp,
+        speed: 0, // pixels per millisecond, smoothed; minus is to the left
+        moving: false,
+        turn: null, // the turn it started, or
+        stuckPage: null // the page, when there is none to turn to that way
+      };
+    });
+
+    addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.startX;
+      var dy = e.clientY - drag.startY;
+
+      if (!drag.moving) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+        if (finishMove) finishMove();
+        drag.moving = true;
+        closeRandom();
+        try {
+          pagesBox.setPointerCapture(drag.id);
+        } catch (_) {}
+        book.classList.add('dragging');
+        var to = current + (dx < 0 ? 1 : -1);
+        if (to >= 0 && to < pages.length) drag.turn = startTurn(to);
+        else {
+          closeMeaning();
+          drag.stuckPage = pagesBox.lastElementChild;
+        }
+      }
+
+      if (e.timeStamp > drag.lastTime) {
+        var speed = (e.clientX - drag.lastX) / (e.timeStamp - drag.lastTime);
+        drag.speed = 0.6 * drag.speed + 0.4 * speed;
+        drag.lastX = e.clientX;
+        drag.lastTime = e.timeStamp;
+      }
+
+      if (drag.stuckPage) slide(drag.stuckPage, dx * 0.12);
+      else if (drag.turn.forward) slide(drag.turn.page, Math.min(0, dx));
+      else {
+        var pull = -offScreen() / (book.clientWidth * 0.6);
+        slide(drag.turn.page, Math.min(0, offScreen() + Math.max(0, dx) * pull));
+      }
+    });
+
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var ended = drag;
+      drag = null;
+      book.classList.remove('dragging');
+      if (!ended.moving) return;
+      dragEnded = Date.now();
+
+      if (ended.stuckPage) {
+        ended.stuckPage.classList.add('move');
+        slide(ended.stuckPage, 0);
+        setTimeout(function () { ended.stuckPage.classList.remove('move'); }, TURN_TIME);
+        return;
+      }
+
+      // Turn if it went far or fast enough and wasn't on its way back.
+      var dx = e.clientX - ended.startX;
+      var far = book.clientWidth * 0.18;
+      var speed = ended.speed;
+      var goAhead = ended.turn.forward
+        ? (dx < -far || speed < -0.45) && speed < 0.3
+        : (dx > far || speed > 0.45) && speed > -0.3;
+      finishTurn(ended.turn, e.type === 'pointerup' && goAhead);
+    }
+    addEventListener('pointerup', endDrag);
+    addEventListener('pointercancel', endDrag);
+
+    // Letting go of a drag also counts as a click; don't open a word with it.
+    pagesBox.addEventListener('click', function (e) {
+      if (Date.now() - dragEnded >= 80) return;
+      e.stopPropagation();
+      e.preventDefault();
+    }, true);
+
+    // A sideways swipe on a trackpad turns one page. Up and down is left alone.
+    var swipeTimer = 0;
+    var swiped = false;
+    book.addEventListener('wheel', function (e) {
+      if (isFull || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      clearTimeout(swipeTimer);
+      swipeTimer = setTimeout(function () { swiped = false; }, 160);
+      if (swiped || Math.abs(e.deltaX) <= 12) return;
+      swiped = true;
+      turnTo(current + (e.deltaX > 0 ? 1 : -1));
+    }, { passive: false });
+
+    /* ---------- A word's meaning ---------- */
+
+    function closeMeaning(returnFocus) {
+      if (!slip) return;
+      var button = slip._button;
+      button.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+      slip.remove();
+      slip = null;
+      if (returnFocus === true) button.focus();
+    }
+
+    function openMeaning(button) {
+      var word = button._word;
+      button.classList.add('open');
+      button.setAttribute('aria-expanded', 'true');
+
+      slip = el('div', 'slip');
+      slip._button = button;
+      slip.appendChild(el('h3', '', word.text));
+      slip.appendChild(el('div', '', word.meaning || 'No meaning yet.'));
+      var close = el('button', '', '×');
+      close.setAttribute('aria-label', 'Close');
+      slip.appendChild(close);
+      button.parentNode.after(slip);
+
+      // Under the word, or above it when there's no room below.
+      var page = button.closest('.page').getBoundingClientRect();
+      var spot = button.getBoundingClientRect();
+      var top = spot.bottom - page.top + 8;
+      if (!isFull && top + slip.offsetHeight > page.height - 56) {
+        top = spot.top - page.top - slip.offsetHeight - 8;
+      }
+      var furthestRight = page.width - slip.offsetWidth - (isPhone ? 62 : 70);
+      slip.style.left = Math.max(12, Math.min(spot.left - page.left, furthestRight)) + 'px';
+      slip.style.top = top + 'px';
+    }
+
+    pagesBox.addEventListener('click', function (e) {
+      if (e.target.closest('.slip')) {
+        if (e.target.closest('.slip button')) closeMeaning(true);
+        return;
+      }
+      var button = e.target.closest('.word');
+      var wasOpen = slip && slip._button === button;
+      closeMeaning();
+      if (!button || wasOpen) return;
+      closeRandom();
+      openMeaning(button);
+    });
+
+    // A click anywhere else closes what's open.
+    document.addEventListener('click', function (e) {
+      if (slip && !pagesBox.contains(e.target)) closeMeaning();
+      if (!e.target.closest('#words-random-box, #words-random-tab')) closeRandom();
+    });
+
+    /* ---------- Random word ----------
+       The tab grows over the page (.random-open), then the card slides in
+       (.random-shown). */
+
+    var randomTab = part('random-tab');
+    var randomBox = part('random-box');
+    var randomTimer;
+
+    function pickRandom() {
+      var heading = part('random-word');
+      var before = heading.textContent;
+      var word;
+      do {
+        word = allWords[Math.floor(Math.random() * allWords.length)];
+      } while (word.text === before && allWords.length > 1);
+
+      heading.textContent = word.text;
+      part('random-meaning').textContent = word.meaning || 'No meaning yet.';
+
+      // Shrink a long word to one line.
+      heading.style.fontSize = '';
+      heading.style.whiteSpace = 'nowrap';
+      var style = getComputedStyle(heading);
+      var room = heading.clientWidth - parseFloat(style.paddingRight);
+      var range = document.createRange();
+      range.selectNodeContents(heading);
+      var needed = range.getBoundingClientRect().width;
+      if (needed > room) {
+        heading.style.fontSize = Math.floor((parseFloat(style.fontSize) * room) / needed) - 1 + 'px';
+      }
+      book.style.setProperty('--random-height', randomBox.offsetHeight + 'px');
+    }
+
+    function openRandom() {
+      closeMeaning();
+      stopHint();
+      clearTimeout(randomTimer);
+      randomBox.hidden = false;
+      pickRandom();
+      book.classList.add('random-open');
+      randomTab.setAttribute('aria-expanded', 'true');
+      randomTimer = setTimeout(function () {
+        book.classList.add('random-shown');
+      }, calm.matches ? 0 : 230);
+    }
+
+    function closeRandom() {
+      if (!book.classList.contains('random-open')) return;
+      clearTimeout(randomTimer);
+      book.classList.remove('random-shown');
+      randomTab.setAttribute('aria-expanded', 'false');
+      randomTimer = setTimeout(function () {
+        book.classList.remove('random-open');
+        randomBox.hidden = true;
+      }, calm.matches ? 0 : 300);
+    }
+
+    randomTab.addEventListener('click', function () {
+      if (book.classList.contains('random-open')) closeRandom();
+      else openRandom();
+    });
+    part('random-again').addEventListener('click', pickRandom);
+    part('random-close').addEventListener('click', function () {
+      closeRandom();
+      randomTab.focus();
+    });
+
+    /* ---------- The full list ---------- */
+
+    var letterInView; // the letter at the top of the screen
+    var heldLetter = ''; // a letter just clicked, kept marked while it scrolls
+    var holdTimer;
+    var lastScroll = scrollY;
+    var scrolledUp = 0; // pixels scrolled up in a row
+    var jumpedToTop = 0; // when "Back to top" was clicked
+
+    function groupBox(letter) {
+      return pagesBox.querySelector('[data-letter="' + letter + '"]');
+    }
+
+    function topOf(box) {
+      return box.getBoundingClientRect().top + scrollY - 24;
+    }
+
+    function holdLetter(letter) {
+      heldLetter = letter;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(function () { heldLetter = ''; }, 1500);
+    }
+
+    // Opens the full list at the page you were on, or goes back to the page
+    // holding the letter you were at.
+    function toggleFull() {
+      stopHint();
+      closeRandom();
+      var word;
+      if (isFull) {
+        word = shownWords.filter(function (w) { return w.letter === letterInView; })[0];
+      } else {
+        word = pages[current][0] && pages[current][0].words[0];
+      }
+      isFull = !isFull;
+      book.classList.toggle('full', isFull);
+      part('expand').setAttribute('aria-expanded', isFull);
+      showTopTab(false);
+      layOut(word);
+      if (isFull) {
+        part('back').focus({ preventScroll: true });
+        if (current > 0) scrollTo(0, topOf(groupBox(word.letter)));
+      } else {
+        ctx.root.scrollIntoView();
+        part('expand').focus({ preventScroll: true });
+      }
+      lastScroll = scrollY;
+    }
+    part('expand').addEventListener('click', toggleFull);
+    part('back').addEventListener('click', toggleFull);
+
+    // "Back to top" drops down after a steady scroll up, and tucks away on the
+    // way down.
+    function showTopTab(show) {
+      scrolledUp = 0;
+      var tab = part('top');
+      tab.classList.toggle('on', show);
+      tab.tabIndex = show ? 0 : -1;
+      tab.setAttribute('aria-hidden', !show);
+    }
+
+    function watchScroll() {
+      var moved = scrollY - lastScroll;
+      lastScroll = scrollY;
+      if (!isFull || Date.now() - jumpedToTop < 1200) return;
+      var nearTop = book.getBoundingClientRect().top > -400;
+      if (heldLetter || moved >= 3 || nearTop) {
+        showTopTab(false);
+        return;
+      }
+      scrolledUp -= moved;
+      if (scrolledUp > 350) {
+        var soFar = scrolledUp;
+        showTopTab(true);
+        scrolledUp = soFar;
+      }
+    }
+
+    part('top').addEventListener('click', function () {
+      showTopTab(false);
+      heldLetter = '';
+      ctx.root.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+      jumpedToTop = Date.now();
+    });
+
+    function markLetterInView() {
+      if (!isFull) return;
+      var boxes = toArray(pagesBox.querySelectorAll('.letter-group'));
+      if (!boxes.length) return;
+      var passed = boxes.filter(function (box) { return box.getBoundingClientRect().top < 130; });
+      var box = passed.pop() || boxes[0];
+      letterInView = heldLetter || box.dataset.letter;
+      markLetters([letterInView]);
+    }
+
+    addEventListener('scroll', watchScroll, { passive: true });
+    addEventListener('scroll', markLetterInView, { passive: true });
+
+    // Phones change height as the address bar hides; only a new width counts.
+    var lastWidth = innerWidth;
+    var lastHeight = innerHeight;
+    addEventListener('resize', function () {
+      if (innerWidth === lastWidth && (isPhone || innerHeight === lastHeight)) return;
+      lastWidth = innerWidth;
+      lastHeight = innerHeight;
+      layOut(isFull ? null : pages[current][0] && pages[current][0].words[0]);
+    });
+
+    /* ---------- First visit: the page slides a little to show it can ---------- */
+
+    var hint = part('hint');
+    var hintTimers = [];
+    var hintShowing = false;
+
+    // Reads or sets "words-hint". Some browsers block this; then it's null.
+    function hintSeen(value) {
+      try {
+        if (value) localStorage.setItem('words-hint', value);
+        return localStorage.getItem('words-hint');
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function stopHint() {
+      hintTimers.forEach(clearTimeout);
+      hintTimers = [];
+      hintSeen('1');
+      if (!hintShowing) return;
+      hintShowing = false;
+      hint.classList.remove('on');
+      book.classList.remove('hinting');
+      if (finishMove) finishMove();
+    }
+
+    function showHint() {
+      if (isFull || hintShowing || current >= pages.length - 1) return;
+      if (finishMove) finishMove();
+      hintShowing = true;
+      var byTouch = isPhone || matchMedia('(pointer:coarse)').matches;
+      hint.lastChild.textContent = byTouch ? 'Swipe to turn the page' : 'Drag to turn the page';
+      hint.classList.add('on');
+      book.classList.add('hinting');
+      if (calm.matches) {
+        hintTimers.push(setTimeout(stopHint, 3000));
+        return;
+      }
+
+      var page = startTurn(current + 1).page;
+      finishMove = function () {
+        finishMove = null;
+        page.style.transitionDuration = '';
+        keepOnly(page);
+      };
+      page.offsetWidth; // makes the browser draw the start, so the slide shows
+      page.classList.add('move');
+      page.style.transitionDuration = '1.1s';
+      hintTimers.push(
+        setTimeout(function () { slide(page, isPhone ? -44 : -118); }, 250),
+        setTimeout(function () { slide(page, 0); }, 2300),
+        setTimeout(stopHint, 3500)
+      );
+    }
+
+    if (!hintSeen()) {
+      new IntersectionObserver(function (entries, observer) {
+        if (entries[0].intersectionRatio < 0.5) return;
+        observer.disconnect();
+        hintTimers.push(setTimeout(showHint, 700));
+      }, { threshold: [0.5] }).observe(book);
+    }
+
+    /* ---------- Start, and every change of search or tab ---------- */
+
+    if (document.fonts) document.fonts.ready.then(function () { shrinkLongWords(pagesBox); });
+
+    var isFirst = true;
+    ctx.show = function () {
+      shownWords = ctx.shown.map(toWord);
+      current = 0;
+      if (isFirst) {
+        // The engine unhides the list right after this, so measure then.
+        isFirst = false;
+        Promise.resolve().then(function () { layOut(); });
+        return;
+      }
+      if (hintShowing) stopHint();
+      closeRandom();
+      layOut();
+      part('say').textContent = shownWords.length + (shownWords.length === 1 ? ' word' : ' words');
+    };
+  }
+
+  window.RCList.register('words', {
+    setup: setup,
+    render: function (ctx) { ctx.show(); }
   });
-  if(!pages.length)pages=[[]];
-}
-function make(gs){
-  var p=el('div','page');
-  if(!gs.length){p.appendChild(el('p','none','No words match.'));return p}
-  var h=el('div','heads'),z=gs[gs.length-1].ws;h.appendChild(el('span','',gs[0].ws[0].w));h.appendChild(el('span','',z[z.length-1].w));p.appendChild(h);
-  gs.forEach(function(g){var d=el('div','grp'),u=el('ul');d.dataset.l=g.l;d.appendChild(el('h2','',g.l));
-    g.ws.forEach(function(w){var li=el('li'),b=el('button','w'+(w.n?' n':''),w.w);b.type='button';b._w=w;if(w.n){b.appendChild(el('span','sr-only',', new'));b.appendChild(el('span','leaf'))}li.appendChild(b);u.appendChild(li)});
-    d.appendChild(u);p.appendChild(d)});
-  return p;
-}
-// a word too long for its column gets slightly smaller type
-function fit(p){var b=[].slice.call(p.querySelectorAll('.w')),m=b.map(function(x){return[x.scrollWidth,x.parentNode.clientWidth]});b.forEach(function(x,i){if(m[i][0]>m[i][1])x.style.fontSize=Math.max(10.5,Math.floor(17*m[i][1]/m[i][0]*10)/10-.3)+'px'})}
-
-/* ---- letters, corner arrows, counter ---- */
-LET.forEach(function(l,i){var b=el('button','',l);b.style.setProperty('--i',i);b.dataset.l=l;$('letters').appendChild(b)});
-function has(p,l){return p.some(function(g){return g.l===l})}
-function mark(ls){var first=LET.indexOf(ls[0]);[].forEach.call($('letters').children,function(b,i){
-  if(ls.indexOf(b.dataset.l)>=0)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
-  b.classList.toggle('past',i<first);b.disabled=!list.some(function(w){return w.l===b.dataset.l})})}
-function btn(d,x){var b=el('button',(d<0?'b':'f')+(x?' x':''));b.type='button';b.setAttribute('aria-label',d<0?'Previous page':'Next page');b.dataset.d=d;if(x)b.tabIndex=-1;b.appendChild(icon('arr'));return b}
-function fill(c,ds){var k=ds.join();if(c.dataset.k===k)return;var had=c.contains(document.activeElement)&&document.activeElement.dataset.d;c.dataset.k=k;c.textContent='';ds.forEach(function(d){c.appendChild(btn(parseInt(d,10),/x/.test(d)))});if(had){var n=c.querySelector('[data-d="'+had+'"]')||c.firstChild;if(n)n.focus({preventScroll:true})}}
-function chrome(){
-  var a=cur>0,z=cur<pages.length-1;
-  fill($('cl'),a?(z?['-1','1 x']:['-1']):[]);
-  fill($('cr'),z?(a?['-1 x','1']:['1']):(a?['-1']:[]));
-  var c=$('count');
-  if(pages.length>12||pages.length<2)c.textContent=pages.length<2?'':(cur+1)+' of '+pages.length;
-  else{if(c.querySelectorAll('i').length!==pages.length){c.textContent='';pages.forEach(function(){c.appendChild(el('i'))})}[].forEach.call(c.children,function(i,n){i.className=n===cur?'on':''})}
-  mark(pages[cur].map(function(g){return g.l}));
-}
-function draw(){
-  if(anim)anim();shut();box.textContent='';
-  if(full){box.appendChild(make(group(list)));fit(box);spy()}
-  else{cur=Math.min(cur,pages.length-1);box.appendChild(make(pages[cur]));fit(box);chrome()}
-}
-function relay(keep){measure();paginate();if(keep){var i=pages.findIndex(function(p){return p.some(function(g){return g.ws.indexOf(keep)>=0})});cur=i<0?0:i}draw()}
-
-/* ---- turning a page. Forward: this page slides off to the left. Back: the last one slides back in. ---- */
-function put(p,x){var W=win.clientWidth;p._x=x;p.style.transform=x?'translateX('+x+'px) rotate('+(4*Math.max(-1,x/W))+'deg)':''}
-function off(){return-(win.getBoundingClientRect().right+80)}
-function start(to){ // returns the moving page, with the other one under it
-  var fwd=to>cur,now=box.lastElementChild,other=make(pages[to]);shut();
-  if(fwd){box.insertBefore(other,now);fit(other);return{p:now,fwd:true,to:to}}
-  box.appendChild(other);fit(other);put(other,off());return{p:other,fwd:false,to:to};
-}
-function finish(t,go){
-  var end=t.fwd===go?off():0,p=t.p,done=false;
-  if(go){cur=t.to;lastTurn=Date.now();chrome();$('say').textContent='Page '+(cur+1)+' of '+pages.length+', '+pages[cur].map(function(g){return g.l}).join(', ')}
-  function fin(){if(done)return;done=true;clearTimeout(k);anim=null;
-    var keep=t.fwd===go?box.firstElementChild:p;[].slice.call(box.children).forEach(function(c){if(c!==keep)c.remove()});keep.classList.remove('move');put(keep,0)}
-  p.offsetWidth;p.classList.add('move');put(p,end);var k=setTimeout(fin,calm.matches?20:470);anim=fin;
-}
-function turn(to){if(full||to<0||to>=pages.length||to===cur)return;stopHint();closeRandom();if(anim)anim();finish(start(to),true)}
-win.addEventListener('click',function(e){
-  var b=e.target.closest('.corner button');if(!b)return;
-  if(!(cur<pages.length-1)&&b.closest('.right')&&Date.now()-lastTurn<800)return; // on the last page the arrow flips: ignore a stray extra click
-  turn(cur+(+b.dataset.d));
-});
-$('letters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var l=b.dataset.l;
-  if(full){hold=l;clearTimeout(ho);ho=setTimeout(function(){hold=0},1500);drop2(false);var g=box.querySelector('[data-l="'+l+'"]');if(g)scrollTo({top:g.getBoundingClientRect().top+scrollY-24,behavior:calm.matches?'auto':'smooth'});return}
-  turn(pages.findIndex(function(p){return has(p,l)}))});
-addEventListener('keydown',function(e){
-  if(e.key==='Escape'){if(slip){var o=slip._b;shut();o.focus()}else closeRandom()}
-  if(e.target.matches('input')||e.altKey||e.metaKey||e.ctrlKey)return;
-  if(e.key==='ArrowRight')turn(cur+1);if(e.key==='ArrowLeft')turn(cur-1)});
-
-/* ---- drag ---- */
-var d=null,quiet=0;
-box.addEventListener('pointerdown',function(e){stopHint();if(full||e.button||e.target.closest('.slip'))return;d={x:e.clientX,y:e.clientY,id:e.pointerId,t:null,lx:e.clientX,lt:e.timeStamp,v:0}});
-addEventListener('pointermove',function(e){
-  if(!d||e.pointerId!==d.id)return;var dx=e.clientX-d.x,dy=e.clientY-d.y;
-  if(!d.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;if(anim)anim();d.on=true;closeRandom();try{box.setPointerCapture(d.id)}catch(_){}
-    win.classList.add('dragging');var to=cur+(dx<0?1:-1);if(to>=0&&to<pages.length)d.t=start(to);else{shut();d.end=box.lastElementChild}}
-  if(e.timeStamp>d.lt){d.v=.6*d.v+.4*(e.clientX-d.lx)/(e.timeStamp-d.lt);d.lx=e.clientX;d.lt=e.timeStamp}
-  if(d.end)put(d.end,dx*.12);
-  else if(d.t.fwd)put(d.t.p,Math.min(0,dx));
-  else put(d.t.p,Math.min(0,off()+Math.max(0,dx)*(-off()/(win.clientWidth*.6))));
-});
-function drop(e){
-  if(!d||e.pointerId!==d.id)return;var s=d;d=null;win.classList.remove('dragging');if(!s.on)return;quiet=Date.now();
-  if(s.end){var p=s.end;p.classList.add('move');put(p,0);setTimeout(function(){p.classList.remove('move')},470);return}
-  var dx=e.clientX-s.x,W=win.clientWidth,go=e.type==='pointerup'&&(s.t.fwd?(dx<-W*.18||s.v<-.45)&&s.v<.3:(dx>W*.18||s.v>.45)&&s.v>-.3);finish(s.t,go);
-}
-addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
-box.addEventListener('click',function(e){if(Date.now()-quiet<80){e.stopPropagation();e.preventDefault()}},true);
-// a sideways swipe on a trackpad turns one page; normal up and down scrolling is left alone
-var idle=0,wheeled=false;win.addEventListener('wheel',function(e){if(full||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();clearTimeout(idle);idle=setTimeout(function(){wheeled=false},160);if(!wheeled&&Math.abs(e.deltaX)>12){wheeled=true;turn(cur+(e.deltaX>0?1:-1))}},{passive:false});
-
-/* ---- a word's meaning ---- */
-function shut(){if(slip){slip._b.classList.remove('open');slip._b.setAttribute('aria-expanded','false');slip.remove();slip=null}}
-box.addEventListener('click',function(e){
-  if(e.target.closest('.slip')){if(e.target.closest('.slip button')){var o=slip._b;shut();o.focus()}return}
-  var b=e.target.closest('.w'),same=slip&&slip._b===b;shut();if(!b||same)return;closeRandom();
-  var pg=b.closest('.page');b.classList.add('open');b.setAttribute('aria-expanded','true');
-  slip=el('div','slip');slip._b=b;slip.appendChild(el('h3','',b._w.w));slip.appendChild(el('div','',b._w.m||'No meaning yet.'));
-  if(b._w.r.why)slip.appendChild(el('p','','Why: '+b._w.r.why));if(b._w.r.where_found)slip.appendChild(el('p','','Found in: '+b._w.r.where_found));var x=el('button','','×');x.setAttribute('aria-label','Close');slip.appendChild(x);
-  b.parentNode.after(slip);
-  var P=pg.getBoundingClientRect(),B=b.getBoundingClientRect(),max=P.width-slip.offsetWidth-(small?62:70),top=B.bottom-P.top+8;
-  if(!full&&top+slip.offsetHeight>P.height-56)top=B.top-P.top-slip.offsetHeight-8;
-  slip.style.left=Math.max(12,Math.min(B.left-P.left,max))+'px';slip.style.top=top+'px';
-});
-document.addEventListener('click',function(e){if(slip&&!box.contains(e.target))shut();if(!e.target.closest('#w-rbox,#w-ribbon'))closeRandom()});
-
-/* ---- random word: the tab grows over the page, then the box slides in ---- */
-var rb=$('ribbon'),rx=$('rbox'),rt;
-function pick(){var n=$('rw').textContent,w;do{w=all[Math.floor(Math.random()*all.length)]}while(w.w===n&&all.length>1);var t=$('rw');t.textContent=w.w;t.style.fontSize='';t.style.whiteSpace='nowrap';var cs=getComputedStyle(t),room=t.clientWidth-parseFloat(cs.paddingRight),r=document.createRange();r.selectNodeContents(t);var need=r.getBoundingClientRect().width;if(need>room)t.style.fontSize=Math.floor(parseFloat(cs.fontSize)*room/need)-1+'px';$('rm').textContent=w.m||'No meaning yet.';win.style.setProperty('--rh',rx.offsetHeight+'px')}
-function openRandom(){shut();stopHint();clearTimeout(rt);rx.hidden=false;pick();win.classList.add('rgrow');rb.setAttribute('aria-expanded','true');rt=setTimeout(function(){win.classList.add('ropen')},calm.matches?0:230)}
-function closeRandom(){if(!win.classList.contains('rgrow'))return;clearTimeout(rt);win.classList.remove('ropen');rb.setAttribute('aria-expanded','false');rt=setTimeout(function(){win.classList.remove('rgrow');rx.hidden=true},calm.matches?0:300)}
-rb.onclick=function(){win.classList.contains('rgrow')?closeRandom():openRandom()};$('again').onclick=pick;$('shut').onclick=function(){closeRandom();rb.focus()};
-
-/* ---- full list ---- */
-function flip(){stopHint();closeRandom();var at=full&&here;full=!full;win.classList.toggle('full',full);$('pull').setAttribute('aria-expanded',full);
-  var keep=full?pages[cur][0]&&pages[cur][0].ws[0]:list.filter(function(w){return w.l===at})[0];drop2(false);relay(keep);
-  if(full){$('back').focus({preventScroll:true});if(cur>0){var g=box.querySelector('[data-l="'+keep.l+'"]');scrollTo(0,g.getBoundingClientRect().top+scrollY-24)}}else{stage.scrollIntoView();$('pull').focus({preventScroll:true})}ly=scrollY}
-$('pull').onclick=$('back').onclick=flip;
-/* "Back to top" drops down after a steady scroll up, and tucks away on the way down */
-var ly=scrollY,up=0;
-function drop2(on){up=0;var m=$('totop');m.classList.toggle('on',on);m.tabIndex=on?0:-1;m.setAttribute('aria-hidden',!on)}
-function bookmark(){var y=scrollY,dy=y-ly;ly=y;if(!full)return;if(hold||dy>0&&!(dy<3)||win.getBoundingClientRect().top>-400){drop2(false);return}up-=dy;if(up>350){var u=up;drop2(true);up=u}}
-$('totop').onclick=function(){drop2(false);hold=0;stage.scrollIntoView({behavior:calm.matches?'auto':'smooth'});tb=Date.now()};var tb=0;
-addEventListener('scroll',function(){if(Date.now()-tb<1200){ly=scrollY;return}bookmark()},{passive:true});
-var here,hold,ho;
-function spy(){if(!full)return;var g=[].filter.call(box.querySelectorAll('.grp'),function(x){return x.getBoundingClientRect().top<130}).pop()||box.querySelector('.grp');if(g){here=hold||g.dataset.l;mark([here])}}
-addEventListener('scroll',spy,{passive:true});
-var lw=innerWidth,lh=innerHeight;addEventListener('resize',function(){if(innerWidth===lw&&(small||innerHeight===lh))return;lw=innerWidth;lh=innerHeight;relay(full?null:pages[cur][0]&&pages[cur][0].ws[0])});
-
-/* ---- first visit: the page slides a little to show it can be dragged ---- */
-var hint=$('hint'),ht=[],hs=false;
-function seen(v){try{if(v!=null)localStorage.setItem('words-hint',v);return localStorage.getItem('words-hint')}catch(_){return null}}
-function stopHint(){ht.forEach(clearTimeout);ht=[];seen('1');if(!hs)return;hs=false;hint.classList.remove('on');win.classList.remove('hinting');if(anim)anim()}
-function showHint(){
-  if(full||hs||pages.length<2||cur>=pages.length-1)return;if(anim)anim();hs=true;hint.lastChild.textContent=matchMedia('(pointer:coarse)').matches||small?'Swipe to turn the page':'Drag to turn the page';hint.classList.add('on');win.classList.add('hinting');
-  if(calm.matches){ht.push(setTimeout(stopHint,3000));return}
-  var t=start(cur+1),p=t.p;anim=function(){anim=null;[].slice.call(box.children).forEach(function(c){if(c!==p)c.remove()});p.classList.remove('move');p.style.transitionDuration='';put(p,0)};
-  p.offsetWidth;p.classList.add('move');p.style.transitionDuration='1.1s';
-  ht.push(setTimeout(function(){put(p,-(small?44:118))},250),setTimeout(function(){put(p,0)},2300),setTimeout(stopHint,3500));
-}
-
-/* ---- start, and every change of search or tab ---- */
-if(document.fonts)document.fonts.ready.then(function(){fit(box)});
-if(!seen())new IntersectionObserver(function(es,o){if(es[0].intersectionRatio>=.5){o.disconnect();ht.push(setTimeout(showHint,700))}},{threshold:[.5]}).observe(win);
-var first=true;
-ctx.show=function(){
-  list=ctx.shown.map(wrap);cur=0;
-  if(first){first=false;Promise.resolve().then(function(){relay()});return} // the engine unhides the list right after this
-  if(hs)stopHint();closeRandom();relay();$('say').textContent=list.length+(list.length===1?' word':' words');
-};
-}
-
-window.RCList.register('words',{setup:build,render:function(ctx){ctx.show()}});
 })();

@@ -1,0 +1,7 @@
+{%- comment -%}
+  A page's title. A case study takes its name from _data/projects.yml and adds
+  its own tagline; every other page uses its title.
+{%- endcomment -%}
+{%- assign project = site.data.projects[page.project] -%}
+{%- if project -%}{{ project.name }}{% if page.tagline %}: {{ page.tagline }}{% endif %}
+{%- else -%}{{ page.title }}{%- endif -%}

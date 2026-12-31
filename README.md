@@ -12,6 +12,10 @@ It is plain HTML, CSS and a little JavaScript, with Jekyll (GitHub Pages' built-
 2. Open the pull request and read the **Files changed** tab.
 3. Click **Merge**. The live site updates shortly after.
 
+The rules for making a change, for people and AI tools, are in `AGENTS.md`.
+
+Every pull request also gets a **Style check**, which fails when the same style is written twice in one file. It is a warning and doesn't block merging. Open the check's details to see the file and line. The rules are in `.stylelintrc.json` and the check itself is in `.github/workflows/style-check.yml`.
+
 ## Folders
 
 | Folder | What lives there |

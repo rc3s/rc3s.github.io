@@ -1,0 +1,17 @@
+# Looks for styles written twice in the same file, on every pull request. A failure is a warning: it does not block merging.
+# The rules are in .stylelintrc.json.
+name: Style check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repeated-styles:
+    name: No style written twice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npx --yes stylelint@18.3.0 "css/*.css"

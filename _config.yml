@@ -32,3 +32,4 @@ defaults:
 # Repo notes that should not be published.
 exclude:
   - README.md
+  - AGENTS.md
